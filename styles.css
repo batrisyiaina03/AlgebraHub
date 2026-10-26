@@ -365,13 +365,17 @@ button { font: inherit; }
 .topic-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(91, 33, 182, 0.15); }
 
 .topic-card-banner {
-  height: 120px;
+  min-height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  padding: 20px 18px;
   font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
   color: #fff;
-  font-size: 32px;
+  font-size: 22px;
+  line-height: 1.3;
 }
 /* Tingkatan 1 & 2 topics */
 .topic-card-banner.ungkapan         { background: linear-gradient(135deg, #3B82F6, #60A5FA); }
@@ -380,31 +384,26 @@ button { font: inherit; }
 .topic-card-banner.rumus            { background: linear-gradient(135deg, #0EA5E9, #38BDF8); }
 /* Tingkatan 3 topics */
 .topic-card-banner.linear           { background: linear-gradient(135deg, #7C3AED, #A06BF5); }
-.topic-card-banner.ketaksamaan      { background: linear-gradient(135deg, #10B981, #34D399); font-size: 28px; }
+.topic-card-banner.ketaksamaan      { background: linear-gradient(135deg, #10B981, #34D399); }
 .topic-card-banner.indeks           { background: linear-gradient(135deg, #059669, #10B981); }
 /* Tingkatan 4 topics */
-.topic-card-banner.quadratic        { background: linear-gradient(135deg, #F59E0B, #FBC04A); font-size: 30px; }
-.topic-card-banner.fungsi           { background: linear-gradient(135deg, #8B5CF6, #A78BFA); font-size: 28px; }
-.topic-card-banner.system           { background: linear-gradient(135deg, #1F9D55, #54C684); font-size: 30px; }
+.topic-card-banner.quadratic        { background: linear-gradient(135deg, #F59E0B, #FBC04A); }
+.topic-card-banner.fungsi           { background: linear-gradient(135deg, #8B5CF6, #A78BFA); }
+.topic-card-banner.system           { background: linear-gradient(135deg, #1F9D55, #54C684); }
 /* Tingkatan 5 topics */
-.topic-card-banner.ubahan           { background: linear-gradient(135deg, #EF4444, #F87171); font-size: 28px; }
-.topic-card-banner.matriks          { background: linear-gradient(135deg, #DC2626, #EF4444); font-size: 28px; }
+.topic-card-banner.ubahan           { background: linear-gradient(135deg, #EF4444, #F87171); }
+.topic-card-banner.matriks          { background: linear-gradient(135deg, #DC2626, #EF4444); }
 
 .topic-card-body { padding: 24px; }
-/* Bab (chapter) pill badge shown above the topic title */
-.topic-card-bab {
-  display: inline-block;
+/* Chapter (Bab) label — the topic name now lives in the banner above */
+.topic-card-title {
   font-family: 'Fredoka', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 17px;
+  margin-bottom: 6px;
   color: var(--purple);
-  background: rgba(124, 58, 237, 0.10);
-  padding: 4px 12px;
-  border-radius: 999px;
-  margin-bottom: 10px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
 }
-.topic-card-title { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 22px; margin-bottom: 6px; }
 .topic-card-desc { font-size: 14.5px; color: var(--text-muted); line-height: 1.55; margin-bottom: 18px; }
 .topic-card-link {
   display: inline-flex;
@@ -575,6 +574,8 @@ button { font: inherit; }
 .quiz-topic-icon.green-bg  { background: #E2F5EA; color: var(--green); font-size: 20px; }
 .quiz-topic-icon.blue-bg   { background: #DBEAFE; color: var(--blue); font-size: 18px; }
 .quiz-topic-icon.red-bg    { background: #FEE2E2; color: var(--red);  font-size: 20px; }
+/* Chapter label (e.g. "Bab 5") needs a smaller size than a formula icon */
+.quiz-topic-icon.bab { font-size: 15px; letter-spacing: 0.3px; }
 
 .quiz-topic-title { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 21px; margin-bottom: 6px; }
 .quiz-topic-meta { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
@@ -605,6 +606,23 @@ button { font: inherit; }
 }
 .quiz-header-title { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 22px; }
 .quiz-header-count { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 15px; color: var(--text-muted); }
+.quiz-header-meta { display: flex; align-items: center; gap: 14px; }
+
+/* Stopwatch chip in the quiz header */
+.quiz-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--purple);
+  background: rgba(124, 58, 237, 0.10);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.quiz-timer-icon { font-size: 14px; line-height: 1; }
 
 .progress-track {
   height: 12px;
@@ -1728,7 +1746,15 @@ button { font: inherit; }
 .results-topic {
   font-size: 14px;
   color: var(--text-muted);
-  margin-bottom: 28px;
+  margin-bottom: 8px;
+}
+.results-time {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--purple);
+  margin-bottom: 24px;
+  font-variant-numeric: tabular-nums;
 }
 .results-actions {
   display: flex;
@@ -1870,6 +1896,15 @@ button { font: inherit; }
 .sb-score { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 16px; color: var(--purple); }
 .sb-pct { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 16px; min-width: 46px; text-align: center; }
 .sb-date { font-size: 12px; color: var(--text-muted); min-width: 80px; text-align: right; }
+.sb-time {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--purple);
+  min-width: 52px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
 
 .sb-clear-wrap { text-align: center; margin-top: 28px; }
 .sb-clear-btn {
@@ -1898,7 +1933,6 @@ button { font: inherit; }
 }
 .game-card-banner.dragdrop { background: linear-gradient(135deg, #7C3AED, #A06BF5); flex-direction: column; }
 .game-card-banner.wordmatch { background: linear-gradient(135deg, #F59E0B, #FBC04A); flex-direction: column; }
-.game-card-banner.bubblepop { background: linear-gradient(135deg, #10B981, #34D399); flex-direction: column; }
 
 /* =========================================================
    Drag & Drop — game page
@@ -1928,6 +1962,19 @@ button { font: inherit; }
   font-weight: 600;
   color: #1F9D55;
   opacity: 0.7;
+}
+/* A term whose one attempt has been used up and was wrong — locked for good */
+.dd-term-failed {
+  background: #FEE2E2;
+  border: 2px solid #F3A0A0;
+  border-radius: 14px;
+  padding: 12px 20px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  color: #B91C1C;
+  opacity: 0.75;
+  cursor: not-allowed;
+  text-decoration: line-through;
 }
 .dd-target-done {
   background: #F2FBF5;
@@ -1982,89 +2029,6 @@ button { font: inherit; }
 .wm-item-sel { border-color: var(--purple) !important; background: #F4EFFE !important; box-shadow: 0 4px 12px rgba(124,58,237,0.2); }
 .wm-item-matched { border-radius: 14px; padding: 13px 16px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; background: var(--green); color: #fff; }
 .wm-item.wm-item-def.wm-item-matched { background: #E2F5EA; color: #1F9D55; border: 2px solid #6FCF8E; }
-
-/* =========================================================
-   Bubble Pop — game page
-   ========================================================= */
-.bubble-card {
-  background: #FFFFFF;
-  border: 1px solid #ECE7FB;
-  border-radius: 28px;
-  padding: 36px;
-  box-shadow: 0 12px 36px rgba(91,33,182,0.09);
-  text-align: center;
-}
-.bubble-question {
-  font-family: 'Fredoka', sans-serif;
-  font-weight: 700;
-  font-size: 28px;
-  color: #2E2A45;
-  margin-bottom: 32px;
-  line-height: 1.4;
-}
-.bubble-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  justify-content: center;
-  margin-bottom: 24px;
-}
-.bubble-btn {
-  min-width: 140px;
-  padding: 18px 28px;
-  border-radius: 20px;
-  border: 3px solid #ECE7FB;
-  background: #fff;
-  font-family: 'Fredoka', sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  color: #5B21B6;
-  cursor: pointer;
-  transition: all 0.2s;
-  box-shadow: 0 6px 18px rgba(124,58,237,0.12);
-}
-.bubble-btn:hover:not(:disabled) {
-  border-color: #C9B6F6;
-  background: #FAF8FF;
-  transform: translateY(-4px) scale(1.04);
-  box-shadow: 0 12px 28px rgba(124,58,237,0.22);
-}
-.bubble-btn:active:not(:disabled) { transform: scale(0.97); }
-.bubble-btn.bubble-selected { border-color: var(--purple); background: #F4EFFE; }
-.bubble-btn.bubble-correct { border-color: var(--green); background: #E2F5EA; color: var(--green); animation: bubblePop 0.4s cubic-bezier(0.34,1.56,0.64,1); }
-.bubble-btn.bubble-wrong { border-color: var(--red); background: #FEE2E2; color: var(--red); animation: shake 0.4s ease; }
-@keyframes bubblePop {
-  0% { transform: scale(0.7); }
-  60% { transform: scale(1.15); }
-  100% { transform: scale(1); }
-}
-.bubble-feedback {
-  font-family: 'Fredoka', sans-serif;
-  font-weight: 700;
-  font-size: 22px;
-  margin-bottom: 20px;
-  animation: fadeSlideUp 0.35s ease;
-}
-.bubble-feedback-correct { color: var(--green); }
-.bubble-feedback-wrong { color: var(--red); }
-.bubble-next-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--purple);
-  color: #fff;
-  border: none;
-  border-radius: 14px;
-  padding: 14px 32px;
-  font-family: 'Fredoka', sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  cursor: pointer;
-  box-shadow: 0 8px 22px rgba(124,58,237,0.35);
-  transition: filter 0.15s;
-  animation: fadeSlideUp 0.35s ease 0.1s both;
-}
-.bubble-next-btn:hover { filter: brightness(1.07); }
 
 @keyframes fadeSlideUp {
   from { opacity: 0; transform: translateY(12px); }
@@ -2212,6 +2176,12 @@ button { font: inherit; }
   .games-grid { grid-template-columns: 1fr; }
   .dd-targets, .wm-columns { grid-template-columns: 1fr; gap: 16px; }
   .owl-slot, .hero-art-glow { width: 240px; height: 240px; }
+  /* Topic names are long — scale the heading down so it does not eat the screen */
+  .section-heading h1 { font-size: 32px; }
+}
+
+@media (max-width: 480px) {
+  .section-heading h1 { font-size: 26px; }
 }
 
 /* =========================================================
@@ -2361,6 +2331,10 @@ button { font: inherit; }
 }
 @media (max-width: 680px) {
   .rocket-game-area { grid-template-columns: 1fr; }
+  /* Scoreboard has 5 columns now — drop the date to keep it readable */
+  .sb-date, .sb-date-col { display: none; }
+  .sb-time { min-width: 44px; }
+  .quiz-header-meta { gap: 10px; }
 }
 
 /* Rocket scene */
@@ -2383,8 +2357,101 @@ button { font: inherit; }
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  transition: bottom 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  /* Kedudukan roket datang daripada nilai kustom CSS yang dikemas kini oleh JS.
+     Ini penting supaya animasi "meluncur" boleh bermula dari kedudukan lama. */
+  bottom: var(--rocket-pos, 12%);
   z-index: 2;
+}
+/* Pembungkus dalaman — supaya lompatan / goncangan tidak rubberah
+   transform translateX(-50%) milik elemen luar. */
+.rocket-rocket-inner { position: relative; display: block; }
+
+/* ── GARISAN PENAMAT (roket mendatar melintang, di bahagian atas scene) ── */
+.rocket-finish {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  z-index: 1;
+  background-color: #111827;
+  background-image:
+    linear-gradient(45deg, #F8FAFC 25%, transparent 25%, transparent 75%, #F8FAFC 75%, #F8FAFC),
+    linear-gradient(45deg, #F8FAFC 25%, #111827 25%, #111827 75%, #F8FAFC 75%, #F8FAFC);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+}
+.rocket-finish-flag {
+  position: absolute;
+  right: 4px;
+  bottom: 8px;
+  font-size: 20px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+  animation: finish-flag-wave 1.6s ease-in-out infinite;
+}
+.rocket-finish-text {
+  position: absolute;
+  left: 6px;
+  bottom: 12px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #FDE68A;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+@keyframes finish-flag-wave {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50%      { transform: rotate(4deg) translateY(-2px); }
+}
+/* Menyala bila roket sudah hampir sampai ke garisan */
+.rocket-finish-near {
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.9);
+  animation: finish-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes finish-pulse {
+  from { filter: brightness(1); }
+  to   { filter: brightness(1.45); }
+}
+
+/* ── ANIMASI GERAKAN ROKET ────────────────────────────────────────── */
+/* Meluncur naik dari kedudukan lama ke kedudukan baharu (jawapan betul) */
+.rocket-glide { animation: rocket-glide-anim 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes rocket-glide-anim {
+  from { bottom: var(--rocket-from, 12%); }
+  to   { bottom: var(--rocket-pos, 12%); }
+}
+/* Lompatan gembira (jawapan betul) */
+.rocket-hop { animation: rocket-hop-anim 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes rocket-hop-anim {
+  0%   { transform: translateY(0) scale(1); }
+  25%  { transform: translateY(-18px) scale(1.12); }
+  55%  { transform: translateY(0) scale(0.94); }
+  75%  { transform: translateY(-6px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+/* Goncangan + undur ke belakang (jawapan salah) */
+.rocket-shake { animation: rocket-shake-anim 0.55s ease-in-out; }
+@keyframes rocket-shake-anim {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  15%      { transform: translateX(-9px) rotate(-9deg); }
+  30%      { transform: translateX(8px) rotate(8deg); }
+  45%      { transform: translateX(-7px) rotate(-6deg); }
+  60%      { transform: translateX(5px) rotate(5deg); }
+  80%      { transform: translateX(-3px) rotate(-3deg); }
+}
+/* Kesan denyutan merah/ hijau pada scene */
+.rocket-scene-hit { animation: rocket-scene-hit-anim 0.55s ease-out; }
+@keyframes rocket-scene-hit-anim {
+  0%   { box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0); }
+  30%  { box-shadow: inset 0 0 70px 12px rgba(239, 68, 68, 0.65); }
+  100% { box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+.rocket-scene-good { animation: rocket-scene-good-anim 0.6s ease-out; }
+@keyframes rocket-scene-good-anim {
+  0%   { box-shadow: inset 0 0 0 0 rgba(52, 211, 153, 0); }
+  35%  { box-shadow: inset 0 0 60px 10px rgba(52, 211, 153, 0.5); }
+  100% { box-shadow: inset 0 0 0 0 rgba(52, 211, 153, 0); }
 }
 .rocket-stars-field { position: absolute; inset: 0; pointer-events: none; }
 .star {
@@ -2486,6 +2553,7 @@ button { font: inherit; }
   margin: 20px auto;
 }
 .rocket-end-emoji { font-size: 72px; margin-bottom: 12px; }
+.rocket-end-screen.rocket-lost { border-top: 6px solid #EF4444; box-shadow: 0 12px 36px rgba(239,68,68,0.18); }
 .rocket-end-screen h2 { font-family: 'Fredoka', sans-serif; font-size: 36px; color: #2E2A45; margin: 0 0 8px; }
 .rocket-end-screen p { color: #6B7280; font-size: 17px; margin: 0 0 20px; }
 .rocket-stars-earned { font-size: 36px; margin-bottom: 16px; letter-spacing: 4px; }
@@ -2598,8 +2666,25 @@ button { font: inherit; }
 .sr-hud-mode { font-family: 'Fredoka', sans-serif; font-size: 14px; font-weight: 600; color: #374151; }
 .sr-hud-q { font-size: 13px; color: #6B7280; }
 .sr-hud-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.sr-timer { font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 800; color: #7C3AED; background: #F3F0FF; border-radius: 10px; padding: 4px 12px; }
-.sr-lives { font-size: 18px; letter-spacing: 2px; }
+.sr-timer { font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 800; color: #7C3AED; background: #F3F0FF; border-radius: 10px; padding: 4px 12px; font-variant-numeric: tabular-nums; }
+.sr-timer-low { color: #DC2626; background: #FEF2F2; animation: sr-timer-pulse 1s ease-in-out infinite; }
+@keyframes sr-timer-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+
+/* Nyawa mod Ketahanan — 3 hati, boleh hilang satu per satu (separuh hati) */
+.sr-lives { display: flex; gap: 6px; align-items: center; }
+.sr-heart { display: inline-block; font-size: 22px; line-height: 1; }
+.sr-heart-full { color: #EF4444; filter: drop-shadow(0 1px 2px rgba(239,68,68,0.35)); }
+.sr-heart-half {
+  background: linear-gradient(to top, #EF4444 50%, #CBD5E1 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.sr-heart-empty { color: #CBD5E1; }
 .sr-score { font-family: 'Fredoka', sans-serif; font-weight: 700; color: #7C3AED; font-size: 15px; }
 .sr-combo { background: linear-gradient(135deg, #F97316, #EF4444); color: white; border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; animation: combo-pulse 0.5s ease-in-out infinite alternate; }
 @keyframes combo-pulse {
@@ -2658,8 +2743,100 @@ button { font: inherit; }
   border-right: 8px solid transparent;
   border-bottom: 18px solid #16A34A;
 }
-.sr-car-scene { position: absolute; transition: left 0.3s ease; }
+.sr-car-scene {
+  position: absolute;
+  /* Kedudukan kereta datang daripada nilai kustom CSS (--car-pos) supaya
+     animasi "meluncur" boleh bermula dari kedudukan lama. */
+  left: var(--car-pos, 18%);
+}
+/* Pembungkus dalaman — supaya lompatan / goncangan tidak rubberah
+   kedudukan positioning milik elemen luar. */
+.sr-car-inner { position: relative; display: block; }
 .sr-car-svg-scene { width: 80px; height: 42px; }
+
+/* ── GARISAN PENAMAT (kereta melaju ke kanan, jadi menegak di sebelah kanan) ── */
+.sr-finish {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  transform: translateX(-50%);
+  z-index: 3;
+  background-color: #111827;
+  background-image:
+    linear-gradient(45deg, #F8FAFC 25%, transparent 25%, transparent 75%, #F8FAFC 75%, #F8FAFC),
+    linear-gradient(45deg, #F8FAFC 25%, #111827 25%, #111827 75%, #F8FAFC 75%, #F8FAFC);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+}
+.sr-finish-flag {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6));
+  animation: finish-flag-wave 1.6s ease-in-out infinite;
+}
+.sr-finish-text {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #FDE68A;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+}
+/* Menyala bila kereta sudah hampir sampai ke garisan */
+.sr-finish-near {
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.9);
+  animation: finish-pulse 0.9s ease-in-out infinite alternate;
+}
+
+/* ── ANIMASI GERAKAN KERETA ────────────────────────────────────────── */
+/* Meluncur ke kanan dari kedudukan lama (jawapan betul) */
+.sr-glide { animation: sr-glide-anim 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes sr-glide-anim {
+  from { left: var(--car-from, 18%); }
+  to   { left: var(--car-pos, 18%); }
+}
+/* Lompatan gembira (jawapan betul) */
+.sr-hop { animation: sr-hop-anim 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes sr-hop-anim {
+  0%   { transform: translateY(0) scale(1); }
+  25%  { transform: translateY(-14px) scale(1.08); }
+  55%  { transform: translateY(0) scale(0.95); }
+  75%  { transform: translateY(-5px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+/* Goncangan + undur ke belakang (jawapan salah) */
+.sr-shake { animation: sr-shake-anim 0.55s ease-in-out; }
+@keyframes sr-shake-anim {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  15%      { transform: translateX(-12px) rotate(-4deg); }
+  30%      { transform: translateX(10px) rotate(3deg); }
+  45%      { transform: translateX(-8px) rotate(-2deg); }
+  60%      { transform: translateX(6px) rotate(2deg); }
+  80%      { transform: translateX(-4px) rotate(-1deg); }
+}
+/* Kesan denyutan merah / hijau pada trek */
+.sr-track-hit { animation: sr-track-hit-anim 0.55s ease-out; }
+@keyframes sr-track-hit-anim {
+  0%   { box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0); }
+  30%  { box-shadow: inset 0 0 70px 12px rgba(239, 68, 68, 0.6); }
+  100% { box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+.sr-track-good { animation: sr-track-good-anim 0.6s ease-out; }
+@keyframes sr-track-good-anim {
+  0%   { box-shadow: inset 0 0 0 0 rgba(52, 211, 153, 0); }
+  35%  { box-shadow: inset 0 0 60px 10px rgba(52, 211, 153, 0.45); }
+  100% { box-shadow: inset 0 0 0 0 rgba(52, 211, 153, 0); }
+}
 .sr-boost-effect {
   position: absolute;
   bottom: -5px;

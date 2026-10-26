@@ -107,6 +107,11 @@ function applyFractionFormat(root) {
         if (parent.classList && (parent.classList.contains('num') || parent.classList.contains('den'))) {
           return NodeFilter.FILTER_REJECT;
         }
+        // Skip anything explicitly marked "no-frac" — e.g. a date like
+        // "26/10/2026" must never be turned into a stacked fraction.
+        if (parent.nodeType === 1 && parent.closest && parent.closest('.no-frac')) {
+          return NodeFilter.FILTER_REJECT;
+        }
         if (!node.nodeValue || !node.nodeValue.includes('/')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
@@ -674,285 +679,338 @@ const SFX = (() => {
 })();
 
 // ---------------------------------------------------------------------------
+// HOVER SOUND — bunyi ringan apabila mouse hovering atas BUTANG sahaja
+// Navbar dikecualikan kerana ia berada di luar #app.
+// ---------------------------------------------------------------------------
+const HoverSound = (() => {
+  const VOLUME = 0.35;
+  let audio = null;
+  let lastBtn = null;   // butang terakhir yang sudah berbunyi
+
+  function getAudio() {
+    if (!audio) {
+      audio = document.getElementById("hover-audio");
+      if (audio) audio.volume = VOLUME;
+    }
+    return audio;
+  }
+
+  function play() {
+    const a = getAudio();
+    if (!a) return;
+    a.currentTime = 0;
+    // Pelayar mungkin memblok bunyi sehingga pengguna klik sesuatu dahulu
+    a.play().catch(() => {});
+  }
+
+  function init() {
+    const app = document.getElementById("app");
+    if (!app) return;
+
+    // Delegasi peristiwa: SATU pendengar sahaja untuk semua butang —
+    // termasuk butang yang dicipta semula setiap kali halaman dilukis.
+    app.addEventListener("mouseover", (e) => {
+      const btn = e.target.closest ? e.target.closest("button") : null;
+      if (!btn || btn.disabled) { lastBtn = null; return; }
+      if (btn === lastBtn) return;          // masih pada butang yang sama
+      lastBtn = btn;
+      play();
+    });
+
+    app.addEventListener("mouseout", (e) => {
+      // Reset bila keluar dari butang, supaya masuk semula akan berbunyi
+      const to = (e.relatedTarget && e.relatedTarget.closest)
+        ? e.relatedTarget.closest("button") : null;
+      if (to !== lastBtn) lastBtn = null;
+    });
+  }
+
+  return { init, play };
+})();
+
+HoverSound.init();
+
+// ---------------------------------------------------------------------------
 // QUIZ DATA — extra questions per topic beyond what's in DATA.opts
 // ---------------------------------------------------------------------------
 // ---------------------------------------------------------------------------
-// QUIZ DATA â€” based on user's 10-page notes (2026)
+// QUIZ DATA — based on user's 10-page notes (2026)
 // Page 1: Ungkapan Algebra + Kuasa Dua + Nisbah Kadaran
 // Pages 2-10: full topic questions
 // ---------------------------------------------------------------------------
 const QUIZ_QUESTIONS = {
   // PAGE 1: Ungkapan Algebra (Bab 5)
   ungkapan: [
-    { q: "Kembangkan 3(2x âˆ’ 5).", opts: ["6x + 15","6x âˆ’ 15","5x âˆ’ 15","6x âˆ’ 8"], ans: 1 },
+    { q: "Kembangkan 3(2x − 5).", opts: ["6x + 15","6x − 15","5x − 15","6x − 8"], ans: 1 },
     { q: "Kembangkan 4(x + 3).", opts: ["4x + 12","4x + 7","x + 12","4x + 3"], ans: 0 },
-    { q: "Faktorkan 6x + 9.", opts: ["3(2x + 3)","2(3x + 4)","6(x + 9)","3(2x âˆ’ 3)"], ans: 0 },
-    { q: "Kembangkan 2(5x âˆ’ 1).", opts: ["10x + 2","10x âˆ’ 2","7x âˆ’ 1","10x âˆ’ 1"], ans: 1 },
-    { q: "Faktorkan 8x + 12.", opts: ["4(2x + 3)","2(4x + 6)","8(x + 1)","4(2x âˆ’ 3)"], ans: 0 },
-    { q: "Kembangkan 5(2x + 3y).", opts: ["10x + 3y","10x + 15y","7x + 3y","10x âˆ’ 15y"], ans: 1 },
-    { q: "Faktorkan 12x âˆ’ 18.", opts: ["6(2x âˆ’ 3)","3(4x âˆ’ 6)","4(3x âˆ’ 4)","12(x âˆ’ 2)"], ans: 0 },
-    { q: "Kembangkan 3(4x + 2).", opts: ["12x + 6","7x + 2","12x + 2","12x âˆ’ 6"], ans: 0 },
-    { q: "Faktorkan 5x + 10.", opts: ["5(x + 2)","5(x + 10)","x(x + 10)","5(x âˆ’ 2)"], ans: 0 },
-    { q: "Kembangkan âˆ’2(3x + 4).", opts: ["âˆ’6x + 8","âˆ’6x âˆ’ 8","6x âˆ’ 8","âˆ’6x + 4"], ans: 1 },
-    { q: "Faktorkan 6xÂ² + 9x.", opts: ["3x(2x + 3)","3(2xÂ² + 3x)","6x(x + 9)","x(6x + 9)"], ans: 0 },
-    { q: "Kembangkan 7(2x âˆ’ 3).", opts: ["14x âˆ’ 21","14x + 21","9x âˆ’ 21","14x âˆ’ 3"], ans: 0 },
-    { q: "Faktorkan 14x + 21.", opts: ["7(2x + 3)","7(2x âˆ’ 3)","14(x + 21)","3(4x + 7)"], ans: 0 },
-    { q: "Kembangkan x(x + 4).", opts: ["xÂ² + 4x","xÂ² + 4","2x + 4","xÂ² + x + 4"], ans: 0 },
-    { q: "Faktorkan xÂ² + 7x + 12.", opts: ["(x+3)(x+4)","(x+2)(x+5)","(x+1)(x+12)","(x+6)(x+2)"], ans: 0 },
-    { q: "Kembangkan 2x(x âˆ’ 5).", opts: ["2xÂ² âˆ’ 10x","2xÂ² + 10x","2x âˆ’ 10x","xÂ² âˆ’ 10x"], ans: 0 },
+    { q: "Faktorkan 6x + 9.", opts: ["3(2x + 3)","2(3x + 4)","6(x + 9)","3(2x − 3)"], ans: 0 },
+    { q: "Kembangkan 2(5x − 1).", opts: ["10x + 2","10x − 2","7x − 1","10x − 1"], ans: 1 },
+    { q: "Faktorkan 8x + 12.", opts: ["4(2x + 3)","2(4x + 6)","8(x + 1)","4(2x − 3)"], ans: 0 },
+    { q: "Kembangkan 5(2x + 3y).", opts: ["10x + 3y","10x + 15y","7x + 3y","10x − 15y"], ans: 1 },
+    { q: "Faktorkan 12x − 18.", opts: ["6(2x − 3)","3(4x − 6)","4(3x − 4)","12(x − 2)"], ans: 0 },
+    { q: "Kembangkan 3(4x + 2).", opts: ["12x + 6","7x + 2","12x + 2","12x − 6"], ans: 0 },
+    { q: "Faktorkan 5x + 10.", opts: ["5(x + 2)","5(x + 10)","x(x + 10)","5(x − 2)"], ans: 0 },
+    { q: "Kembangkan −2(3x + 4).", opts: ["−6x + 8","−6x − 8","6x − 8","−6x + 4"], ans: 1 },
+    { q: "Faktorkan 6x² + 9x.", opts: ["3x(2x + 3)","3(2x² + 3x)","6x(x + 9)","x(6x + 9)"], ans: 0 },
+    { q: "Kembangkan 7(2x − 3).", opts: ["14x − 21","14x + 21","9x − 21","14x − 3"], ans: 0 },
+    { q: "Faktorkan 14x + 21.", opts: ["7(2x + 3)","7(2x − 3)","14(x + 21)","3(4x + 7)"], ans: 0 },
+    { q: "Kembangkan x(x + 4).", opts: ["x² + 4x","x² + 4","2x + 4","x² + x + 4"], ans: 0 },
+    { q: "Faktorkan x² + 7x + 12.", opts: ["(x+3)(x+4)","(x+2)(x+5)","(x+1)(x+12)","(x+6)(x+2)"], ans: 0 },
+    { q: "Kembangkan 2x(x − 5).", opts: ["2x² − 10x","2x² + 10x","2x − 10x","x² − 10x"], ans: 0 },
     { q: "Faktorkan 4x + 8.", opts: ["4(x + 2)","2(2x + 4)","4(x + 8)","8(x + 1)"], ans: 0 },
-    { q: "Kembangkan 3(2x + 5) âˆ’ x.", opts: ["5x + 15","6x + 15","5x âˆ’ 15","6x âˆ’ 5"], ans: 0 },
-    { q: "Punca kuasa dua sempurna seterusnya selepas 36.", opts: ["49","45","48","42"], ans: 0 },
-    { q: "3Â² + 4Â² = ?", opts: ["25","7","12","49"], ans: 0 },
-    { q: "Kuasa dua sempurna: 1, 4, 9, 16, 25, ?", opts: ["36","35","32","49"], ans: 0 },
-    { q: "Kuasa tiga sempurna: 1, 8, 27, 64, ?", opts: ["125","100","121","216"], ans: 0 },
-    { q: "1Â² = ?", opts: ["1","2","0","âˆ’1"], ans: 0 },
-    { q: "4Â³ = ?", opts: ["64","12","43","48"], ans: 0 },
-    { q: "âˆš144 = ?", opts: ["12","11","14","13"], ans: 0 },
-    { q: "Â³âˆš27 = ?", opts: ["3","9","6","2"], ans: 0 },
+    { q: "Kembangkan 3(2x + 5) − x.", opts: ["5x + 15","6x + 15","5x − 15","6x − 5"], ans: 0 },
   ],
 
-  // PAGE 2: Persamaan Linear (Bab 6) â€” satu pemboleh ubah
+  // PAGE 2: Persamaan Linear (Bab 6) — satu pemboleh ubah
   persamaan_linear: [
-    { q: "Selesaikan: x âˆ’ 8 = 2.", opts: ["x = 6","x = 10","x = âˆ’6","x = 16"], ans: 1 },
+    { q: "Selesaikan: x − 8 = 2.", opts: ["x = 6","x = 10","x = −6","x = 16"], ans: 1 },
     { q: "Selesaikan: 5x + 3 = 18.", opts: ["x = 2","x = 3","x = 4","x = 5"], ans: 1 },
-    { q: "Selesaikan: 3x âˆ’ 2 = 5x.", opts: ["x = âˆ’1","x = 1","x = 2","x = âˆ’2"], ans: 0 },
+    { q: "Selesaikan: 3x − 2 = 5x.", opts: ["x = −1","x = 1","x = 2","x = −2"], ans: 0 },
     { q: "Selesaikan: 2(x + 3) = 10.", opts: ["x = 2","x = 4","x = 1","x = 5"], ans: 0 },
     { q: "Lily beli 5 pen RM y sebatang dan buku RM3. Jumlah RM7. Bentukkan.", opts: ["5y + 3 = 7","y + 3 = 7","5y = 7","5 + 3y = 7"], ans: 0 },
     { q: "Selesaikan: (5x + 8)/2 = 9.", opts: ["x = 2","x = 10","x = 1","x = 5"], ans: 0 },
-    { q: "Selesaikan: 4x âˆ’ 7 = 3x + 5.", opts: ["x = 12","x = âˆ’12","x = 2","x = 1"], ans: 0 },
-    { q: "Selesaikan: 7 âˆ’ 2x = 3.", opts: ["x = 2","x = âˆ’2","x = 5","x = âˆ’5"], ans: 0 },
+    { q: "Selesaikan: 4x − 7 = 3x + 5.", opts: ["x = 12","x = −12","x = 2","x = 1"], ans: 0 },
+    { q: "Selesaikan: 7 − 2x = 3.", opts: ["x = 2","x = −2","x = 5","x = −5"], ans: 0 },
     { q: "Selesaikan: 6x + 1 = 4x + 9.", opts: ["x = 4","x = 3","x = 2","x = 1"], ans: 0 },
     { q: "Selesaikan: x/3 + 2 = 7.", opts: ["x = 12","x = 15","x = 9","x = 6"], ans: 0 },
     { q: "Selesaikan: 5x = 35.", opts: ["x = 7","x = 5","x = 6","x = 8"], ans: 0 },
-    { q: "Selesaikan: 8 âˆ’ 3x = 2.", opts: ["x = 2","x = âˆ’2","x = 3","x = 1"], ans: 0 },
-    { q: "Selesaikan: 2x + 4 = x âˆ’ 3.", opts: ["x = âˆ’7","x = 7","x = âˆ’3","x = 3"], ans: 0 },
-    { q: "Selesaikan: 3(x âˆ’ 2) = 12.", opts: ["x = 6","x = 4","x = 2","x = 8"], ans: 0 },
+    { q: "Selesaikan: 8 − 3x = 2.", opts: ["x = 2","x = −2","x = 3","x = 1"], ans: 0 },
+    { q: "Selesaikan: 2x + 4 = x − 3.", opts: ["x = −7","x = 7","x = −3","x = 3"], ans: 0 },
+    { q: "Selesaikan: 3(x − 2) = 12.", opts: ["x = 6","x = 4","x = 2","x = 8"], ans: 0 },
     { q: "Selesaikan: 4x + 5 = 2x + 11.", opts: ["x = 3","x = 2","x = 4","x = 1"], ans: 0 },
-    { q: "Suatu nombor ditolak dengan 8, bakinya 2. Bentukkan.", opts: ["x âˆ’ 8 = 2","8 âˆ’ x = 2","x + 8 = 2","x/8 = 2"], ans: 0 },
-    { q: "Selesaikan: 2x âˆ’ 3 = 5.", opts: ["x = 4","x = 3","x = 2","x = 1"], ans: 0 },
-    { q: "Selesaikan: 9x âˆ’ 2 = 7x + 4.", opts: ["x = 3","x = 2","x = 1","x = 4"], ans: 0 },
+    { q: "Suatu nombor ditolak dengan 8, bakinya 2. Bentukkan.", opts: ["x − 8 = 2","8 − x = 2","x + 8 = 2","x/8 = 2"], ans: 0 },
+    { q: "Selesaikan: 2x − 3 = 5.", opts: ["x = 4","x = 3","x = 2","x = 1"], ans: 0 },
+    { q: "Selesaikan: 9x − 2 = 7x + 4.", opts: ["x = 3","x = 2","x = 1","x = 4"], ans: 0 },
     { q: "Selesaikan: 3(x + 1) = 2(x + 4).", opts: ["x = 5","x = 3","x = 2","x = 1"], ans: 0 },
   ],
 
   // PAGE 2: Persamaan Linear Serentak
   system: [
-    { q: "Selesaikan: x + y = 5, x âˆ’ y = 1. Nilai x?", opts: ["2","3","4","5"], ans: 1 },
-    { q: "Selesaikan: x âˆ’ 3y = 7 dan 5x + 2y = 1. Nilai y?", opts: ["âˆ’2","2","âˆ’1","1"], ans: 0 },
-    { q: "Selesaikan: 2x + y = 7 dan x âˆ’ y = 2.", opts: ["x=3, y=1","x=2, y=3","x=1, y=5","x=4, y=âˆ’1"], ans: 0 },
+    { q: "Selesaikan: x + y = 5, x − y = 1. Nilai x?", opts: ["2","3","4","5"], ans: 1 },
+    { q: "Selesaikan: x − 3y = 7 dan 5x + 2y = 1. Nilai y?", opts: ["−2","2","−1","1"], ans: 0 },
+    { q: "Selesaikan: 2x + y = 7 dan x − y = 2.", opts: ["x=3, y=1","x=2, y=3","x=1, y=5","x=4, y=−1"], ans: 0 },
     { q: "Kaedah ketiga selesaikan persamaan linear serentak?", opts: ["Kalkulator EQN","Pemfaktoran","Graf","Substitusi"], ans: 0 },
-    { q: "Selesaikan: x + 2y = 6 dan 2x âˆ’ y = 3.", opts: ["x=3, y=1.5","x=2, y=2","x=4, y=1","x=1, y=2"], ans: 0 },
+    { q: "Selesaikan: x + 2y = 6 dan 2x − y = 3.", opts: ["x=3, y=1.5","x=2, y=2","x=4, y=1","x=1, y=2"], ans: 0 },
     { q: "Sistem x + y = 5 dan 2x + 2y = 10 mempunyai...", opts: ["Infiniti penyelesaian","Satu penyelesaian","Tiada penyelesaian","Dua penyelesaian"], ans: 0 },
     { q: "Selesaikan: 3x + 4y = 16 dan x = 2y.", opts: ["x=4, y=2","x=6, y=3","x=2, y=4","x=8, y=1"], ans: 0 },
-    { q: "Darab persamaan pertama dengan 5 untuk selesaikan: 2x âˆ’ 3y = 7 dan 5x + 2y = 1.", opts: ["10x âˆ’ 15y = 35","10x + 15y = 35","10x âˆ’ 15y = âˆ’35","7x âˆ’ 15y = 35"], ans: 0 },
+    { q: "Darab persamaan pertama dengan 5 untuk selesaikan: 2x − 3y = 7 dan 5x + 2y = 1.", opts: ["10x − 15y = 35","10x + 15y = 35","10x − 15y = −35","7x − 15y = 35"], ans: 0 },
     { q: "Kaedah penghapusan digunakan untuk...", opts: ["Hapuskan satu pemboleh ubah","Darab kedua-dua persamaan","Faktorkan persamaan","Lukis graf"], ans: 0 },
-    { q: "Kaedah penggantian â€” langkah pertama...", opts: ["Jadikan satu pemboleh ubah perkara rumus","Darab kedua-dua persamaan","Tolak kedua-dua persamaan","Cari pintasan"], ans: 0 },
+    { q: "Kaedah penggantian — langkah pertama...", opts: ["Jadikan satu pemboleh ubah perkara rumus","Darab kedua-dua persamaan","Tolak kedua-dua persamaan","Cari pintasan"], ans: 0 },
     { q: "Selesaikan: 4x + 3y = 17 dan x = 3.", opts: ["x=3, y=1.67","x=3, y=2","x=3, y=5","x=3, y=3"], ans: 0 },
-    { q: "Jika x = 7 + 3y, gantikan ke 2x + y = 1. Nilai y?", opts: ["y = âˆ’2","y = 2","y = âˆ’1","y = 1"], ans: 0 },
-    { q: "Selesaikan: x + y = 8 dan x âˆ’ y = 4.", opts: ["x=6, y=2","x=5, y=3","x=4, y=4","x=7, y=1"], ans: 0 },
+    { q: "Jika x = 7 + 3y, gantikan ke 2x + y = 1. Nilai y?", opts: ["y = −2","y = 2","y = −1","y = 1"], ans: 0 },
+    { q: "Selesaikan: x + y = 8 dan x − y = 4.", opts: ["x=6, y=2","x=5, y=3","x=4, y=4","x=7, y=1"], ans: 0 },
     { q: "Selesaikan: 3x + 2y = 12 dan x = 2.", opts: ["x=2, y=3","x=2, y=2","x=2, y=6","x=2, y=1"], ans: 0 },
-    { q: "Kalkulator EQN Unknowns 2 â€” cara masukkan?", opts: ["MODE â†’ EQN â†’ Unknowns 2","MODE â†’ CALC â†’ 2","MODE â†’ GRAPH â†’ 2","SHIFT â†’ SOLVE â†’ 2"], ans: 0 },
+    { q: "Kalkulator EQN Unknowns 2 — cara masukkan?", opts: ["MODE → EQN → Unknowns 2","MODE → CALC → 2","MODE → GRAPH → 2","SHIFT → SOLVE → 2"], ans: 0 },
   ],
 
   // PAGE 3: Pemfaktoran & Pecahan Algebra (Bab 2)
   pemfaktoran: [
-    { q: "Faktorkan xÂ² âˆ’ 5x + 6.", opts: ["(xâˆ’2)(xâˆ’3)","(xâˆ’1)(xâˆ’6)","(x+2)(x+3)","(xâˆ’3)(x+2)"], ans: 0 },
-    { q: "Faktorkan xÂ² âˆ’ 9.", opts: ["(xâˆ’3)(x+3)","(xâˆ’9)(x+1)","(xâˆ’3)Â²","(x+3)Â²"], ans: 0 },
-    { q: "Faktorkan 2xÂ² + 6x.", opts: ["2x(x+3)","x(2x+6)","2(xÂ²+3x)","(2x+6)(x)"], ans: 0 },
-    { q: "Faktorkan xÂ² + 4x + 4.", opts: ["(x+2)Â²","(x+1)(x+4)","(x+2)(xâˆ’2)","(x+4)(x+1)"], ans: 0 },
+    { q: "Faktorkan x² − 5x + 6.", opts: ["(x−2)(x−3)","(x−1)(x−6)","(x+2)(x+3)","(x−3)(x+2)"], ans: 0 },
+    { q: "Faktorkan x² − 9.", opts: ["(x−3)(x+3)","(x−9)(x+1)","(x−3)²","(x+3)²"], ans: 0 },
+    { q: "Faktorkan 2x² + 6x.", opts: ["2x(x+3)","x(2x+6)","2(x²+3x)","(2x+6)(x)"], ans: 0 },
+    { q: "Faktorkan x² + 4x + 4.", opts: ["(x+2)²","(x+1)(x+4)","(x+2)(x−2)","(x+4)(x+1)"], ans: 0 },
     { q: "FST bagi 12x + 18.", opts: ["6","3","2","12"], ans: 0 },
-    { q: "Faktorkan xÂ² âˆ’ 4x âˆ’ 12.", opts: ["(xâˆ’6)(x+2)","(xâˆ’3)(x+4)","(x+6)(xâˆ’2)","(xâˆ’2)(x+6)"], ans: 0 },
-    { q: "Faktorkan 3xÂ² + 9x.", opts: ["3x(x+3)","3(xÂ²+3x)","x(3x+9)","(3x+3)(x+3)"], ans: 0 },
-    { q: "Faktorkan xÂ² + 6x + 8.", opts: ["(x+2)(x+4)","(x+1)(x+8)","(x+3)(x+3)","(x+8)(xâˆ’1)"], ans: 0 },
-    { q: "FST bagi 8xÂ² âˆ’ 12x.", opts: ["4x","4","2x","8"], ans: 0 },
-    { q: "Faktorkan xÂ² âˆ’ 1.", opts: ["(xâˆ’1)(x+1)","(xâˆ’1)Â²","(x+1)Â²","(xâˆ’1)(xâˆ’1)"], ans: 0 },
-    { q: "Faktorkan xÂ² + 7x + 12.", opts: ["(x+3)(x+4)","(x+2)(x+5)","(x+1)(x+12)","(x+6)(x+2)"], ans: 0 },
+    { q: "Faktorkan x² − 4x − 12.", opts: ["(x−6)(x+2)","(x−3)(x+4)","(x+6)(x−2)","(x−2)(x+6)"], ans: 0 },
+    { q: "Faktorkan 3x² + 9x.", opts: ["3x(x+3)","3(x²+3x)","x(3x+9)","(3x+3)(x+3)"], ans: 0 },
+    { q: "Faktorkan x² + 6x + 8.", opts: ["(x+2)(x+4)","(x+1)(x+8)","(x+3)(x+3)","(x+8)(x−1)"], ans: 0 },
+    { q: "FST bagi 8x² − 12x.", opts: ["4x","4","2x","8"], ans: 0 },
+    { q: "Faktorkan x² − 1.", opts: ["(x−1)(x+1)","(x−1)²","(x+1)²","(x−1)(x−1)"], ans: 0 },
+    { q: "Faktorkan x² + 7x + 12.", opts: ["(x+3)(x+4)","(x+2)(x+5)","(x+1)(x+12)","(x+6)(x+2)"], ans: 0 },
     { q: "Faktorkan 18 + 24x (FSTB).", opts: ["6(3+4x)","3(6+8x)","12(1.5+2x)","2(9+12x)"], ans: 0 },
-    { q: "Faktorkan 5xÂ² âˆ’ 80 (FSTB dulu).", opts: ["5(xÂ²âˆ’16)","5(xâˆ’4)(x+4)","5(xâˆ’4)Â²","5x(xâˆ’16)"], ans: 0 },
-    { q: "Faktorkan xÂ² + 2x.", opts: ["x(x+2)","x(xâˆ’2)","(x+1)(x+1)","2(x+xÂ²)"], ans: 0 },
-    { q: "Faktorkan 25 âˆ’ xÂ².", opts: ["(5âˆ’x)(5+x)","(xâˆ’5)(x+5)","(5âˆ’x)Â²","(xâˆ’25)(x+1)"], ans: 0 },
-    { q: "Kembangkan (3x + 2)Â².", opts: ["9xÂ² + 12x + 4","6xÂ² + 12x + 4","9xÂ² + 4","3xÂ² + 12x + 4"], ans: 0 },
-    { q: "Kembangkan (x âˆ’ 4)Â².", opts: ["xÂ² âˆ’ 8x + 16","xÂ² âˆ’ 8x âˆ’ 16","xÂ² âˆ’ 4x + 16","xÂ² âˆ’ 16"], ans: 0 },
-    { q: "Faktorkan xÂ² + 8x + 15.", opts: ["(x+3)(x+5)","(x+1)(x+15)","(x+3)(x+3)","(x+8)(x+7)"], ans: 0 },
-    { q: "FST bagi 6xÂ² âˆ’ 9x.", opts: ["3x","3","6x","9x"], ans: 0 },
-    { q: "Kembangkan 4(3x âˆ’ 5).", opts: ["12x âˆ’ 20","12x + 20","7x âˆ’ 5","12x âˆ’ 5"], ans: 0 },
+    { q: "Faktorkan 5x² − 80 (FSTB dulu).", opts: ["5(x²−16)","5(x−4)(x+4)","5(x−4)²","5x(x−16)"], ans: 0 },
+    { q: "Faktorkan x² + 2x.", opts: ["x(x+2)","x(x−2)","(x+1)(x+1)","2(x+x²)"], ans: 0 },
+    { q: "Faktorkan 25 − x².", opts: ["(5−x)(5+x)","(x−5)(x+5)","(5−x)²","(x−25)(x+1)"], ans: 0 },
+    { q: "Kembangkan (3x + 2)².", opts: ["9x² + 12x + 4","6x² + 12x + 4","9x² + 4","3x² + 12x + 4"], ans: 0 },
+    { q: "Kembangkan (x − 4)².", opts: ["x² − 8x + 16","x² − 8x − 16","x² − 4x + 16","x² − 16"], ans: 0 },
+    { q: "Faktorkan x² + 8x + 15.", opts: ["(x+3)(x+5)","(x+1)(x+15)","(x+3)(x+3)","(x+8)(x+7)"], ans: 0 },
+    { q: "FST bagi 6x² − 9x.", opts: ["3x","3","6x","9x"], ans: 0 },
+    { q: "Kembangkan 4(3x − 5).", opts: ["12x − 20","12x + 20","7x − 5","12x − 5"], ans: 0 },
   ],
 
   // PAGE 3: Pecahan Algebra
   pecahan: [
-    { q: "Permudahkan: 2/(x+1) + 3/(x+2)", opts: ["(5x+7)/((x+1)(x+2))","(5x+5)/((x+1)(x+2))","(2x+3)/((x+1)(x+2))","(5x+7)/(xÂ²+3x+2)"], ans: 0 },
-    { q: "Permudahkan: (7x+2)/(2x) âˆ’ (xâˆ’5)/(2x)", opts: ["(6x+7)/(2x)","(6xâˆ’3)/(2x)","(8xâˆ’3)/(2x)","(6x+7)/(4x)"], ans: 0 },
-    { q: "Permudahkan: (xÂ²âˆ’9)/(xâˆ’3)", opts: ["x+3","xâˆ’3","xÂ²âˆ’9","x"], ans: 0 },
-    { q: "Darab: (x/2) Ã— (4/x)", opts: ["2","x/2","4","2/x"], ans: 0 },
-    { q: "Bahagi: (xÂ²âˆ’4) Ã· (xâˆ’2)", opts: ["x+2","xâˆ’2","xÂ²âˆ’4","x"], ans: 0 },
+    { q: "Permudahkan: 2/(x+1) + 3/(x+2)", opts: ["(5x+7)/((x+1)(x+2))","(5x+5)/((x+1)(x+2))","(2x+3)/((x+1)(x+2))","(5x+7)/(x²+3x+2)"], ans: 0 },
+    { q: "Permudahkan: (7x+2)/(2x) − (x−5)/(2x)", opts: ["(6x+7)/(2x)","(6x−3)/(2x)","(8x−3)/(2x)","(6x+7)/(4x)"], ans: 0 },
+    { q: "Permudahkan: (x²−9)/(x−3)", opts: ["x+3","x−3","x²−9","x"], ans: 0 },
+    { q: "Darab: (x/2) × (4/x)", opts: ["2","x/2","4","2/x"], ans: 0 },
+    { q: "Bahagi: (x²−4) ÷ (x−2)", opts: ["x+2","x−2","x²−4","x"], ans: 0 },
     { q: "Permudahkan: (3x+6)/3", opts: ["x+2","3x+2","x+6","3x+6"], ans: 0 },
-    { q: "Faktorkan dan permudahkan: (xÂ²âˆ’4)/(x+2)", opts: ["xâˆ’2","x+2","xÂ²âˆ’4","x"], ans: 0 },
+    { q: "Faktorkan dan permudahkan: (x²−4)/(x+2)", opts: ["x−2","x+2","x²−4","x"], ans: 0 },
     { q: "Permudahkan: 4/(x+1) + 2/(x+1)", opts: ["6/(x+1)","6x+6","2/(x+1)","6x/(x+1)"], ans: 0 },
   ],
 
   // PAGE 4: Rumus Algebra (Bab 3)
   rumus: [
-    { q: "Diberi A = Â½bh, ungkapkan h sebagai perkara rumus.", opts: ["h = 2A/b","h = A/2b","h = Ab/2","h = 2b/A"], ans: 0 },
-    { q: "Diberi y = mx + c, ungkapkan m sebagai perkara rumus.", opts: ["m = (y âˆ’ c)/x","m = y âˆ’ c/x","m = y/x âˆ’ c","m = (y + c)/x"], ans: 0 },
-    { q: "Diberi v = u + at, ungkapkan t sebagai perkara rumus.", opts: ["t = (v âˆ’ u)/a","t = v + u âˆ’ a","t = v/a âˆ’ u","t = v âˆ’ u + a"], ans: 0 },
-    { q: "Diberi K = 2Ï€r, ungkapkan r sebagai perkara rumus.", opts: ["r = K/2Ï€","r = 2Ï€/K","r = KÏ€/2","r = 2K/Ï€"], ans: 0 },
-    { q: "Diberi P = 2(L + W), ungkapkan L sebagai perkara rumus.", opts: ["L = P/2 âˆ’ W","L = P âˆ’ 2W","L = P/(2W)","L = 2P âˆ’ W"], ans: 0 },
-    { q: "Diberi V = Ï€rÂ²h, ungkapkan h sebagai perkara rumus.", opts: ["h = V/Ï€rÂ²","h = Ï€rÂ²/V","h = VÏ€rÂ²","h = V âˆ’ Ï€rÂ²"], ans: 0 },
-    { q: "Diberi E = mcÂ², ungkapkan m sebagai perkara rumus.", opts: ["m = E/cÂ²","m = cÂ²/E","m = EcÂ²","m = E + cÂ²"], ans: 0 },
-    { q: "Diberi s = ut + Â½atÂ², ungkapkan a sebagai perkara rumus.", opts: ["a = 2(s âˆ’ ut)/tÂ²","a = s/t âˆ’ u","a = 2s/tÂ²","a = (s âˆ’ u)/t"], ans: 0 },
+    { q: "Diberi A = ½bh, ungkapkan h sebagai perkara rumus.", opts: ["h = 2A/b","h = A/2b","h = Ab/2","h = 2b/A"], ans: 0 },
+    { q: "Diberi y = mx + c, ungkapkan m sebagai perkara rumus.", opts: ["m = (y − c)/x","m = y − c/x","m = y/x − c","m = (y + c)/x"], ans: 0 },
+    { q: "Diberi v = u + at, ungkapkan t sebagai perkara rumus.", opts: ["t = (v − u)/a","t = v + u − a","t = v/a − u","t = v − u + a"], ans: 0 },
+    { q: "Diberi K = 2πr, ungkapkan r sebagai perkara rumus.", opts: ["r = K/2π","r = 2π/K","r = Kπ/2","r = 2K/π"], ans: 0 },
+    { q: "Diberi P = 2(L + W), ungkapkan L sebagai perkara rumus.", opts: ["L = P/2 − W","L = P − 2W","L = P/(2W)","L = 2P − W"], ans: 0 },
+    { q: "Diberi V = πr²h, ungkapkan h sebagai perkara rumus.", opts: ["h = V/πr²","h = πr²/V","h = Vπr²","h = V − πr²"], ans: 0 },
+    { q: "Diberi E = mc², ungkapkan m sebagai perkara rumus.", opts: ["m = E/c²","m = c²/E","m = Ec²","m = E + c²"], ans: 0 },
+    { q: "Diberi s = ut + ½at², ungkapkan a sebagai perkara rumus.", opts: ["a = 2(s − ut)/t²","a = s/t − u","a = 2s/t²","a = (s − u)/t"], ans: 0 },
     { q: "Diberi d = vt, ungkapkan v sebagai perkara rumus.", opts: ["v = d/t","v = dt","v = t/d","v = d + t"], ans: 0 },
-    { q: "Diberi A = Ï€rÂ², ungkapkan r sebagai perkara rumus.", opts: ["r = âˆš(A/Ï€)","r = A/Ï€","r = âˆšAÏ€","r = Ï€/âˆšA"], ans: 0 },
+    { q: "Diberi A = πr², ungkapkan r sebagai perkara rumus.", opts: ["r = √(A/π)","r = A/π","r = √Aπ","r = π/√A"], ans: 0 },
     { q: "Perkara rumus ialah pemboleh ubah yang...", opts: ["Hanya ada 1 di hadapan dengan pekali 1","Mempunyai pekali terbesar","Berada di penyebut","Mempunyai kuasa 2"], ans: 0 },
-    { q: "Kaedah pindah: + â†” âˆ’ dan Ã— â†” Ã·. Betul atau salah?", opts: ["Betul","Salah","Bergantung","Hanya Ã— â†” Ã·"], ans: 0 },
+    { q: "Kaedah pindah: + ↔ − dan × ↔ ÷. Betul atau salah?", opts: ["Betul","Salah","Bergantung","Hanya × ↔ ÷"], ans: 0 },
     { q: "Rumus algebra menghubungkan...", opts: ["Beberapa pemboleh ubah","Hanya satu pemboleh ubah","Nombor sahaja","Tiada pemboleh ubah"], ans: 0 },
-    { q: "Diberi K = 3a + 2b, ungkapkan a sebagai perkara rumus.", opts: ["a = (K âˆ’ 2b)/3","a = K/3 âˆ’ 2b","a = K âˆ’ 2b/3","a = 3K âˆ’ 2b"], ans: 0 },
-    { q: "Diberi s = ut + Â½atÂ², cari s apabila u = 5, t = 2, a = 3.", opts: ["s = 16","s = 14","s = 10","s = 12"], ans: 0 },
-    { q: "Diberi y = 7t âˆ’ 5, cari y apabila t = 3.", opts: ["y = 16","y = 26","y = 7","y = 11"], ans: 0 },
-    { q: "Diberi 3z = 4t + u, cari z apabila t = âˆ’1 dan u = âˆ’11.", opts: ["z = 2","z = âˆ’2","z = 1","z = âˆ’1"], ans: 0 },
-    { q: "Kaedah pindah: apabila pindah kawasan, operasi bertukar.", opts: ["+ â†” âˆ’ dan Ã— â†” Ã·","+ â†” Ã— dan âˆ’ â†” Ã·","Semua tetap","Hanya + â†” âˆ’"], ans: 0 },
+    { q: "Diberi K = 3a + 2b, ungkapkan a sebagai perkara rumus.", opts: ["a = (K − 2b)/3","a = K/3 − 2b","a = K − 2b/3","a = 3K − 2b"], ans: 0 },
+    { q: "Diberi s = ut + ½at², cari s apabila u = 5, t = 2, a = 3.", opts: ["s = 16","s = 14","s = 10","s = 12"], ans: 0 },
+    { q: "Diberi y = 7t − 5, cari y apabila t = 3.", opts: ["y = 16","y = 26","y = 7","y = 11"], ans: 0 },
+    { q: "Diberi 3z = 4t + u, cari z apabila t = −1 dan u = −11.", opts: ["z = 2","z = −2","z = 1","z = −1"], ans: 0 },
+    { q: "Kaedah pindah: apabila pindah kawasan, operasi bertukar.", opts: ["+ ↔ − dan × ↔ ÷","+ ↔ × dan − ↔ ÷","Semua tetap","Hanya + ↔ −"], ans: 0 },
   ],
 
   // PAGE 5: Indeks (Bab 1)
   indeks: [
-    { q: "Nilai 2â´.", opts: ["8","16","6","4"], ans: 1 },
-    { q: "Permudahkan xâ¶ Ã— xÂ².", opts: ["xâ¸","xâ´","xÂ¹Â²","xÂ³"], ans: 0 },
-    { q: "Permudahkan (xÂ³)Â².", opts: ["xâµ","xâ¶","xâ¹","xÂ¹"], ans: 1 },
-    { q: "Nilai 3â°.", opts: ["0","1","3","9"], ans: 1 },
-    { q: "Permudahkan yâ· Ã· yÂ³.", opts: ["yâ´","yÂ¹â°","yÂ²","yâ»â´"], ans: 0 },
-    { q: "Nilai 2â»Â³.", opts: ["âˆ’8","1/8","8","âˆ’1/8"], ans: 1 },
-    { q: "Permudahkan aÂ² Ã— aâ´ Ã· aÂ³.", opts: ["aÂ³","aâµ","aÂ²","aâ´"], ans: 0 },
-    { q: "Nilai 5Â¹.", opts: ["1","5","0","25"], ans: 1 },
-    { q: "Permudahkan 10â¶ Ã· 10Â².", opts: ["10â´","10Â³","10â¸","10â»â´"], ans: 0 },
-    { q: "Permudahkan mâµ Ã— m.", opts: ["mâ¶","mâµ","2mâµ","mâ´"], ans: 0 },
-    { q: "Nilai 4Â².", opts: ["8","16","6","4"], ans: 1 },
-    { q: "Permudahkan (pÂ³)â´.", opts: ["pâ·","pÂ¹Â²","pâ¸â´","pÂ³â´"], ans: 1 },
-    { q: "Nilai 7â°.", opts: ["0","1","7","14"], ans: 1 },
-    { q: "Permudahkan xâ¸ Ã· xÂ³.", opts: ["xâµ","xÂ¹Â¹","xÂ³","xâ»âµ"], ans: 0 },
-    { q: "Nilai 3â»Â².", opts: ["âˆ’9","1/9","9","âˆ’1/9"], ans: 1 },
-    { q: "Permudahkan 5Â² Ã— 5Â³.", opts: ["5âµ","5â¶","25âµ","5Â²âºÂ³"], ans: 0 },
-    { q: "Nilai 10â° + 2Â³.", opts: ["9","11","8","10"], ans: 0 },
-    { q: "Permudahkan (2x)Â³.", opts: ["8xÂ³","6xÂ³","2xÂ³","8x"], ans: 0 },
-    { q: "Nilai âˆš144.", opts: ["11","12","13","14"], ans: 1 },
-    { q: "Nilai 3Â³.", opts: ["9","27","6","12"], ans: 1 },
+    { q: "Nilai 2⁴.", opts: ["8","16","6","4"], ans: 1 },
+    { q: "Permudahkan x⁶ × x².", opts: ["x⁸","x⁴","x¹²","x³"], ans: 0 },
+    { q: "Permudahkan (x³)².", opts: ["x⁵","x⁶","x⁹","x¹"], ans: 1 },
+    { q: "Nilai 3⁰.", opts: ["0","1","3","9"], ans: 1 },
+    { q: "Permudahkan y⁷ ÷ y³.", opts: ["y⁴","y¹⁰","y²","y⁻⁴"], ans: 0 },
+    { q: "Nilai 2⁻³.", opts: ["−8","1/8","8","−1/8"], ans: 1 },
+    { q: "Permudahkan a² × a⁴ ÷ a³.", opts: ["a³","a⁵","a²","a⁴"], ans: 0 },
+    { q: "Nilai 5¹.", opts: ["1","5","0","25"], ans: 1 },
+    { q: "Permudahkan 10⁶ ÷ 10².", opts: ["10⁴","10³","10⁸","10⁻⁴"], ans: 0 },
+    { q: "Permudahkan m⁵ × m.", opts: ["m⁶","m⁵","2m⁵","m⁴"], ans: 0 },
+    { q: "Nilai 4².", opts: ["8","16","6","4"], ans: 1 },
+    { q: "Permudahkan (p³)⁴.", opts: ["p⁷","p¹²","p⁸⁴","p³⁴"], ans: 1 },
+    { q: "Nilai 7⁰.", opts: ["0","1","7","14"], ans: 1 },
+    { q: "Permudahkan x⁸ ÷ x³.", opts: ["x⁵","x¹¹","x³","x⁻⁵"], ans: 0 },
+    { q: "Nilai 3⁻².", opts: ["−9","1/9","9","−1/9"], ans: 1 },
+    { q: "Permudahkan 5² × 5³.", opts: ["5⁵","5⁶","25⁵","5²⁺³"], ans: 0 },
+    { q: "Nilai 10⁰ + 2³.", opts: ["9","11","8","10"], ans: 0 },
+    { q: "Permudahkan (2x)³.", opts: ["8x³","6x³","2x³","8x"], ans: 0 },
+    { q: "Nilai √144.", opts: ["11","12","13","14"], ans: 1 },
+    { q: "Nilai 3³.", opts: ["9","27","6","12"], ans: 1 },
   ],
 
   // PAGE 6: Garis Lurus (Bab 9)
   linear: [
-    { q: "Apakah kecerunan garis y = 4x âˆ’ 7?", opts: ["âˆ’7","4","7","âˆ’4"], ans: 1 },
-    { q: "Apakah pintasan-y bagi garis y = 3x + 5?", opts: ["3","5","âˆ’3","âˆ’5"], ans: 1 },
+    { q: "Apakah kecerunan garis y = 4x − 7?", opts: ["−7","4","7","−4"], ans: 1 },
+    { q: "Apakah pintasan-y bagi garis y = 3x + 5?", opts: ["3","5","−3","−5"], ans: 1 },
     { q: "Cari kecerunan garis melalui (1,2) dan (3,8).", opts: ["2","3","1","4"], ans: 1 },
     { q: "Garis y = 2x + c melalui (1,5). Cari c.", opts: ["3","2","5","1"], ans: 0 },
     { q: "Apakah kecerunan garis x = 7?", opts: ["0","1","7","tak terdefinisi"], ans: 3 },
-    { q: "Garis selari dengan y = 3x + 1 mestilah mempunyai kecerunan...", opts: ["1","3","âˆ’3","0"], ans: 1 },
-    { q: "Cari kecerunan garis melalui (âˆ’2,3) dan (2,11).", opts: ["2","1","4","3"], ans: 0 },
-    { q: "Persamaan garis dengan kecerunan 2 dan pintasan-y âˆ’3.", opts: ["y = 2x âˆ’ 3","y = âˆ’2x + 3","y = 3x âˆ’ 2","y = 2x + 3"], ans: 0 },
+    { q: "Garis selari dengan y = 3x + 1 mestilah mempunyai kecerunan...", opts: ["1","3","−3","0"], ans: 1 },
+    { q: "Cari kecerunan garis melalui (−2,3) dan (2,11).", opts: ["2","1","4","3"], ans: 0 },
+    { q: "Persamaan garis dengan kecerunan 2 dan pintasan-y −3.", opts: ["y = 2x − 3","y = −2x + 3","y = 3x − 2","y = 2x + 3"], ans: 0 },
     { q: "Kecerunan garis 2y = 6x + 4.", opts: ["2","3","6","4"], ans: 1 },
-    { q: "Titik persilangan y = x + 1 dan y = 2x âˆ’ 2.", opts: ["(3, 4)","(1, 2)","(2, 3)","(âˆ’3, âˆ’2)"], ans: 0 },
+    { q: "Titik persilangan y = x + 1 dan y = 2x − 2.", opts: ["(3, 4)","(1, 2)","(2, 3)","(−3, −2)"], ans: 0 },
     { q: "Pintasan-y bagi garis 3x + 2y = 12.", opts: ["6","4","3","2"], ans: 0 },
     { q: "Kecerunan garis melalui (0,0) dan (5,15).", opts: ["3","5","1","2"], ans: 0 },
-    { q: "Persamaan garis selari dengan y = âˆ’2x + 3 melalui (0,5).", opts: ["y = âˆ’2x + 5","y = âˆ’2x âˆ’ 5","y = 2x + 5","y = âˆ’2x + 3"], ans: 0 },
-    { q: "Jika dua garis selari, maka...", opts: ["mâ‚ = mâ‚‚","mâ‚ Ã— mâ‚‚ = âˆ’1","mâ‚ + mâ‚‚ = 0","mâ‚ = âˆ’mâ‚‚"], ans: 0 },
-    { q: "Cari pintasan-x bagi garis 2x + y = 8.", opts: ["4","2","8","âˆ’4"], ans: 0 },
+    { q: "Persamaan garis selari dengan y = −2x + 3 melalui (0,5).", opts: ["y = −2x + 5","y = −2x − 5","y = 2x + 5","y = −2x + 3"], ans: 0 },
+    { q: "Jika dua garis selari, maka...", opts: ["m₁ = m₂","m₁ × m₂ = −1","m₁ + m₂ = 0","m₁ = −m₂"], ans: 0 },
+    { q: "Cari pintasan-x bagi garis 2x + y = 8.", opts: ["4","2","8","−4"], ans: 0 },
     { q: "Graf y = mx + c, c ialah...", opts: ["Pintasan-y","Pintasan-x","Kecerunan","Titik asalan"], ans: 0 },
-    { q: "Titik (2,5) pada garis y = 3x âˆ’ 1?", opts: ["Betul","Salah","Bergantung","Tak tentu"], ans: 0 },
-    { q: "Kecerunan garis mendatar.", opts: ["0","1","âˆž","âˆ’1"], ans: 0 },
+    { q: "Titik (2,5) pada garis y = 3x − 1?", opts: ["Betul","Salah","Bergantung","Tak tentu"], ans: 0 },
+    { q: "Kecerunan garis mendatar.", opts: ["0","1","∞","−1"], ans: 0 },
     { q: "Cari m jika garis melalui (2,3) dan (4,7).", opts: ["2","1","4","3"], ans: 0 },
   ],
 
   // PAGE 7: Fungsi & Persamaan Kuadratik (Bab 1)
   quadratic: [
-    { q: "Bentuk am fungsi kuadratik.", opts: ["f(x) = axÂ² + bx + c","f(x) = ax + b","f(x) = axÂ³ + bx","f(x) = a/x"], ans: 0 },
-    { q: "Faktorkan xÂ² âˆ’ 5x + 6.", opts: ["(xâˆ’2)(xâˆ’3)","(xâˆ’1)(xâˆ’6)","(x+2)(x+3)","(xâˆ’3)(x+2)"], ans: 0 },
-    { q: "Selesaikan xÂ² = 9.", opts: ["x = 3","x = Â±3","x = 9","x = Â±9"], ans: 1 },
-    { q: "Punca xÂ² âˆ’ 3x + 2 = 0.", opts: ["1, 2","1, âˆ’2","âˆ’1, 2","0, 2"], ans: 0 },
-    { q: "Faktorkan xÂ² + 5x + 6.", opts: ["(x+2)(x+3)","(x+1)(x+5)","(xâˆ’2)(xâˆ’3)","(x+6)(xâˆ’1)"], ans: 0 },
-    { q: "Selesaikan xÂ² âˆ’ 4 = 0.", opts: ["x = 2","x = Â±2","x = 4","x = Â±4"], ans: 1 },
-    { q: "Faktorkan 2xÂ² + 5x + 3.", opts: ["(2x+3)(x+1)","(2x+1)(x+3)","(x+3)(2x+1)","(2xâˆ’1)(xâˆ’3)"], ans: 0 },
-    { q: "Punca xÂ² âˆ’ 9 = 0.", opts: ["3","Â±3","9","Â±9"], ans: 1 },
-    { q: "Faktorkan xÂ² âˆ’ 7x + 10.", opts: ["(xâˆ’2)(xâˆ’5)","(xâˆ’1)(xâˆ’10)","(x+2)(x+5)","(xâˆ’2)(x+5)"], ans: 0 },
-    { q: "Selesaikan xÂ² âˆ’ x = 6.", opts: ["x = 3 atau x = âˆ’2","x = 2 atau x = âˆ’3","x = 6 atau x = âˆ’1","x = 1 atau x = 6"], ans: 0 },
+    { q: "Bentuk am fungsi kuadratik.", opts: ["f(x) = ax² + bx + c","f(x) = ax + b","f(x) = ax³ + bx","f(x) = a/x"], ans: 0 },
+    { q: "Faktorkan x² − 5x + 6.", opts: ["(x−2)(x−3)","(x−1)(x−6)","(x+2)(x+3)","(x−3)(x+2)"], ans: 0 },
+    { q: "Selesaikan x² = 9.", opts: ["x = 3","x = ±3","x = 9","x = ±9"], ans: 1 },
+    { q: "Punca x² − 3x + 2 = 0.", opts: ["1, 2","1, −2","−1, 2","0, 2"], ans: 0 },
+    { q: "Faktorkan x² + 5x + 6.", opts: ["(x+2)(x+3)","(x+1)(x+5)","(x−2)(x−3)","(x+6)(x−1)"], ans: 0 },
+    { q: "Selesaikan x² − 4 = 0.", opts: ["x = 2","x = ±2","x = 4","x = ±4"], ans: 1 },
+    { q: "Faktorkan 2x² + 5x + 3.", opts: ["(2x+3)(x+1)","(2x+1)(x+3)","(x+3)(2x+1)","(2x−1)(x−3)"], ans: 0 },
+    { q: "Punca x² − 9 = 0.", opts: ["3","±3","9","±9"], ans: 1 },
+    { q: "Faktorkan x² − 7x + 10.", opts: ["(x−2)(x−5)","(x−1)(x−10)","(x+2)(x+5)","(x−2)(x+5)"], ans: 0 },
+    { q: "Selesaikan x² − x = 6.", opts: ["x = 3 atau x = −2","x = 2 atau x = −3","x = 6 atau x = −1","x = 1 atau x = 6"], ans: 0 },
     { q: "Jika a > 0, parabola terbuka ke...", opts: ["Atas","Bawah","Kiri","Kanan"], ans: 0 },
     { q: "Jika a < 0, parabola mempunyai...", opts: ["Titik maksimum","Titik minimum","Pintasan-x","Pintasan-y"], ans: 0 },
-    { q: "Persamaan paksi simetri bagi xÂ² + 4x + 3 = 0.", opts: ["x = âˆ’2","x = 2","x = âˆ’4","x = 4"], ans: 0 },
-    { q: "Faktorkan xÂ² + 6x + 8.", opts: ["(x+2)(x+4)","(x+1)(x+8)","(x+3)(x+3)","(xâˆ’2)(xâˆ’4)"], ans: 0 },
-    { q: "Selesaikan xÂ² + 4x + 3 = 0.", opts: ["x = âˆ’1 atau x = âˆ’3","x = 1 atau x = 3","x = âˆ’1 atau x = 3","x = 1 atau x = âˆ’3"], ans: 0 },
-    { q: "Punca bagi xÂ² âˆ’ 4x + 4 = 0.", opts: ["x = 2 (punca sama)","x = 4","x = âˆ’2","tiada punca"], ans: 0 },
-    { q: "Cari punca xÂ² âˆ’ 2x âˆ’ 8 = 0.", opts: ["x = 4 atau x = âˆ’2","x = 2 atau x = âˆ’4","x = 8 atau x = âˆ’1","x = 1 atau x = âˆ’8"], ans: 0 },
-    { q: "MODE â†’ EQN â†’ DEGREE 2 untuk...", opts: ["Persamaan kuadratik","Persamaan linear","3 pemboleh ubah","Matriks 2Ã—2"], ans: 0 },
-    { q: "Bentuk am persamaan kuadratik.", opts: ["axÂ² + bx + c = 0","ax + b = 0","axÂ³ + bxÂ² + c = 0","axÂ² + bx = 0"], ans: 0 },
+    { q: "Persamaan paksi simetri bagi x² + 4x + 3 = 0.", opts: ["x = −2","x = 2","x = −4","x = 4"], ans: 0 },
+    { q: "Faktorkan x² + 6x + 8.", opts: ["(x+2)(x+4)","(x+1)(x+8)","(x+3)(x+3)","(x−2)(x−4)"], ans: 0 },
+    { q: "Selesaikan x² + 4x + 3 = 0.", opts: ["x = −1 atau x = −3","x = 1 atau x = 3","x = −1 atau x = 3","x = 1 atau x = −3"], ans: 0 },
+    { q: "Punca bagi x² − 4x + 4 = 0.", opts: ["x = 2 (punca sama)","x = 4","x = −2","tiada punca"], ans: 0 },
+    { q: "Cari punca x² − 2x − 8 = 0.", opts: ["x = 4 atau x = −2","x = 2 atau x = −4","x = 8 atau x = −1","x = 1 atau x = −8"], ans: 0 },
+    { q: "MODE → EQN → DEGREE 2 untuk...", opts: ["Persamaan kuadratik","Persamaan linear","3 pemboleh ubah","Matriks 2×2"], ans: 0 },
+    { q: "Bentuk am persamaan kuadratik.", opts: ["ax² + bx + c = 0","ax + b = 0","ax³ + bx² + c = 0","ax² + bx = 0"], ans: 0 },
   ],
 
-  // PAGE 8: Ketaksamaan Linear (Bab 6) â€” dua pemboleh ubah
+  // PAGE 8: Ketaksamaan Linear (Bab 6) — dua pemboleh ubah
   ketaksamaan: [
     { q: "Rantau > (lebih daripada) menggunakan garis...", opts: ["Sempang (putus-putus)","Padu","Lurus","Lengkung"], ans: 0 },
-    { q: "Rantau â‰¥ (lebih daripada atau sama dengan) menggunakan garis...", opts: ["Padu (penuh)","Sempang (putus-putus)","Lengkung","Tiada garis"], ans: 0 },
-    { q: "Titik (2,5) pada y > 2x + 1?", opts: ["5 > 5 âœ“ (memuaskan)","5 < 5 âœ—","5 = 5","Tak boleh tentukan"], ans: 0 },
-    { q: "Titik (0,8) pada y < âˆ’3x + 6?", opts: ["8 < 6 âœ“ (memuaskan)","8 > 6 âœ—","8 = 6","Tak boleh tentukan"], ans: 0 },
+    { q: "Rantau ≥ (lebih daripada atau sama dengan) menggunakan garis...", opts: ["Padu (penuh)","Sempang (putus-putus)","Lengkung","Tiada garis"], ans: 0 },
+    { q: "Titik (2,5) pada y > 2x + 1?", opts: ["5 > 5 ✓ (memuaskan)","5 < 5 ✗","5 = 5","Tak boleh tentukan"], ans: 0 },
+    { q: "Titik (0,8) pada y < −3x + 6?", opts: ["8 < 6 ✓ (memuaskan)","8 > 6 ✗","8 = 6","Tak boleh tentukan"], ans: 0 },
     { q: "Ketaksamaan linear dalam 2 pemboleh ubahä¸€å®šæœ‰...", opts: ["2 pemboleh ubah","3 pemboleh ubah","Tiada pemboleh ubah","1 pemboleh ubah"], ans: 0 },
     { q: "Rantau besar > atau kecil <?", opts: ["Besar = > (lebih daripada)","Besar = < (kurang daripada)","Sama saja","Bergantung pada nilai"], ans: 0 },
-    { q: "Titik (âˆ’1,9) pada y â‰¥ âˆ’3x + 6?", opts: ["9 â‰¥ 9 âœ“ (memuaskan)","9 < 9 âœ—","9 > 9 âœ—","9 = 9"], ans: 0 },
+    { q: "Titik (−1,9) pada y ≥ −3x + 6?", opts: ["9 ≥ 9 ✓ (memuaskan)","9 < 9 ✗","9 > 9 ✗","9 = 9"], ans: 0 },
     { q: "Rantau penyelesaian sistem ketaksamaan ialah...", opts: ["Titik yang memuaskan semua","Mana-mana titik","Hanya titik pada garis","Tiada titik"], ans: 0 },
-    { q: "Jika titik pada garis penuh (padu), maka simbol...", opts: ["â‰¥ atau â‰¤","> atau <","â‰ ","Semua"], ans: 0 },
+    { q: "Jika titik pada garis penuh (padu), maka simbol...", opts: ["≥ atau ≤","> atau <","≠","Semua"], ans: 0 },
+    { q: "Selesaikan: 3x + 2 < 11.", opts: ["x < 3","x < 5","x > 3","x ≤ 3"], ans: 0 },
+    { q: "Selesaikan: 5x − 4 ≥ 11.", opts: ["x ≥ 3","x ≤ 3","x > 3","x < 3"], ans: 0 },
+    { q: "Selesaikan: 4x + 1 > 9.", opts: ["x > 2","x < 2","x ≥ 2","x = 2"], ans: 0 },
+    { q: "Nilai x yang memenuhi 2x < 6?", opts: ["x < 3","x < 6","x > 3","x = 3"], ans: 0 },
+    { q: "Tanda inequality yang bermaksud \"lebih besar atau sama dengan\"?", opts: ["≥","≤","≠","<"], ans: 0 },
+    { q: "Tanda inequality yang bermaksud \"kurang daripada atau sama dengan\"?", opts: ["≤","≥",">","<"], ans: 0 },
+    { q: "Tanda inequality yang bermaksud \"tidak sama dengan\"?", opts: ["≠","=","<","≥"], ans: 0 },
+    { q: "Nilai x yang memenuhi x ≤ 5 dan x > 1?", opts: ["1 < x ≤ 5","1 ≤ x < 5","x > 5","x < 1"], ans: 0 },
     { q: "Lorek rantau besar >: garis origo atau bukan?", opts: ["Jauh dari asalan","Dekati asalan","Mana-mana","Tiada lorekan"], ans: 0 },
   ],
 
   // PAGE 9: Ubahan (Bab 1)
   ubahan: [
-    { q: "y berubah langsung dengan x (y âˆ x). Jika y = 12 apabila x = 4, cari k.", opts: ["3","48","4","8"], ans: 0 },
-    { q: "y âˆ x. Jika y = 15 apabila x = 3, cari y apabila x = 7.", opts: ["35","30","21","25"], ans: 0 },
+    { q: "y berubah langsung dengan x (y ∝ x). Jika y = 12 apabila x = 4, cari k.", opts: ["3","48","4","8"], ans: 0 },
+    { q: "y ∝ x. Jika y = 15 apabila x = 3, cari y apabila x = 7.", opts: ["35","30","21","25"], ans: 0 },
     { q: "y berubah songsang dengan x. Jika y = 8 apabila x = 3, cari y apabila x = 6.", opts: ["16","4","24","6"], ans: 1 },
-    { q: "y âˆ 1/x. Jika y = 5 apabila x = 2, cari k.", opts: ["10","2.5","5","7"], ans: 0 },
-    { q: "y berubah langsung dengan xÂ². Jika y = 36 apabila x = 3, cari y apabila x = 2.", opts: ["16","12","24","8"], ans: 0 },
-    { q: "z âˆ xy. Jika z = 12, x = 3, y = 4, cari k.", opts: ["1","2","3","4"], ans: 0 },
+    { q: "y ∝ 1/x. Jika y = 5 apabila x = 2, cari k.", opts: ["10","2.5","5","7"], ans: 0 },
+    { q: "y berubah langsung dengan x². Jika y = 36 apabila x = 3, cari y apabila x = 2.", opts: ["16","12","24","8"], ans: 0 },
+    { q: "z ∝ xy. Jika z = 12, x = 3, y = 4, cari k.", opts: ["1","2","3","4"], ans: 0 },
     { q: "y berubah songsang dengan x. Jika y = 3 apabila x = 4, cari y apabila x = 6.", opts: ["2","4.5","1.5","3"], ans: 0 },
-    { q: "y âˆ x. Jika y = 8 apabila x = 2, cari y apabila x = 5.", opts: ["20","16","12","10"], ans: 0 },
-    { q: "y berubah langsung dengan âˆšx. Jika y = 6 apabila x = 9, cari y apabila x = 4.", opts: ["4","3","2","8"], ans: 0 },
+    { q: "y ∝ x. Jika y = 8 apabila x = 2, cari y apabila x = 5.", opts: ["20","16","12","10"], ans: 0 },
+    { q: "y berubah langsung dengan √x. Jika y = 6 apabila x = 9, cari y apabila x = 4.", opts: ["4","3","2","8"], ans: 0 },
     { q: "Pemalar ubahan songsang xy = k. Jika x = 2 dan y = 7, nilai k = ?", opts: ["14","3.5","9","5"], ans: 0 },
     { q: "Graf ubahan langsung berbentuk...", opts: ["Garis lurus melalui asalan","Lengkung hiperbola","Parabola","Garis mendatar"], ans: 0 },
     { q: "Graf ubahan songsang berbentuk...", opts: ["Lengkung hiperbola","Garis lurus","Parabola","Garis mendatar"], ans: 0 },
-    { q: "Ubahan tercantum: y âˆ xâ¿, rumus ialah...", opts: ["y = kxâ¿","y = k/x","y = kx + c","y = x/k"], ans: 0 },
-    { q: "Ubahan bergabung: z âˆ xy, rumus ialah...", opts: ["z = kxy","z = kx/y","z = x + y","z = xy/k"], ans: 0 },
+    { q: "Ubahan tercantum: y ∝ xⁿ, rumus ialah...", opts: ["y = kxⁿ","y = k/x","y = kx + c","y = x/k"], ans: 0 },
+    { q: "Ubahan bergabung: z ∝ xy, rumus ialah...", opts: ["z = kxy","z = kx/y","z = x + y","z = xy/k"], ans: 0 },
     { q: "Cari k bagi y = kx. Jika y = 20 dan x = 4, k = ?", opts: ["5","4","20","0.2"], ans: 0 },
   ],
 
   // PAGE 10: Matriks (Bab 2)
   matriks: [
-    { q: "Peringkat matriks [[1,2],[3,4],[5,6]].", opts: ["3Ã—2","2Ã—3","2Ã—2","3Ã—3"], ans: 0 },
+    { q: "Peringkat matriks [[1,2],[3,4],[5,6]].", opts: ["3×2","2×3","2×2","3×3"], ans: 0 },
     { q: "Cari penentu [[3, 1], [2, 4]].", opts: ["12","10","14","8"], ans: 1 },
     { q: "Cari penentu [[5, 2], [1, 4]].", opts: ["22","18","20","16"], ans: 0 },
-    { q: "Matriks songsang wujud jika penentu...", opts: ["â‰  0","= 0","< 0","> 0"], ans: 0 },
+    { q: "Matriks songsang wujud jika penentu...", opts: ["≠ 0","= 0","< 0","> 0"], ans: 0 },
     { q: "[[2,0],[0,3]] + [[1,0],[0,1]] = ?", opts: ["[[3,0],[0,4]]","[[1,0],[0,2]]","[[2,0],[0,3]]","[[3,0],[0,2]]"], ans: 0 },
-    { q: "Cari penentu [[4, 3], [2, 1]].", opts: ["âˆ’2","2","10","âˆ’10"], ans: 0 },
-    { q: "3 Ã— [[2, 1], [4, 3]] = ?", opts: ["[[6,3],[12,9]]","[[5,4],[7,6]]","[[2,1],[4,3]]","[[6,1],[4,3]]"], ans: 0 },
-    { q: "Penentu matriks 2Ã—2 [[a,b],[c,d]] ialah...", opts: ["ad âˆ’ bc","ad + bc","ab + cd","ac + bd"], ans: 0 },
+    { q: "Cari penentu [[4, 3], [2, 1]].", opts: ["−2","2","10","−10"], ans: 0 },
+    { q: "3 × [[2, 1], [4, 3]] = ?", opts: ["[[6,3],[12,9]]","[[5,4],[7,6]]","[[2,1],[4,3]]","[[6,1],[4,3]]"], ans: 0 },
+    { q: "Penentu matriks 2×2 [[a,b],[c,d]] ialah...", opts: ["ad − bc","ad + bc","ab + cd","ac + bd"], ans: 0 },
     { q: "Jika det = 0, matriks songsang...", opts: ["Tidak wujud","Wujud","Sama dengan 0","Merge"], ans: 0 },
     { q: "Matriks identiti I mempunyai...", opts: ["Unsur 1 pada pepenjuru, 0 elsewhere","Semua 1","Semua 0","Simetri"], ans: 0 },
-    { q: "Matriks A Ã— songsang Aâ»Â¹ = ?", opts: ["I (matriks identiti)","A","0","AÂ²"], ans: 0 },
-    { q: "Unsur aâ‚‚â‚ƒ dalam [[1,5],[8,4],[2,9]].", opts: ["4","9","2","8"], ans: 0 },
-    { q: "A = B jika...", opts: ["Sama peringkat dan unsur sepadan sama","Mempunyai penentu sama","Kedua-duanya matriks 2Ã—2","Mempunyai songsang"], ans: 0 },
+    { q: "Matriks A × songsang A⁻¹ = ?", opts: ["I (matriks identiti)","A","0","A²"], ans: 0 },
+    { q: "Unsur a₂₂ dalam [[1,5],[8,4],[2,9]].", opts: ["4","9","2","8"], ans: 0 },
+    { q: "A = B jika...", opts: ["Sama peringkat dan unsur sepadan sama","Mempunyai penentu sama","Kedua-duanya matriks 2×2","Mempunyai songsang"], ans: 0 },
     { q: "2 matriks boleh ditambah jika...", opts: ["Sama peringkat","Songsang antara satu sama lain","Determinan sama","Kuasa dua"], ans: 0 },
-    { q: "Peringkat [[a,b],[c,d]].", opts: ["2Ã—2","2Ã—1","1Ã—2","1Ã—1"], ans: 0 },
-    { q: "Cari penentu [[2, 4], [1, 3]].", opts: ["2","6","10","âˆ’2"], ans: 0 },
+    { q: "Peringkat [[a,b],[c,d]].", opts: ["2×2","2×1","1×2","1×1"], ans: 0 },
+    { q: "Cari penentu [[2, 4], [1, 3]].", opts: ["2","6","10","−2"], ans: 0 },
     { q: "Matriks segi empat sama mempunyai...", opts: ["Bil. baris = bil. lajur","Semua unsur sama","det = 1","Tiada songsang"], ans: 0 },
-    { q: "Aâ»Â¹ = (1/det A) Ã— [[d, âˆ’b],[âˆ’c, a]] untuk [[3,1],[2,4]].", opts: ["1/10 Ã— [[4,âˆ’1],[âˆ’2,3]]","1/10 Ã— [[3,âˆ’1],[âˆ’2,4]]","1/10 Ã— [[4,1],[2,3]]","1/12 Ã— [[4,âˆ’1],[âˆ’2,3]]"], ans: 0 },
+    { q: "A⁻¹ = (1/det A) × [[d, −b],[−c, a]] untuk [[3,1],[2,4]].", opts: ["1/10 × [[4,−1],[−2,3]]","1/10 × [[3,−1],[−2,4]]","1/10 × [[4,1],[2,3]]","1/12 × [[4,−1],[−2,3]]"], ans: 0 },
   ],
 
   // PAGE 1: Kuasa Dua & Kuasa Tiga Sempurna
   kuasa: [
     { q: "Kuasa dua sempurna: 1, 4, 9, 16, 25, ?", opts: ["36","35","32","49"], ans: 0 },
     { q: "Kuasa tiga sempurna: 1, 8, 27, 64, ?", opts: ["125","100","121","216"], ans: 0 },
-    { q: "1Â² = ?", opts: ["1","2","0","âˆ’1"], ans: 0 },
-    { q: "3Â² = ?", opts: ["9","6","12","3"], ans: 0 },
-    { q: "4Â³ = ?", opts: ["64","12","43","48"], ans: 0 },
-    { q: "5Â² = ?", opts: ["25","10","15","20"], ans: 0 },
-    { q: "âˆš144 = ?", opts: ["12","11","14","13"], ans: 0 },
-    { q: "Â³âˆš27 = ?", opts: ["3","9","6","2"], ans: 0 },
-    { q: "2Â³ = ?", opts: ["8","6","12","4"], ans: 0 },
-    { q: "6Â² = ?", opts: ["36","12","63","6"], ans: 0 },
-    { q: "7Â² = ?", opts: ["49","14","42","7"], ans: 0 },
-    { q: "3Â³ = ?", opts: ["27","9","6","12"], ans: 1 },
+    { q: "1² = ?", opts: ["1","2","0","−1"], ans: 0 },
+    { q: "3² = ?", opts: ["9","6","12","3"], ans: 0 },
+    { q: "4³ = ?", opts: ["64","12","43","48"], ans: 0 },
+    { q: "5² = ?", opts: ["25","10","15","20"], ans: 0 },
+    { q: "√144 = ?", opts: ["12","11","14","13"], ans: 0 },
+    { q: "³√27 = ?", opts: ["3","9","6","2"], ans: 0 },
+    { q: "2³ = ?", opts: ["8","6","12","4"], ans: 0 },
+    { q: "6² = ?", opts: ["36","12","63","6"], ans: 0 },
+    { q: "7² = ?", opts: ["49","14","42","7"], ans: 0 },
+    { q: "3³ = ?", opts: ["27","9","6","12"], ans: 1 },
     { q: "Punca kuasa dua bagi 144.", opts: ["12","14","11","13"], ans: 0 },
     { q: "Punca kuasa tiga bagi 125.", opts: ["5","25","15","3"], ans: 0 },
+    { q: "3² + 4² = ?", opts: ["25","7","12","49"], ans: 0 },
     { q: "Kuasa dua sempurna yang seterusnya selepas 36.", opts: ["49","45","48","50"], ans: 0 },
   ],
 
@@ -965,28 +1023,28 @@ const QUIZ_QUESTIONS = {
     { q: "Kadaran: a/b = c/d. Apakah bentuk silang?", opts: ["ad = bc","ac = bd","ab = cd","a + b = c + d"], ans: 0 },
     { q: "Nisbah 1 : 4 sama dengan 25% ?", opts: ["Betul","Salah","Bergantung","50%"], ans: 0 },
     { q: "Jika x : y = 3 : 4 dan x + y = 28, cari y.", opts: ["16","12","20","8"], ans: 0 },
-    { q: "Perkadaran: a:b = c:d bermaksud...", opts: ["a/b = c/d","aÃ—b = cÃ—d","a + b = c + d","a âˆ’ b = c âˆ’ d"], ans: 0 },
-    { q: "Nisbah perimeter : Jejari = ?, untuk bulatan.", opts: ["2Ï€ : 1","Ï€ : 1","1 : 2Ï€","Ï€ : 2"], ans: 0 },
+    { q: "Perkadaran: a:b = c:d bermaksud...", opts: ["a/b = c/d","a×b = c×d","a + b = c + d","a − b = c − d"], ans: 0 },
+    { q: "Nisbah perimeter : Jejari = ?, untuk bulatan.", opts: ["2π : 1","π : 1","1 : 2π","π : 2"], ans: 0 },
     { q: "Jika kadar = 60 km/j, maka dalam 2 jam perjalanan = ?", opts: ["120 km","30 km","62 km","58 km"], ans: 0 },
   ],
 
   // PAGE 4: Fungsi (bab 1 Ting 4)
   fungsi: [
-    { q: "Diberi f(x) = x + 3, cari fâ»Â¹(x).", opts: ["x âˆ’ 3","x + 3","3 âˆ’ x","3x"], ans: 0 },
-    { q: "Diberi f(x) = 2x âˆ’ 1, cari f(3).", opts: ["5","7","4","6"], ans: 0 },
-    { q: "fg(x) bermaksud...", opts: ["f(g(x))","f(x) + g(x)","f(x) Ã— g(x)","f(x) âˆ’ g(x)"], ans: 0 },
-    { q: "Diberi f(x) = 3x + 2, cari fâ»Â¹(8).", opts: ["2","3","1","4"], ans: 0 },
-    { q: "fâ»Â¹(x) dipanggil...", opts: ["Fungsi songsang","Fungsi darab","Fungsi tambah","Fungsi kuadratik"], ans: 0 },
+    { q: "Diberi f(x) = x + 3, cari f⁻¹(x).", opts: ["x − 3","x + 3","3 − x","3x"], ans: 0 },
+    { q: "Diberi f(x) = 2x − 1, cari f(3).", opts: ["5","7","4","6"], ans: 0 },
+    { q: "fg(x) bermaksud...", opts: ["f(g(x))","f(x) + g(x)","f(x) × g(x)","f(x) − g(x)"], ans: 0 },
+    { q: "Diberi f(x) = 3x + 2, cari f⁻¹(8).", opts: ["2","3","1","4"], ans: 0 },
+    { q: "f⁻¹(x) dipanggil...", opts: ["Fungsi songsang","Fungsi darab","Fungsi tambah","Fungsi kuadratik"], ans: 0 },
     { q: "fg(2) jika f(x) = x + 1 dan g(x) = 3x.", opts: ["7","9","6","5"], ans: 0 },
-    { q: "Diberi f(x) = 5x, nilai fâ»Â¹(25).", opts: ["5","25","125","1"], ans: 0 },
-    { q: "ffâ»Â¹(x) sentiasa sama dengan...", opts: ["x","1","0","f(x)"], ans: 0 },
-    { q: "Diberi g(x) = xÂ², cari g(4).", opts: ["16","8","4","2"], ans: 0 },
+    { q: "Diberi f(x) = 5x, nilai f⁻¹(25).", opts: ["5","25","125","1"], ans: 0 },
+    { q: "ff⁻¹(x) sentiasa sama dengan...", opts: ["x","1","0","f(x)"], ans: 0 },
+    { q: "Diberi g(x) = x², cari g(4).", opts: ["16","8","4","2"], ans: 0 },
     { q: "fg(3) jika f(x) = 2x dan g(x) = x + 4.", opts: ["14","10","12","8"], ans: 0 },
     { q: "Cari gubahan fg(x) jika f(x) = x + 2 dan g(x) = 3x.", opts: ["3x + 2","2x + 3","4x","x + 5"], ans: 0 },
     { q: "fg(x) = f(g(x)). Kira dalam urutan...", opts: ["g dulu, kemudian f","f dulu, kemudian g","Serentak","Mana-mana"], ans: 0 },
-    { q: "fâ»Â¹(f(x)) = ?", opts: ["x","1","0","f(x)"], ans: 0 },
+    { q: "f⁻¹(f(x)) = ?", opts: ["x","1","0","f(x)"], ans: 0 },
     { q: "Jika f(x) = 4x + 1, cari f(2).", opts: ["9","8","7","6"], ans: 0 },
-    { q: "Diberi f(x) = x âˆ’ 5, maka fâ»Â¹(x) = x + 5. Betul atau salah?", opts: ["Betul","Salah","Bergantung","Tak pasti"], ans: 0 },
+    { q: "Diberi f(x) = x − 5, maka f⁻¹(x) = x + 5. Betul atau salah?", opts: ["Betul","Salah","Bergantung","Tak pasti"], ans: 0 },
   ],
 };
 
@@ -1049,6 +1107,9 @@ const ROCKET_QUESTIONS = {
     { q: "4x + 1 = 3x + 8. Cari x.", opts: ["7","3","5","4"], ans: 0, exp: "4x+1=3x+8 → x=7." },
   ],
 };
+
+// Nama misi untuk Misi Algebra Roket (used by the menu and the HUD)
+const ROCKET_MISSION_NAMES = ['Orbit Pemula', 'Peneroka Planet', 'Cabaran Galaktik'];
 
 // ---------------------------------------------------------------------------
 // SPEED RACE — algebra question bank
@@ -1118,6 +1179,9 @@ const App = {
       b.classList.add("hide");
     });
 
+    // Stop the quiz stopwatch when leaving the quiz view
+    if (view !== "quiz") stopTimer();
+
     state.view = view;
 
     if (view === "topics" && param) {
@@ -1180,7 +1244,7 @@ function renderNav() {
     ${navBtn("Utama",     ICONS.home,     "home",     ["home"])}
     ${navBtn("Pelajaran", ICONS.learning, "learning", ["learning", "topics", "lesson"])}
     ${navBtn("Latihan",   ICONS.practice, "practice", ["practice", "quiz"])}
-    ${navBtn("Permainan", ICONS.game,     "game",     ["game", "dragdrop", "wordmatch", "bubblepop", "scoreboard"])}
+    ${navBtn("Permainan", ICONS.game,     "game",     ["game", "dragdrop", "wordmatch", "scoreboard"])}
   `;
 }
 
@@ -1206,10 +1270,6 @@ function renderHome() {
           <button class="btn btn-purple" onclick="App.go('learning')">
             Mula Belajar
             <span class="btn-icon-circle">${ICONS.bigArrowRight}</span>
-          </button>
-          <button class="btn btn-gold" onclick="App.go('practice')">
-            Ambil Kuiz
-            <span class="btn-icon-circle">${ICONS.trophy}</span>
           </button>
         </div>
       </div>
@@ -1343,16 +1403,13 @@ function renderTopics() {
   const cards = tData.topics.map(key => {
     const d = DATA[key];
     const shortDesc = d.intro.length > 90 ? d.intro.slice(0, 90) + "…" : d.intro;
-    // Bab badge — only show if the topic has a real "Bab X" (skip "—" placeholders)
-    const babBadge = d.bab && d.bab !== "—"
-      ? `<div class="topic-card-bab">${d.bab}</div>`
-      : "";
+    // Chapter label shown as the card title — skip "—" placeholders
+    const bab = d.bab && d.bab !== "—" ? d.bab : "Bab —";
     return `
       <button class="topic-card" onclick="App.go('lesson', '${key}')">
-        <div class="topic-card-banner ${key}">${d.tag}</div>
+        <div class="topic-card-banner ${key}">${d.title}</div>
         <div class="topic-card-body">
-          ${babBadge}
-          <div class="topic-card-title">${d.title}</div>
+          <div class="topic-card-title">${bab}</div>
           <div class="topic-card-desc">${shortDesc}</div>
           <div class="topic-card-link">Mula pelajaran ${ICONS.arrowRight}</div>
         </div>
@@ -1363,8 +1420,8 @@ function renderTopics() {
   return `
     <button class="back-btn" onclick="App.go('learning')">${ICONS.arrowLeft} Semua tingkatan</button>
     <div class="section-heading">
-      <div class="tingkatan-page-badge ${tData.colorClass}">${tData.label}</div>
-      <h1>${tData.subtitle}</h1>
+      <div class="tingkatan-page-badge ${tData.colorClass}">${tData.banner}</div>
+      <h1>${tData.label}</h1>
       <p>Pilih topik di bawah untuk memulakan pelajaran.</p>
     </div>
     <div class="topics-grid ${colsClass}">${cards}</div>
@@ -1515,11 +1572,14 @@ function renderPractice() {
 
     const cards = tData.topics.map(key => {
       const d = DATA[key];
+      // The icon tile shows the chapter (Bab) instead of a formula
+      const bab = d.bab && d.bab !== "—" ? d.bab : "—";
+      const count = Math.min(QUIZ_QUESTION_COUNT, getQuizPool(key).length);
       return `
         <button class="quiz-topic-card" onclick="startQuiz('${key}')">
-          <div class="quiz-topic-icon ${d.iconClass}">${d.icon}</div>
+          <div class="quiz-topic-icon ${d.iconClass} bab">${bab}</div>
           <div class="quiz-topic-title">${d.title}</div>
-          <div class="quiz-topic-meta">10 soalan · Pilihan berganda</div>
+          <div class="quiz-topic-meta">${count} soalan · Pilihan berganda</div>
           <div class="pill-badge">Mula kuiz</div>
         </button>
       `;
@@ -1569,7 +1629,56 @@ const QuizState = {
   answered: false,
   topic: '',
   started: false,
+  startTime: 0,  // ms timestamp when the stopwatch started
+  elapsed: 0,    // seconds elapsed (frozen once the quiz ends)
+  timerId: null, // setInterval handle for the stopwatch
+  saved: false,   // true once this attempt has been written to the scoreboard
 };
+
+// How many questions each quiz serves
+const QUIZ_QUESTION_COUNT = 10;
+
+// Some topics cover more than one sub-section of the same Bab.
+// Their question sets are merged so every served question matches the Bab.
+const QUIZ_POOL_EXTRA = {
+  pemfaktoran: ["pecahan"],   // Bab 2: Pemfaktoran & Pecahan Algebra
+};
+
+// All questions belonging to a topic's Bab
+function getQuizPool(topic) {
+  const base = QUIZ_QUESTIONS[topic] || [];
+  const extra = (QUIZ_POOL_EXTRA[topic] || []).flatMap(k => QUIZ_QUESTIONS[k] || []);
+  return base.concat(extra);
+}
+
+// ---------------------------------------------------------------------------
+// QUIZ STOPWATCH — counts up from 00:00 for the whole quiz
+// ---------------------------------------------------------------------------
+function formatTime(totalSeconds) {
+  const s = Math.max(0, Math.floor(totalSeconds));
+  const m = Math.floor(s / 60);
+  return `${String(m).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function stopTimer() {
+  if (QuizState.timerId) {
+    clearInterval(QuizState.timerId);
+    QuizState.timerId = null;
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  QuizState.startTime = Date.now();
+  QuizState.elapsed = 0;
+  QuizState.timerId = setInterval(() => {
+    QuizState.elapsed = Math.floor((Date.now() - QuizState.startTime) / 1000);
+    const el = document.getElementById("quizTimerText");
+    // Element gone means we left the quiz page — stop the interval
+    if (!el) { stopTimer(); return; }
+    el.textContent = formatTime(QuizState.elapsed);
+  }, 500);
+}
 
 // Fisher-Yates shuffle
 function shuffle(arr) {
@@ -1582,9 +1691,9 @@ function shuffle(arr) {
 }
 
 function startQuiz(topic) {
-  const pool = QUIZ_QUESTIONS[topic] || [];
-  // Pick 5 random questions
-  const picked = shuffle(pool).slice(0, 5);
+  const pool = getQuizPool(topic);
+  // Serve QUIZ_QUESTION_COUNT questions, all drawn from this topic's Bab
+  const picked = shuffle(pool).slice(0, QUIZ_QUESTION_COUNT);
   QuizState.questions = picked;
   QuizState.current = 0;
   QuizState.score = 0;
@@ -1592,7 +1701,23 @@ function startQuiz(topic) {
   QuizState.answered = false;
   QuizState.topic = topic;
   QuizState.started = true;
+  QuizState.saved = false;
+  startTimer();
   App.go('quiz', topic);
+}
+
+// Write the attempt to the scoreboard — but only once per attempt, so the
+// same result is never counted twice (finished quiz + later navigation).
+function saveQuizResult() {
+  if (QuizState.saved || !QuizState.started) return;
+  if (QuizState.questions.length === 0) return;
+  // If the stopwatch is still ticking, freeze it now so the stored time is exact
+  if (QuizState.timerId) {
+    QuizState.elapsed = Math.floor((Date.now() - QuizState.startTime) / 1000);
+    stopTimer();
+  }
+  ScoreBoard.add(QuizState.topic, QuizState.score, QuizState.questions.length, QuizState.elapsed);
+  QuizState.saved = true;
 }
 
 function renderQuizPage() {
@@ -1620,6 +1745,7 @@ function renderQuizPage() {
         </div>
         <div class="results-pct">${pct}%</div>
         <div class="results-topic">${topic?.title || 'Kuiz'}</div>
+        <div class="results-time">⏱ Masa: ${formatTime(QuizState.elapsed)}</div>
         <div class="results-actions">
           <button class="quiz-btn-retry" onclick="startQuiz('${QuizState.topic}')">🔄 Cuba Lagi</button>
           <button class="quiz-btn-home" onclick="App.go('practice')">← Menu Latihan</button>
@@ -1689,7 +1815,10 @@ function renderQuizPage() {
       <button class="back-btn" onclick="App.go('practice')">${ICONS.arrowLeft} Keluar kuiz</button>
       <div class="quiz-header-row">
         <div class="quiz-header-title">${DATA[QuizState.topic]?.title || 'Kuiz'}</div>
-        <div class="quiz-header-count">Soalan ${current + 1} daripada ${questions.length}</div>
+        <div class="quiz-header-meta">
+          <div class="quiz-timer"><span class="quiz-timer-icon">⏱</span><span id="quizTimerText">${formatTime(QuizState.elapsed)}</span></div>
+          <div class="quiz-header-count">Soalan ${current + 1} daripada ${questions.length}</div>
+        </div>
       </div>
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       <div class="quiz-score-display">⭐ Markah: ${QuizState.score}</div>
@@ -1751,6 +1880,13 @@ function advanceQuestion() {
   } else {
     // Last question — show results
     QuizState.current = QuizState.questions.length;
+    // Freeze the stopwatch now the quiz is over
+    QuizState.elapsed = Math.floor((Date.now() - QuizState.startTime) / 1000);
+    stopTimer();
+    // Save straight away: the "Carta Markah" button on the results screen
+    // navigates without passing through another page, so saving on exit
+    // alone would throw the result away.
+    saveQuizResult();
   }
   // Re-render the whole quiz page
   document.getElementById("app").innerHTML = renderQuizPage();
@@ -1766,7 +1902,7 @@ function prevQuestion() {
     QuizState.current--;
     // Restore answered state based on whether this question was already answered
     QuizState.answered = QuizState.answers[QuizState.current] !== -1;
-    renderQuizPage();
+    document.getElementById("app").innerHTML = renderQuizPage();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }
@@ -1796,13 +1932,21 @@ function renderQuiz() {
 // ---------------------------------------------------------------------------
 // SCOREBOARD
 // ---------------------------------------------------------------------------
+
+// Date in Bahasa Melayu, e.g. "26 Okt 2026".
+// No "/" is used on purpose — a slash would be picked up by the fraction
+// formatter and turn the date into a stacked fraction.
+const BULAN_MS = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+function formatDateMS(d) {
+  return `${d.getDate()} ${BULAN_MS[d.getMonth()]} ${d.getFullYear()}`;
+}
 const ScoreBoard = {
   data: JSON.parse(localStorage.getItem('algebrahub_scores') || '[]'),
   save() {
     localStorage.setItem('algebrahub_scores', JSON.stringify(this.data));
   },
-  add(topic, score, total) {
-    this.data.unshift({ topic, score, total, date: new Date().toLocaleDateString('ms-MY'), pct: Math.round((score/total)*100) });
+  add(topic, score, total, time) {
+    this.data.unshift({ topic, score, total, time: time || 0, date: formatDateMS(new Date()), pct: Math.round((score/total)*100) });
     if (this.data.length > 50) this.data = this.data.slice(0, 50);
     this.save();
   },
@@ -1841,9 +1985,10 @@ function renderScoreBoard() {
     <div class="sb-row">
       <div class="sb-rank">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i+1}`}</div>
       <div class="sb-topic">${DATA[e.topic]?.title || e.topic}</div>
-      <div class="sb-score">${e.score}/${e.total}</div>
+      <div class="sb-score no-frac">${e.score}/${e.total}</div>
       <div class="sb-pct" style="color:${color}">${pct}%</div>
-      <div class="sb-date">${e.date}</div>
+      <div class="sb-time">${e.time ? formatTime(e.time) : "—"}</div>
+      <div class="sb-date no-frac">${e.date}</div>
     </div>`;
   }).join('');
 
@@ -1858,7 +2003,8 @@ function renderScoreBoard() {
         <div class="sb-col-title">Topik</div>
         <div class="sb-col-title">Skor</div>
         <div class="sb-col-title">Peratus</div>
-        <div class="sb-col-title">Tarikh</div>
+        <div class="sb-col-title">Masa</div>
+        <div class="sb-col-title sb-date-col">Tarikh</div>
       </div>
       <div class="sb-list">${rows}</div>
       <div class="sb-clear-wrap">
@@ -1867,14 +2013,12 @@ function renderScoreBoard() {
     </div>`;
 }
 
-// When quiz finishes, save score
+// Save the score when the user leaves the quiz before finishing it
 const _origGo = App.go.bind(App);
 App.go = function(view, param) {
-  if (QuizState.started && view !== 'quiz' && view !== 'scoreboard') {
-    // Navigating away — save score if quiz was in progress
-    if (QuizState.questions.length > 0) {
-      ScoreBoard.add(QuizState.topic, QuizState.score, QuizState.questions.length);
-    }
+  if (QuizState.started && view !== 'quiz') {
+    // Navigating away mid-quiz — bank whatever was scored so far
+    saveQuizResult();
     QuizState.started = false;
   }
   _origGo(view, param);
@@ -1911,56 +2055,25 @@ const GAME_DATA = {
     { term: "FSTB", def: "Faktor Sepunya Terbesar", icon: "🔢" },
     { term: "Perkara Rumus", def: "Pemboleh ubah yang berdiri sendiri di hadapan persamaan", icon: "S=" },
   ],
-  // 3rd game: algebra bubble pop
-  bubblepop: [
-    // Ungkapan Algebra
-    { q: "Kembangkan 3(2x + 4) = ?", ans: "6x + 12", alt: ["3x + 12","6x + 4","6x + 7"] },
-    { q: "Faktorkan 6x + 9 = ?", ans: "3(2x + 3)", alt: ["6(x + 9)","2(3x + 4)","3(2x − 3)"] },
-    { q: "Kembangkan −2(3x + 4) = ?", ans: "−6x − 8", alt: ["−6x + 8","6x − 8","−6x + 4"] },
-    { q: "Faktorkan x² − 9 = ?", ans: "(x−3)(x+3)", alt: ["(x−9)(x+1)","(x−3)²","(x+3)²"] },
-    // Kuasa Dua & Tiga
-    { q: "Nilai 2³ = ?", ans: "8", alt: ["6","9","5"] },
-    { q: "³√27 = ?", ans: "3", alt: ["9","6","2"] },
-    { q: "√144 = ?", ans: "12", alt: ["11","14","13"] },
-    { q: "4² = ?", ans: "16", alt: ["8","6","12"] },
-    // Indeks
-    { q: "Nilai 5⁰ = ?", ans: "1", alt: ["0","5","10"] },
-    { q: "Permudahkan x⁶ ÷ x² = ?", ans: "x⁴", alt: ["x⁸","x³","x⁻⁴"] },
-    { q: "Nilai 2⁻³ = ?", ans: "1/8", alt: ["−8","8","−1/8"] },
-    { q: "Permudahkan (x³)² = ?", ans: "x⁶", alt: ["x⁵","x⁹","x¹"] },
-    // Garis Lurus
-    { q: "Kecerunan y = 3x − 5 = ?", ans: "3", alt: ["−5","5","−3"] },
-    { q: "Pintasan-y bagi y = 2x + 7 = ?", ans: "7", alt: ["2","−7","14"] },
-    // Rumus
-    { q: "A = ½bh → h = ?", ans: "2A/b", alt: ["A/2b","Ab/2","2b/A"] },
-    { q: "v = u + at → a = ?", ans: "(v−u)/t", alt: ["v−u+t","v/u−t","v+t/u"] },
-    // Kuadratik
-    { q: "Faktorkan x² − 5x + 6 = ?", ans: "(x−2)(x−3)", alt: ["(x−1)(x−6)","(x+2)(x+3)","(x−3)²"] },
-    { q: "Selesaikan x² = 25.", ans: "x = ±5", alt: ["x = 5","x = 25","x = ±25"] },
-    { q: "Punca x² − 4 = 0.", ans: "x = ±2", alt: ["x = 2","x = 4","x = ±4"] },
-    // Matriks
-    { q: "det [[3,1],[2,4]] = ?", ans: "10", alt: ["12","14","8"] },
-    { q: "det [[4,3],[2,1]] = ?", ans: "−2", alt: ["2","10","−10"] },
-    // Sistem Persamaan
-    { q: "Selesaikan: x + y = 6, x − y = 2. x = ?", ans: "4", alt: ["2","3","6"] },
-    // Ubahan
-    { q: "y ∝ x. Jika y = 12, x = 4, k = ?", ans: "3", alt: ["48","4","8"] },
-    // Ketaksamaan
-    { q: "Selesaikan 3x − 6 > 9.", ans: "x > 5", alt: ["x > 1","x > 3","x < 5"] },
-    // Fungsi
-    { q: "fg(2) jika f(x) = x+1, g(x) = 3x.", ans: "7", alt: ["9","6","5"] },
-  ],
 };
 
 // ---------------------------------------------------------------------------
 // GAME STATE
 // ---------------------------------------------------------------------------
+
+// Tetapan Lumba Laju Algebra.
+// (Dihantar di sini kerana GameState sudah menggunakan nilai-nilai ini di bawah.)
+const SPEEDRACE_TIME_SECONDS = 300;    // Ujian Masa — 5 minit
+const SPEEDRACE_MAX_LIVES = 6;         // Jumlah unit nyawa (setiap unit = ½ hati)
+const SPEEDRACE_HEARTS = 3;            // Bilangan hati yang dipaparkan di skrin
+const SPEEDRACE_UNITS_PER_HEART = 2;   // Setiap hati mengandungi 2 unit (penuh + separuh)
+const SPEEDRACE_LOSS_PER_WRONG = 1;    // Setiap jawapan salah hilang 1 unit (½ hati)
+
 const GameState = {
   dragdrop: { score: 0, matched: 0, total: 0, items: [], selected: null },
   wordmatch: { score: 0, matched: 0, total: 0, items: [], selTerm: null, selDef: null },
-  bubblepop: { score: 0, qIndex: 0, questions: [], selected: null, answered: false },
-  rocket: { phase: 'menu', mission: 1, questions: [], current: 0, score: 0, lives: 3, streak: 0, maxStreak: 0, fuel: 0, answers: [], startTime: null, questionsDone: 0, correctCount: 0, wrongCount: 0 },
-  speedrace: { phase: 'menu', mode: 'time', questions: [], current: 0, score: 0, combo: 0, maxCombo: 0, mistakes: 3, answers: [], timeLeft: 60, startTime: null, qDone: 0, correctCount: 0, speed: 0 },
+  rocket: { phase: 'menu', mission: 1, questions: [], current: 0, score: 0, lives: 3, streak: 0, maxStreak: 0, fuel: 0, fuelFrom: 0, animateMove: false, answers: [], startTime: null, questionsDone: 0, correctCount: 0, wrongCount: 0 },
+  speedrace: { phase: 'menu', mode: 'time', questions: [], current: 0, score: 0, combo: 0, maxCombo: 0, lives: SPEEDRACE_MAX_LIVES, answers: [], timeLeft: SPEEDRACE_TIME_SECONDS, startTime: null, deadline: null, qDone: 0, correctCount: 0, wrongCount: 0, speed: 0, trackPos: 0, trackFrom: 0, animateMove: false },
 };
 
 // ---------------------------------------------------------------------------
@@ -1998,33 +2111,23 @@ function renderGame() {
           <div class="game-card-desc">Hubungkan setiap istilah di kiri dengan maknanya di kanan.</div>
         </div>
       </button>
-      <button class="game-card" onclick="initBubblePop();App.go('bubblepop')">
-        <div class="game-card-banner bubblepop">
-          <div class="game-banner-icon">🎈</div>
-          <div class="game-banner-label">BUBBLE POP</div>
-        </div>
-        <div class="game-card-body">
-          <div class="game-card-title">Bubble Pop</div>
-          <div class="game-card-desc">Pasang jawapan yang betul untuk memecahkan gelembung!</div>
-        </div>
-      </button>
       <button class="game-card" onclick="initRocketMenu();App.go('rocket')">
         <div class="game-card-banner rocket-banner">
           <div class="game-banner-icon">🚀</div>
-          <div class="game-banner-label">ROCKET</div>
+          <div class="game-banner-label">ROKET</div>
         </div>
         <div class="game-card-body">
-          <div class="game-card-title">Rocket Algebra Mission</div>
+          <div class="game-card-title">Misi Algebra Roket</div>
           <div class="game-card-desc">Jawab soalan algebra untuk melancarkan roket dan jelajahi planet!</div>
         </div>
       </button>
       <button class="game-card" onclick="initSpeedRaceMenu();App.go('speedrace')">
         <div class="game-card-banner speedrace-banner">
           <div class="game-banner-icon">🏎️</div>
-          <div class="game-banner-label">RACE</div>
+          <div class="game-banner-label">LUMBA</div>
         </div>
         <div class="game-card-body">
-          <div class="game-card-title">Algebra Speed Race</div>
+          <div class="game-card-title">Lumba Laju Algebra</div>
           <div class="game-card-desc">Selesaikan soalan algebra untuk memecut kereta lumba!</div>
         </div>
       </button>
@@ -2064,14 +2167,19 @@ function gShuffle(arr) {
 // ---------------------------------------------------------------------------
 function initDragDrop() {
   const pool = gShuffle(GAME_DATA.dragdrop).slice(0, 6);
-  const defs = gShuffle(pool.map(i => ({ ...i })));
+  // Each term carries its own state: 'pending' | 'matched' | 'failed'.
+  // A term only ever gets ONE attempt — once it has been dropped it is
+  // locked and can never be dragged again.
+  const items = pool.map(i => ({ ...i, state: 'pending' }));
+  const defs = gShuffle(items.map(i => ({ term: i.term, def: i.def, icon: i.icon, matched: false })));
   GameState.dragdrop = {
-    items: pool,
+    items,
     defs,
     matched: 0,
-    total: pool.length,
+    total: items.length,
     score: 0,
     dragged: null,
+    attempted: 0,   // how many terms have already had their one attempt
   };
 }
 
@@ -2080,11 +2188,14 @@ function renderDragDrop() {
   if (!gs.items.length) { initDragDrop(); return renderDragDrop(); }
 
   const termsHTML = gs.items.map((item, i) => {
-    const matched = gs.defs.find(d => d.term === item.term && d.matched);
-    return matched
-      ? `<div class="dd-term dd-term-used" title="${item.def}">${item.icon} ${item.term} ✓</div>`
-      : `<div class="dd-term dd-term-active" draggable="true" data-term="${item.term}"
-          ondragstart="ddDragStart(event)" ondragend="ddDragEnd(event)">${item.icon} ${item.term}</div>`;
+    if (item.state === 'matched') {
+      return `<div class="dd-term dd-term-used" title="${item.def}">${item.icon} ${item.term} ✓</div>`;
+    }
+    if (item.state === 'failed') {
+      return `<div class="dd-term dd-term-failed" title="Cubaan ini sudah digunakan">${item.icon} ${item.term} ✗</div>`;
+    }
+    return `<div class="dd-term dd-term-active" draggable="true" data-term="${item.term}"
+        ondragstart="ddDragStart(event)" ondragend="ddDragEnd(event)">${item.icon} ${item.term}</div>`;
   }).join('');
 
   const defsHTML = gs.defs.map((item, i) => {
@@ -2104,7 +2215,8 @@ function renderDragDrop() {
     </div>`;
   }).join('');
 
-  const done = gs.matched === gs.total;
+  const done = gs.attempted >= gs.total;
+  const allCorrect = gs.matched === gs.total;
   return `
     <div class="game-page">
       <button class="back-btn" onclick="App.go('game')">${ICONS.arrowLeft} Kembali</button>
@@ -2112,23 +2224,25 @@ function renderDragDrop() {
         <div class="game-page-title">🖱️ Seret &amp; Lepas</div>
         <div class="stat-badges">
           <div class="stat-badge gold">⭐ ${gs.score} markah</div>
-          <div class="stat-badge purple">✅ ${gs.matched}/${gs.total}</div>
+          <div class="stat-badge purple no-frac">✅ ${gs.matched}/${gs.total}</div>
         </div>
       </div>
 
       ${done ? `
         <div class="game-complete-card">
-          <div class="game-complete-emoji">🎉</div>
-          <div class="game-complete-title">Tahniah!</div>
-          <div class="game-complete-score">Markah: ${gs.score} / ${gs.total * 10}</div>
-          <div class="game-complete-sub">Semua istilah telah dipadankan!</div>
+          <div class="game-complete-emoji">${allCorrect ? '🎉' : '💪'}</div>
+          <div class="game-complete-title">${allCorrect ? 'Tahniah!' : 'Cuba Lagi!'}</div>
+          <div class="game-complete-score no-frac">Markah: ${gs.score} / ${gs.total * 10}</div>
+          <div class="game-complete-sub">${allCorrect
+            ? 'Semua istilah telah dipadankan!'
+            : `${gs.matched} daripada ${gs.total} istilah berjaya dipadankan.`}</div>
           <div class="game-complete-actions">
             <button class="game-btn-play" onclick="initDragDrop();render();">🔄 Main Lagi</button>
             <button class="game-btn-back" onclick="App.go('game')">← Menu</button>
           </div>
         </div>` : `
         <div class="dd-card">
-          <div class="dd-instructions">Seret istilah di bawah ke kotak definisi yang sepadan</div>
+          <div class="dd-instructions">Seret istilah di bawah ke kotak definisi yang sepadan. Setiap istilah hanya boleh dicuba sekali.</div>
           <div class="dd-bank">${termsHTML}</div>
           <div class="dd-targets">${defsHTML}</div>
         </div>`}
@@ -2136,7 +2250,12 @@ function renderDragDrop() {
 }
 
 function ddDragStart(e) {
-  GameState.dragdrop.dragged = e.target.dataset.term;
+  const gs = GameState.dragdrop;
+  const term = e.target.dataset.term;
+  const item = gs.items.find(i => i.term === term);
+  // Only a term that has not had its one attempt yet may be dragged
+  if (!item || item.state !== 'pending') { e.preventDefault(); return; }
+  gs.dragged = term;
   e.target.classList.add('dd-term-dragging');
   e.dataTransfer.effectAllowed = 'move';
 }
@@ -2157,18 +2276,26 @@ function ddDrop(e, defIndex) {
   if (!term) return;
   const def = gs.defs[defIndex];
   if (def.matched) return;
+  const item = gs.items.find(i => i.term === term);
+  // One attempt only — a term that has already been tried cannot be dropped again
+  if (!item || item.state !== 'pending') return;
 
   if (def.term === term) {
+    item.state = 'matched';
     def.matched = true;
     gs.matched++;
     gs.score += 10;
     SFX.correct();
     showPopup('✅ Betul!', 'tahniah');
   } else {
+    // Warning only — the correct answer is never revealed, and this term is
+    // locked so the player cannot try it a second time.
+    item.state = 'failed';
     gs.score = Math.max(0, gs.score - 2);
     SFX.wrong();
-    showPopup('❌ Cuba lagi!', 'salah');
+    showPopup('❌ Salah! Cuba istilah yang lain.', 'salah');
   }
+  gs.attempted++;
   gs.dragged = null;
   gs.dragover = null;
   render();
@@ -2219,7 +2346,7 @@ function renderWordMatch() {
         <div class="game-page-title">🎯 Padanan Kata</div>
         <div class="stat-badges">
           <div class="stat-badge gold">⭐ ${gs.score} markah</div>
-          <div class="stat-badge purple">✅ ${gs.matched}/${gs.total}</div>
+          <div class="stat-badge purple no-frac">✅ ${gs.matched}/${gs.total}</div>
         </div>
       </div>
 
@@ -2227,7 +2354,7 @@ function renderWordMatch() {
         <div class="game-complete-card">
           <div class="game-complete-emoji">🎉</div>
           <div class="game-complete-title">Tahniah!</div>
-          <div class="game-complete-score">Markah: ${gs.score} / ${gs.total * 10}</div>
+          <div class="game-complete-score no-frac">Markah: ${gs.score} / ${gs.total * 10}</div>
           <div class="game-complete-sub">Semua padanan selesai!</div>
           <div class="game-complete-actions">
             <button class="game-btn-play" onclick="initWordMatch();render();">🔄 Main Lagi</button>
@@ -2291,111 +2418,6 @@ function tryMatchWM() {
 }
 
 // ---------------------------------------------------------------------------
-// BUBBLE POP — fully working
-// ---------------------------------------------------------------------------
-function initBubblePop() {
-  const pool = gShuffle(GAME_DATA.bubblepop);
-  GameState.bubblepop = {
-    questions: pool,
-    qIndex: 0,
-    score: 0,
-    selected: null,
-    answered: false,
-  };
-}
-
-function renderBubblePop() {
-  const gs = GameState.bubblepop;
-  if (gs.qIndex >= gs.questions.length) {
-    const pct = Math.round((gs.score / gs.questions.length) * 10);
-    let emoji = '😢', msg = 'Cuba Lagi!';
-    if (pct >= 8) { emoji = '🎉'; msg = 'Hebat!'; }
-    else if (pct >= 6) { emoji = '😊'; msg = 'Bagus!'; }
-    else if (pct >= 4) { emoji = '🙂'; msg = 'Tidak Bad!'; }
-    return `
-    <div class="game-page">
-      <div class="game-complete-card">
-        <div class="game-complete-emoji">${emoji}</div>
-        <div class="game-complete-title">${msg}</div>
-        <div class="game-complete-score">Skor: ${gs.score} / ${gs.questions.length}</div>
-        <div class="game-complete-sub">${gs.questions.length} soalan dijawab!</div>
-        <div class="game-complete-actions">
-          <button class="game-btn-play" onclick="initBubblePop();render();">🔄 Main Lagi</button>
-          <button class="game-btn-back" onclick="App.go('game')">← Menu</button>
-        </div>
-      </div>
-    </div>`;
-  }
-
-  const q = gs.questions[gs.qIndex];
-  const opts = gShuffle([q.ans, ...q.alt]);
-
-  const bubblesHTML = opts.map((opt, i) => {
-    let cls = 'bubble-btn';
-    if (gs.selected === opt) {
-      if (gs.answered) {
-        cls = opt === q.ans ? 'bubble-btn bubble-correct' : (gs.selected === opt ? 'bubble-btn bubble-wrong' : 'bubble-btn');
-      } else {
-        cls = 'bubble-btn bubble-selected';
-      }
-    }
-    return `<button class="${cls}" onclick='bubbleSelect("${opt.replace(/"/g, '&quot;')}")' ${gs.answered ? 'disabled' : ''}>${opt}</button>`;
-  }).join('');
-
-  const feedbackHTML = gs.answered ? (gs.selected === q.ans
-    ? `<div class="bubble-feedback bubble-feedback-correct">✅ Betul! +1</div>`
-    : `<div class="bubble-feedback bubble-feedback-wrong">❌ Jawapan: ${q.ans}</div>`
-  ) : '';
-
-  const progress = Math.round((gs.qIndex / gs.questions.length) * 100);
-
-  return `
-    <div class="game-page">
-      <button class="back-btn" onclick="App.go('game')">${ICONS.arrowLeft} Kembali</button>
-      <div class="game-page-header">
-        <div class="game-page-title">🎈 Bubble Pop</div>
-        <div class="stat-badges">
-          <div class="stat-badge gold">⭐ ${gs.score} markah</div>
-          <div class="stat-badge purple">🔢 ${gs.qIndex + 1}/${gs.questions.length}</div>
-        </div>
-      </div>
-      <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
-
-      <div class="bubble-card">
-        <div class="bubble-question">${q.q}</div>
-        <div class="bubble-options">${bubblesHTML}</div>
-        ${feedbackHTML}
-        ${gs.answered ? `<button class="bubble-next-btn" onclick="bubbleNext()">Soalan Seterusnya →</button>` : ''}
-      </div>
-    </div>`;
-}
-
-function bubbleSelect(opt) {
-  const gs = GameState.bubblepop;
-  if (gs.answered) return;
-  gs.selected = opt;
-  gs.answered = true;
-  render();
-  const q = gs.questions[gs.qIndex];
-  if (opt === q.ans) {
-    gs.score++;
-    SFX.correct();
-    showPopup('✅ Betul!', 'tahniah');
-  } else {
-    SFX.wrong();
-    showPopup(`❌ ${q.ans}`, 'salah');
-  }
-}
-
-function bubbleNext() {
-  const gs = GameState.bubblepop;
-  gs.qIndex++;
-  gs.selected = null;
-  gs.answered = false;
-  render();
-}
-
-// ---------------------------------------------------------------------------
 // MAIN RENDER DISPATCH
 // ---------------------------------------------------------------------------
 function render() {
@@ -2411,7 +2433,6 @@ function render() {
     game:      renderGame,
     dragdrop:  renderDragDrop,
     wordmatch: renderWordMatch,
-    bubblepop: renderBubblePop,
     scoreboard: renderScoreBoard,
     rocket:    renderRocket,
     speedrace: renderSpeedRace,
@@ -2446,7 +2467,7 @@ function rocketSaveProgress(data) {
 }
 
 function initRocketMenu() {
-  GameState.rocket = { phase: 'menu', mission: 1, questions: [], current: 0, score: 0, lives: 3, streak: 0, maxStreak: 0, fuel: 0, answers: [], startTime: null, questionsDone: 0, correctCount: 0, wrongCount: 0 };
+  GameState.rocket = { phase: 'menu', mission: 1, questions: [], current: 0, score: 0, lives: 3, streak: 0, maxStreak: 0, fuel: 0, fuelFrom: 0, animateMove: false, answers: [], startTime: null, questionsDone: 0, correctCount: 0, wrongCount: 0 };
 }
 
 function initRocketMission(level) {
@@ -2455,7 +2476,8 @@ function initRocketMission(level) {
   GameState.rocket = {
     phase: 'playing', mission: level, questions: picked,
     current: 0, score: 0, lives: 3, streak: 0, maxStreak: 0,
-    fuel: 0, answers: new Array(picked.length).fill(null),
+    fuel: 0, fuelFrom: 0, animateMove: false,
+    answers: new Array(picked.length).fill(null),
     startTime: Date.now(), questionsDone: 0, correctCount: 0, wrongCount: 0
   };
   document.getElementById("app").innerHTML = renderRocket();
@@ -2491,14 +2513,14 @@ function renderRocket() {
               </ellipse>
             </svg>
           </div>
-          <h1 class="rocket-game-title">Rocket Algebra Mission</h1>
+          <h1 class="rocket-game-title">Misi Algebra Roket</h1>
           <p class="rocket-game-subtitle">Jawab soalan algebra untuk melancarkan roket dan jelajahi planet!</p>
         </div>
         <div class="rocket-missions">
           ${[1,2,3].map(lvl => {
             const unlocked = prog.unlocked.includes(lvl);
             const best = prog.bestScores[lvl] || 0;
-            const names = ['Beginner Orbit', 'Planet Explorer', 'Galactic Challenge'];
+            const names = ROCKET_MISSION_NAMES;
             const colors = ['#10B981','#3B82F6','#8B5CF6'];
             const icons = ['🪐','🌍','🚀'];
             return `
@@ -2507,7 +2529,7 @@ function renderRocket() {
               style="--mc:${colors[lvl-1]}">
               <div class="rocket-mission-icon">${icons[lvl-1]}</div>
               <div class="rocket-mission-info">
-                <div class="rocket-mission-name">Mission ${lvl}</div>
+                <div class="rocket-mission-name">Misi ${lvl}</div>
                 <div class="rocket-mission-title">${names[lvl-1]}</div>
                 ${unlocked ? `<div class="rocket-mission-best">🏆 Tertinggi: ${best}</div>` : '<div class="rocket-mission-locked">🔒 Kunci</div>'}
               </div>
@@ -2539,17 +2561,40 @@ function renderRocket() {
       </button>`;
     }).join('');
 
-    const missionNames = ['Beginner Orbit', 'Planet Explorer', 'Galactic Challenge'];
+    const missionNames = ROCKET_MISSION_NAMES;
     const hearts = Array(3).fill(0).map((_, i) => i < gs.lives ? '❤️' : '🖤').join('');
     const streakStars = '⭐'.repeat(Math.min(gs.streak, 5));
+
+    // ── GARISAN PENAMAT & ANIMASI ROKET ──────────────────────────────
+    // Roket bergerak NAIK mengikut bahan api (hanya jawapan BETUL menambah
+    // bahan api). Garisan penamat berada di bahagian ATAS scene.
+    //   0% bahan api  → roket di bahagian bawah (12%)
+    // 100% bahan api  → hujung roket menyentuh garisan penamat (58%)
+    const ROCKET_START = 12;      // kedalaman mula (%) dari bawah
+    const ROCKET_SPAN = 0.46;     // jarak perjalanan (%) bagi setiap 1% bahan api
+    const ROCKET_FINISH = 86;     // kedudukan garisan penamat (%) dari bawah
+
+    const posPct = ROCKET_START + gs.fuel * ROCKET_SPAN;
+    const fromPct = ROCKET_START + gs.fuelFrom * ROCKET_SPAN;
+
+    // Adakah animasi patut dimainkan? (hanya selepas menjawab soalan)
+    const moving = gs.animateMove;
+    const lastCorrect = answered && selected === q.ans;
+    const glideCls = moving ? ' rocket-glide' : '';
+    const moveCls = moving ? (lastCorrect ? ' rocket-hop' : ' rocket-shake') : '';
+    const sceneCls = moving ? (lastCorrect ? ' rocket-scene-good' : ' rocket-scene-hit') : '';
+    if (moving) gs.animateMove = false;   // animasi hanya sekali
+
+    // Garisan penamat menyala bila roket sudah hampir sampai
+    const finishCls = gs.fuel >= 85 ? ' rocket-finish-near' : '';
 
     return `
     <div class="rocket-game-page">
       <div class="rocket-hud">
         <button class="rocket-hud-back" onclick="rocketExit()">${ICONS.arrowLeft}</button>
         <div class="rocket-hud-info">
-          <div class="rocket-hud-mission">Mission ${gs.mission}: ${missionNames[gs.mission-1]}</div>
-          <div class="rocket-hud-progress">Soalan ${gs.current + 1} / ${gs.questions.length}</div>
+          <div class="rocket-hud-mission">Misi ${gs.mission}: ${missionNames[gs.mission-1]}</div>
+          <div class="rocket-hud-progress no-frac">Soalan ${gs.current + 1} / ${gs.questions.length}</div>
         </div>
         <div class="rocket-hud-stats">
           <span class="rocket-hud-hearts">${hearts}</span>
@@ -2560,27 +2605,33 @@ function renderRocket() {
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%; background: var(--purple)"></div></div>
 
       <div class="rocket-game-area">
-        <div class="rocket-scene">
+        <div class="rocket-scene${sceneCls}">
           <div class="rocket-fuel-bar">
             <div class="rocket-fuel-label">⛽ Roket Bahan Api</div>
             <div class="rocket-fuel-track">
               <div class="rocket-fuel-fill" style="width:${gs.fuel}%"></div>
             </div>
           </div>
-          <div class="rocket-rocket-scene" style="bottom:${10 + gs.fuel * 0.4}%">
-            <svg class="rocket-svg-small" viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
-              <path d="M30 5 L45 40 L45 70 L30 80 L15 70 L15 40 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
-              <rect x="22" y="35" width="16" height="12" rx="3" fill="#7C3AED" opacity="0.8"/>
-              <rect x="25" y="38" width="10" height="6" rx="2" fill="#C4B5FD"/>
-              <path d="M20 70 L10 90 L20 80 Z" fill="#EF4444"/>
-              <path d="M40 70 L50 90 L40 80 Z" fill="#EF4444"/>
-              <ellipse class="rocket-flame-scene" cx="30" cy="82" rx="8" ry="${10 + gs.streak * 2}" fill="#F97316" opacity="0.9">
-                <animate attributeName="ry" values="${10 + gs.streak*2};${7 + gs.streak};${10 + gs.streak*2}" dur="0.2s" repeatCount="indefinite"/>
-              </ellipse>
-              <ellipse cx="30" cy="82" rx="4" ry="${5 + gs.streak}" fill="#FCD34D">
-                <animate attributeName="ry" values="${5 + gs.streak};${3 + gs.streak};${5 + gs.streak}" dur="0.2s" repeatCount="indefinite"/>
-              </ellipse>
-            </svg>
+          <div class="rocket-finish${finishCls}" style="bottom:${ROCKET_FINISH}%" aria-hidden="true">
+            <span class="rocket-finish-flag">🏁</span>
+            <span class="rocket-finish-text">PENAMAT</span>
+          </div>
+          <div class="rocket-rocket-scene${glideCls}" style="--rocket-pos:${posPct}%; --rocket-from:${fromPct}%">
+            <div class="rocket-rocket-inner${moveCls}">
+              <svg class="rocket-svg-small" viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 5 L45 40 L45 70 L30 80 L15 70 L15 40 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+                <rect x="22" y="35" width="16" height="12" rx="3" fill="#7C3AED" opacity="0.8"/>
+                <rect x="25" y="38" width="10" height="6" rx="2" fill="#C4B5FD"/>
+                <path d="M20 70 L10 90 L20 80 Z" fill="#EF4444"/>
+                <path d="M40 70 L50 90 L40 80 Z" fill="#EF4444"/>
+                <ellipse class="rocket-flame-scene" cx="30" cy="82" rx="8" ry="${10 + gs.streak * 2}" fill="#F97316" opacity="0.9">
+                  <animate attributeName="ry" values="${10 + gs.streak*2};${7 + gs.streak};${10 + gs.streak*2}" dur="0.2s" repeatCount="indefinite"/>
+                </ellipse>
+                <ellipse cx="30" cy="82" rx="4" ry="${5 + gs.streak}" fill="#FCD34D">
+                  <animate attributeName="ry" values="${5 + gs.streak};${3 + gs.streak};${5 + gs.streak}" dur="0.2s" repeatCount="indefinite"/>
+                </ellipse>
+              </svg>
+            </div>
           </div>
           <div class="rocket-stars-field" aria-hidden="true">
             ${Array(12).fill(0).map((_,i) => `<div class="star" style="--sx:${5+i*8}%;--sy:${10+i*7}%;--sd:${0.3+i*0.05}s"></div>`).join('')}
@@ -2611,17 +2662,17 @@ function renderRocket() {
     <div class="rocket-game-page">
       <div class="rocket-end-screen rocket-lost">
         <div class="rocket-end-emoji">💥</div>
-        <h2>Mission Gagal!</h2>
+        <h2>Misi Gagal!</h2>
         <p>Roket kehabisan bahan api...</p>
         <div class="rocket-end-stats">
           <div class="rocket-stat"><span>🏆 Markah:</span> <strong>${gs.score}</strong></div>
           <div class="rocket-stat"><span>✅ Betul:</span> <strong>${gs.correctCount}</strong></div>
           <div class="rocket-stat"><span>❌ Salah:</span> <strong>${gs.wrongCount}</strong></div>
-          <div class="rocket-stat"><span>⭐ Streak Terbaik:</span> <strong>${gs.maxStreak}</strong></div>
+          <div class="rocket-stat"><span>⭐ Rentetan Terbaik:</span> <strong>${gs.maxStreak}</strong></div>
         </div>
         <div class="rocket-end-actions">
           <button class="rocket-btn-retry" onclick="initRocketMission(${gs.mission})">🔄 Cuba Lagi</button>
-          <button class="rocket-btn-back" onclick="initRocketMenu(); document.getElementById('app').innerHTML=renderRocket()">🗺️ Peta Mission</button>
+          <button class="rocket-btn-back" onclick="initRocketMenu(); document.getElementById('app').innerHTML=renderRocket()">🗺️ Peta Misi</button>
         </div>
       </div>
     </div>`;
@@ -2632,6 +2683,9 @@ function renderRocket() {
     const elapsed = Math.round((Date.now() - gs.startTime) / 1000);
     const acc = gs.questions.length > 0 ? Math.round((gs.correctCount / gs.questions.length) * 100) : 0;
     const stars = acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
+    // Berapa jauh roket sudah terbang ke arah garisan penamat (0-100%)
+    const jarak = Math.round(gs.fuel);
+    const sampai = gs.fuel >= 100;
 
     // Save progress
     const prog = rocketLoadProgress();
@@ -2642,21 +2696,22 @@ function renderRocket() {
     return `
     <div class="rocket-game-page">
       <div class="rocket-end-screen rocket-won">
-        <div class="rocket-end-emoji">🎉🚀</div>
-        <h2>Mission Berjaya!</h2>
-        <p>Roket berjaya dilancarkan!</p>
+        <div class="rocket-end-emoji">${sampai ? '🏁' : '🎉'}🚀</div>
+        <h2>${sampai ? 'Roket Sampai Penamat!' : 'Misi Berjaya!'}</h2>
+        <p>${sampai ? 'Roket melintas garisan penamat! 🎉' : 'Roket berjaya dilancarkan! Cuba lagi untuk sampai penamat.'}</p>
         <div class="rocket-stars-earned">${'⭐'.repeat(stars)}</div>
         <div class="rocket-end-stats">
           <div class="rocket-stat"><span>🏆 Markah:</span> <strong>${gs.score}</strong></div>
           <div class="rocket-stat"><span>✅ Betul:</span> <strong>${gs.correctCount}</strong></div>
           <div class="rocket-stat"><span>❌ Salah:</span> <strong>${gs.wrongCount}</strong></div>
-          <div class="rocket-stat"><span>⭐ Streak:</span> <strong>${gs.maxStreak}</strong></div>
+          <div class="rocket-stat"><span>⭐ Rentetan:</span> <strong>${gs.maxStreak}</strong></div>
           <div class="rocket-stat"><span>⏱️ Masa:</span> <strong>${elapsed}s</strong></div>
+          <div class="rocket-stat"><span>🏁 Jarak:</span> <strong>${jarak}%</strong></div>
         </div>
         <div class="rocket-end-actions">
-          ${gs.mission < 3 ? `<button class="rocket-btn-next" onclick="initRocketMission(${gs.mission + 1})">Mission Seterusnya 🚀</button>` : ''}
+          ${gs.mission < 3 ? `<button class="rocket-btn-next" onclick="initRocketMission(${gs.mission + 1})">Misi Seterusnya 🚀</button>` : ''}
           <button class="rocket-btn-retry" onclick="initRocketMission(${gs.mission})">🔄 Main Lagi</button>
-          <button class="rocket-btn-back" onclick="initRocketMenu(); document.getElementById('app').innerHTML=renderRocket()">🗺️ Peta Mission</button>
+          <button class="rocket-btn-back" onclick="initRocketMenu(); document.getElementById('app').innerHTML=renderRocket()">🗺️ Peta Misi</button>
         </div>
       </div>
     </div>`;
@@ -2672,6 +2727,9 @@ function rocketSelect(idx) {
   const q = gs.questions[gs.current];
   const correct = idx === q.ans;
   gs.questionsDone++;
+  // Simpan kedudukan roket SEBELUM bergerak supaya animasi meluncur
+  // bermula dari tempat lama (garisan dari nilai kustom CSS).
+  gs.fuelFrom = gs.fuel;
   if (correct) {
     gs.correctCount++;
     gs.streak++;
@@ -2685,6 +2743,8 @@ function rocketSelect(idx) {
     gs.lives--;
     SFX.wrong();
   }
+  // Nyalakan animasi untuk render ini sahaja
+  gs.animateMove = true;
   document.getElementById("app").innerHTML = renderRocket();
 }
 
@@ -2724,6 +2784,30 @@ function speedRaceSaveProgress(data) {
   try { localStorage.setItem('algebraHub.speedrace', JSON.stringify(data)); } catch {}
 }
 
+// Pemasa Ujian Masa — dipaparkan sebagai MM:SS (contoh: 05:00, 01:24).
+// 30 saat terakhir akan bertukar merah supaya pemain tahu masa hampir habis.
+function speedRaceTimerHTML(gs) {
+  const low = gs.timeLeft <= 30;
+  return `<div class="sr-timer${low ? ' sr-timer-low' : ''}">⏱️ ${formatTime(gs.timeLeft)}</div>`;
+}
+
+// Nyawa mod Ketahanan — 3 hati di skrin. Setiap hati mengandungi 2 unit
+// (penuh + separuh), jadi pemain boleh tersalah 6 kali sebelum nyawa habis.
+function renderSpeedRaceHearts(lives, hearts) {
+  let html = '';
+  for (let i = 0; i < hearts; i++) {
+    // Baki unit untuk hati ke-i. Contoh lives = 5 => hati 1 penuh, hati 2 penuh,
+    // hati 3 separuh (5 - 2*2 = 1 unit tinggal).
+    const baki = lives - i * SPEEDRACE_UNITS_PER_HEART;
+    let cls = 'sr-heart';
+    if (baki >= SPEEDRACE_UNITS_PER_HEART) cls += ' sr-heart-full';
+    else if (baki >= 1) cls += ' sr-heart-half';
+    else cls += ' sr-heart-empty';
+    html += `<span class="${cls}">♥</span>`;
+  }
+  return html;
+}
+
 let _speedRaceTimer = null;
 let _speedRaceAnimation = null;
 
@@ -2734,7 +2818,7 @@ function clearSpeedRaceTimers() {
 
 function initSpeedRaceMenu() {
   clearSpeedRaceTimers();
-  GameState.speedrace = { phase: 'menu', mode: 'time', questions: [], current: 0, score: 0, combo: 0, maxCombo: 0, mistakes: 3, answers: [], timeLeft: 60, startTime: null, qDone: 0, correctCount: 0, speed: 0 };
+  GameState.speedrace = { phase: 'menu', mode: 'time', questions: [], current: 0, score: 0, combo: 0, maxCombo: 0, lives: SPEEDRACE_MAX_LIVES, answers: [], timeLeft: SPEEDRACE_TIME_SECONDS, startTime: null, deadline: null, qDone: 0, correctCount: 0, wrongCount: 0, speed: 0, trackPos: 0, trackFrom: 0, animateMove: false };
 }
 
 function initSpeedRace(mode) {
@@ -2744,10 +2828,16 @@ function initSpeedRace(mode) {
   GameState.speedrace = {
     phase: 'playing', mode,
     questions: picked, current: 0, score: 0, combo: 0, maxCombo: 0,
-    mistakes: mode === 'endurance' ? 3 : 0,
+    lives: mode === 'endurance' ? SPEEDRACE_MAX_LIVES : 0,
     answers: new Array(picked.length).fill(null),
-    timeLeft: mode === 'time' ? 60 : 0,
-    startTime: Date.now(), qDone: 0, correctCount: 0, speed: 60
+    timeLeft: mode === 'time' ? SPEEDRACE_TIME_SECONDS : 0,
+    startTime: Date.now(),
+    // Sasaran masa sebenar — supaya kiraan mundur tepat walaupun tab browser dilambat
+    deadline: mode === 'time' ? Date.now() + SPEEDRACE_TIME_SECONDS * 1000 : null,
+    qDone: 0, correctCount: 0, wrongCount: 0, speed: 60,
+    // Jarak kereta di trek (0-100%). Hanya jawapan BETUL yang menolak
+    // kereta ke arah garisan penamat.
+    trackPos: 0, trackFrom: 0, animateMove: false
   };
   document.getElementById("app").innerHTML = renderSpeedRace();
   startSpeedRaceLoop();
@@ -2758,16 +2848,19 @@ function startSpeedRaceLoop() {
   clearSpeedRaceTimers();
 
   if (gs.mode === 'time') {
+    // Kiraan mundur dikira daripada jam sebenar (Date.now), bukan sekadar
+    // menolak satu saat setiap kali — jadi 5 minit sentiasa tepat.
     _speedRaceTimer = setInterval(() => {
       if (GameState.speedrace.phase !== 'playing') { clearSpeedRaceTimers(); return; }
-      GameState.speedrace.timeLeft--;
+      const left = Math.max(0, Math.ceil((GameState.speedrace.deadline - Date.now()) / 1000));
+      if (left === GameState.speedrace.timeLeft) return;   // belum berubah, jangan sentuh DOM
+      GameState.speedrace.timeLeft = left;
       updateSpeedRaceHUD();
-      if (GameState.speedrace.timeLeft <= 0) {
-        GameState.speedrace.timeLeft = 0;
+      if (left <= 0) {
         clearSpeedRaceTimers();
         finishSpeedRace();
       }
-    }, 1000);
+    }, 250);
   }
 }
 
@@ -2778,11 +2871,11 @@ function updateSpeedRaceHUD() {
   hud.innerHTML = `
     <button class="rocket-hud-back" onclick="speedRaceExit()">${ICONS.arrowLeft}</button>
     <div class="sr-hud-info">
-      <div class="sr-hud-mode">${gs.mode === 'time' ? '⏱️ Time Trial' : '💓 Endurance'}</div>
-      <div class="sr-hud-q">Soalan ${gs.qDone + 1} / ${gs.questions.length}</div>
+      <div class="sr-hud-mode">${gs.mode === 'time' ? '⏱️ Ujian Masa' : '💓 Ketahanan'}</div>
+      <div class="sr-hud-q no-frac">Soalan ${gs.qDone + 1} / ${gs.questions.length}</div>
     </div>
     <div class="sr-hud-right">
-      ${gs.mode === 'time' ? `<div class="sr-timer">⏱️ ${gs.timeLeft}s</div>` : `<div class="sr-lives">${'❤️'.repeat(gs.mistakes)}${'🖤'.repeat(3-gs.mistakes)}</div>`}
+      ${gs.mode === 'time' ? speedRaceTimerHTML(gs) : `<div class="sr-lives">${renderSpeedRaceHearts(gs.lives, SPEEDRACE_HEARTS)}</div>`}
       <div class="sr-score">⭐ ${gs.score}</div>
       ${gs.combo > 1 ? `<div class="sr-combo">🔥 x${gs.combo}</div>` : ''}
     </div>`;
@@ -2815,19 +2908,19 @@ function renderSpeedRace() {
             </svg>
           </div>
         </div>
-        <h1 class="sr-game-title">Algebra Speed Race</h1>
+        <h1 class="sr-game-title">Lumba Laju Algebra</h1>
         <p class="sr-game-subtitle">Selesaikan soalan algebra untuk memecut kereta lumba!</p>
         <div class="sr-modes">
           <button class="sr-mode-btn" onclick="initSpeedRace('time')" style="--mc:#10B981">
             <div class="sr-mode-icon">⏱️</div>
-            <div class="sr-mode-name">Time Trial</div>
-            <div class="sr-mode-desc">60 saat — jawab sebanyak mungkin!</div>
+            <div class="sr-mode-name">Ujian Masa</div>
+            <div class="sr-mode-desc">5 minit — jawab sebanyak mungkin!</div>
             <div class="sr-mode-best">🏆 Terbaik: ${prog.bestTime.score || '-'}</div>
           </button>
           <button class="sr-mode-btn" onclick="initSpeedRace('endurance')" style="--mc:#EF4444">
             <div class="sr-mode-icon">💓</div>
-            <div class="sr-mode-name">Endurance</div>
-            <div class="sr-mode-desc">3 nyawa — tahan selama mungkin!</div>
+            <div class="sr-mode-name">Ketahanan</div>
+            <div class="sr-mode-desc">3 hati — setiap salah hilang ½ hati!</div>
             <div class="sr-mode-best">🏆 Terbaik: ${prog.bestEndurance.score || '-'}</div>
           </button>
         </div>
@@ -2844,6 +2937,29 @@ function renderSpeedRace() {
 
     // Speed visual: 0-200 km/h mapped to animation speed
     const roadOffset = (gs.speed * 0.5) % 100;
+
+    // ── GARISAN PENAMAT & ANIMASI KERETA ────────────────────────────
+    // Kereta bergerak ke KANAN mengikut jarak trek (0-100%).
+    // Hanya jawapan BETUL yang menolak kereta ke arah garisan penamat.
+    //   0%   → kereta di kiri (18%)
+    // 100%  → kereta di sebelah garisan penamat (68%)
+    const CAR_START = 18;        // kedudukan mula (%) dari kiri
+    const CAR_SPAN = 0.5;        // jarak perjalanan (%) bagi setiap 1% trek
+    const CAR_FINISH = 80;       // kedudukan garisan penamat (%) dari kiri
+
+    const carPct = CAR_START + gs.trackPos * CAR_SPAN;
+    const carFrom = CAR_START + gs.trackFrom * CAR_SPAN;
+
+    // Adakah animasi patut dimainkan? (hanya selepas menjawab soalan)
+    const moving = gs.animateMove;
+    const lastCorrect = answered && selected === q.ans;
+    const glideCls = moving ? ' sr-glide' : '';
+    const moveCls = moving ? (lastCorrect ? ' sr-hop' : ' sr-shake') : '';
+    const trackCls = moving ? (lastCorrect ? ' sr-track-good' : ' sr-track-hit') : '';
+    if (moving) gs.animateMove = false;   // animasi hanya sekali
+
+    // Garisan penamat menyala bila kereta sudah hampir sampai
+    const finishCls = gs.trackPos >= 85 ? ' sr-finish-near' : '';
 
     const optionsHTML = q.opts.map((opt, i) => {
       let cls = 'rocket-opt';
@@ -2863,11 +2979,11 @@ function renderSpeedRace() {
       <div class="sr-hud" id="sr-hud">
         <button class="rocket-hud-back" onclick="speedRaceExit()">${ICONS.arrowLeft}</button>
         <div class="sr-hud-info">
-          <div class="sr-hud-mode">${gs.mode === 'time' ? '⏱️ Time Trial' : '💓 Endurance'}</div>
-          <div class="sr-hud-q">Soalan ${gs.qDone + 1} / ${gs.questions.length}</div>
+          <div class="sr-hud-mode">${gs.mode === 'time' ? '⏱️ Ujian Masa' : '💓 Ketahanan'}</div>
+          <div class="sr-hud-q no-frac">Soalan ${gs.qDone + 1} / ${gs.questions.length}</div>
         </div>
         <div class="sr-hud-right">
-          ${gs.mode === 'time' ? `<div class="sr-timer">⏱️ ${gs.timeLeft}s</div>` : `<div class="sr-lives">${'❤️'.repeat(gs.mistakes)}${'🖤'.repeat(3-gs.mistakes)}</div>`}
+          ${gs.mode === 'time' ? speedRaceTimerHTML(gs) : `<div class="sr-lives">${renderSpeedRaceHearts(gs.lives, SPEEDRACE_HEARTS)}</div>`}
           <div class="sr-score">⭐ ${gs.score}</div>
           ${gs.combo > 1 ? `<div class="sr-combo">🔥 x${gs.combo}</div>` : ''}
         </div>
@@ -2877,27 +2993,33 @@ function renderSpeedRace() {
       <div class="sr-race-scene">
         <div class="sr-speed-display">🏎️ ${Math.round(gs.speed)} km/h</div>
         <div class="sr-track-wrap">
-          <div class="sr-track">
+          <div class="sr-track${trackCls}">
             <div class="sr-lane-markings" style="transform: translateY(${roadOffset}px)">
               ${Array(8).fill(0).map(() => '<div class="sr-dash"></div>').join('')}
             </div>
             <div class="sr-scenery">
               ${Array(6).fill(0).map((_,i) => `<div class="sr-tree" style="left:${10+i*18}%"></div>`).join('')}
             </div>
-            <div class="sr-car-scene" style="left: 20%; bottom: 20px">
-              <svg class="sr-car-svg-scene" viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
-                <rect x="10" y="20" width="80" height="20" rx="8" fill="#3B82F6"/>
-                <rect x="20" y="10" width="50" height="18" rx="6" fill="#60A5FA"/>
-                <rect x="25" y="13" width="18" height="10" rx="3" fill="#BFDBFE"/>
-                <rect x="48" y="13" width="18" height="10" rx="3" fill="#BFDBFE"/>
-                <circle cx="25" cy="40" r="8" fill="#1E293B"/>
-                <circle cx="25" cy="40" r="4" fill="#94A3B8"/>
-                <circle cx="75" cy="40" r="8" fill="#1E293B"/>
-                <circle cx="75" cy="40" r="4" fill="#94A3B8"/>
-                <rect x="78" y="24" width="8" height="5" rx="2" fill="#EF4444"/>
-                <rect x="12" y="24" width="8" height="5" rx="2" fill="#FCD34D"/>
-              </svg>
-              ${gs.speed > 100 ? '<div class="sr-boost-effect"></div>' : ''}
+            <div class="sr-finish${finishCls}" style="left:${CAR_FINISH}%" aria-hidden="true">
+              <span class="sr-finish-flag">🏁</span>
+              <span class="sr-finish-text">PENAMAT</span>
+            </div>
+            <div class="sr-car-scene${glideCls}" style="--car-pos:${carPct}%; --car-from:${carFrom}%; bottom: 20px">
+              <div class="sr-car-inner${moveCls}">
+                <svg class="sr-car-svg-scene" viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="20" width="80" height="20" rx="8" fill="#3B82F6"/>
+                  <rect x="20" y="10" width="50" height="18" rx="6" fill="#60A5FA"/>
+                  <rect x="25" y="13" width="18" height="10" rx="3" fill="#BFDBFE"/>
+                  <rect x="48" y="13" width="18" height="10" rx="3" fill="#BFDBFE"/>
+                  <circle cx="25" cy="40" r="8" fill="#1E293B"/>
+                  <circle cx="25" cy="40" r="4" fill="#94A3B8"/>
+                  <circle cx="75" cy="40" r="8" fill="#1E293B"/>
+                  <circle cx="75" cy="40" r="4" fill="#94A3B8"/>
+                  <rect x="78" y="24" width="8" height="5" rx="2" fill="#EF4444"/>
+                  <rect x="12" y="24" width="8" height="5" rx="2" fill="#FCD34D"/>
+                </svg>
+                ${gs.speed > 100 ? '<div class="sr-boost-effect"></div>' : ''}
+              </div>
             </div>
           </div>
         </div>
@@ -2920,11 +3042,48 @@ function renderSpeedRace() {
     </div>`;
   }
 
+  // LOST — nyawa habis dalam mod Ketahanan
+  if (gs.phase === 'lost') {
+    const dijawab = gs.answers.filter(a => a !== null).length;
+    const acc = dijawab > 0 ? Math.min(100, Math.round((gs.correctCount / dijawab) * 100)) : 0;
+    const elapsed = Math.round((Date.now() - gs.startTime) / 1000);
+
+    // Simpan rekod terbaik walaupun lumba tamat lebih awal
+    const prog = speedRaceLoadProgress();
+    if (!prog.bestEndurance.score || gs.score > prog.bestEndurance.score) {
+      prog.bestEndurance = { score: gs.score, qDone: gs.qDone, acc, time: elapsed };
+      speedRaceSaveProgress(prog);
+    }
+
+    return `
+    <div class="speedrace-game-page">
+      <div class="rocket-end-screen rocket-lost">
+        <div class="rocket-end-emoji">💔</div>
+        <h2>Nyawa Habis!</h2>
+        <p>Semua nyawa telah digunakan — tetapi jangan putus asa, cuba lagi!</p>
+        <div class="rocket-end-stats">
+          <div class="rocket-stat"><span>🏆 Markah:</span> <strong>${gs.score}</strong></div>
+          <div class="rocket-stat"><span>✅ Betul:</span> <strong>${gs.correctCount}</strong></div>
+          <div class="rocket-stat"><span>❌ Salah:</span> <strong>${gs.wrongCount}</strong></div>
+          <div class="rocket-stat"><span>🔥 Kombinasi Terbaik:</span> <strong>x${gs.maxCombo}</strong></div>
+          <div class="rocket-stat"><span>📊 Ketepatan:</span> <strong>${acc}%</strong></div>
+          <div class="rocket-stat"><span>🏁 Jarak:</span> <strong>${Math.round(gs.trackPos)}%</strong></div>
+        </div>
+        <div class="rocket-end-actions">
+          <button class="rocket-btn-retry" onclick="initSpeedRace('endurance')">🔄 Cuba Lagi</button>
+          <button class="rocket-btn-back" onclick="initSpeedRaceMenu(); document.getElementById('app').innerHTML=renderSpeedRace()">← Menu</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
   // FINISHED
   if (gs.phase === 'finished') {
     const elapsed = Math.round((Date.now() - gs.startTime) / 1000);
-    const acc = gs.qDone > 0 ? Math.round((gs.correctCount / gs.qDone) * 100) : 0;
-    const rating = acc >= 90 ? '🏆 Platinum' : acc >= 70 ? '🥈 Silver' : acc >= 50 ? '🥉 Bronze' : '😢 Keep Trying!';
+    // Ketepatan dikira berdasarkan soalan yang benar-benar dijawab
+    const dijawab = gs.answers.filter(a => a !== null).length;
+    const acc = dijawab > 0 ? Math.min(100, Math.round((gs.correctCount / dijawab) * 100)) : 0;
+    const rating = acc >= 90 ? '🏆 Sangat Hebat' : acc >= 70 ? '🥈 Bagus' : acc >= 50 ? '🥉 Memuaskan' : '😢 Cuba Lagi!';
 
     // Save best
     const prog = speedRaceLoadProgress();
@@ -2943,10 +3102,11 @@ function renderSpeedRace() {
         <div class="rocket-end-stats">
           <div class="rocket-stat"><span>🏆 Markah:</span> <strong>${gs.score}</strong></div>
           <div class="rocket-stat"><span>✅ Betul:</span> <strong>${gs.correctCount}</strong></div>
-          <div class="rocket-stat"><span>❌ Salah:</span> <strong>${gs.qDone - gs.correctCount}</strong></div>
-          <div class="rocket-stat"><span>🔥 Combo Terbaik:</span> <strong>x${gs.maxCombo}</strong></div>
-          ${gs.mode === 'time' ? `<div class="rocket-stat"><span>⏱️ Masa:</span> <strong>${elapsed}s</strong></div>` : ''}
+          <div class="rocket-stat"><span>❌ Salah:</span> <strong>${gs.wrongCount}</strong></div>
+          <div class="rocket-stat"><span>🔥 Kombinasi Terbaik:</span> <strong>x${gs.maxCombo}</strong></div>
+          ${gs.mode === 'time' ? `<div class="rocket-stat"><span>⏱️ Masa:</span> <strong>${formatTime(elapsed)}</strong></div>` : ''}
           <div class="rocket-stat"><span>📊 Ketepatan:</span> <strong>${acc}%</strong></div>
+          <div class="rocket-stat"><span>🏁 Jarak:</span> <strong>${Math.round(gs.trackPos)}%</strong></div>
         </div>
         <div class="rocket-end-actions">
           <button class="rocket-btn-retry" onclick="initSpeedRace('${gs.mode}')">🔄 Lumba Lagi</button>
@@ -2965,21 +3125,39 @@ function speedRaceSelect(idx) {
   gs.answers[gs.current] = idx;
   const q = gs.questions[gs.current];
   const correct = idx === q.ans;
+  // Simpan kedudukan kereta SEBELUM bergerak supaya animasi meluncur
+  // bermula dari tempat lama (garisan dari nilai kustom CSS).
+  gs.trackFrom = gs.trackPos;
   if (correct) {
     gs.correctCount++;
     gs.combo++;
     gs.maxCombo = Math.max(gs.maxCombo, gs.combo);
     gs.score += 100 + gs.combo * 25;
     gs.speed = Math.min(200, gs.speed + 15);
+    // Jawapan BETUL — kereta ditolak ke arah garisan penamat.
+    // Setiap jawapan betul = 1 bahagian daripada 20 soalan.
+    gs.trackPos = Math.min(100, gs.trackPos + (100 / gs.questions.length));
     SFX.correct();
   } else {
     gs.combo = 0;
+    gs.wrongCount++;
     gs.speed = Math.max(40, gs.speed - 20);
-    if (gs.mode === 'endurance') gs.mistakes--;
+    // Mod Ketahanan — setiap jawapan salah hanya kehilangan SETENGAH hati
+    // (1 unit). Paparannya tetap 3 hati sahaja.
+    if (gs.mode === 'endurance') {
+      gs.lives = Math.max(0, gs.lives - SPEEDRACE_LOSS_PER_WRONG);
+    }
     SFX.wrong();
   }
+  // Nyalakan animasi untuk render ini sahaja
+  gs.animateMove = true;
   updateSpeedRaceHUD();
   document.getElementById('app').innerHTML = renderSpeedRace();
+
+  // Nyawa habis — lumba tamat serta-merta dengan skrin "Nyawa Habis!"
+  if (gs.mode === 'endurance' && gs.lives <= 0) {
+    finishSpeedRace('lost');
+  }
 }
 
 function speedRaceNext() {
@@ -2994,9 +3172,9 @@ function speedRaceNext() {
   }
 }
 
-function finishSpeedRace() {
+function finishSpeedRace(phase = 'finished') {
   clearSpeedRaceTimers();
-  GameState.speedrace.phase = 'finished';
+  GameState.speedrace.phase = phase;
   document.getElementById('app').innerHTML = renderSpeedRace();
 }
 
