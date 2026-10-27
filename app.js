@@ -1148,7 +1148,7 @@ const RACE_QUESTIONS = [
 // APP STATE
 // ---------------------------------------------------------------------------
 const state = {
-  view: "home",        // home | learning | topics | lesson | practice | quiz | game | dragdrop | wordmatch | scoreboard
+  view: "home",        // home | learning | topics | lesson | practice | quiz | ujian | game | dragdrop | wordmatch | scoreboard
   topic: "linear",    // key into DATA
   tingkatan: "3",     // id from TINGKATAN_DATA
 };
@@ -1182,6 +1182,17 @@ const App = {
     // Stop the quiz stopwatch when leaving the quiz view
     if (view !== "quiz") stopTimer();
 
+    // An exam paper in progress must not be lost by accident. Leaving the
+    // "ujian" view stops the clock, so we warn the student first.
+    if (state.view === "ujian" && UjianState.phase === "exam" && view !== "ujian") {
+      const ok = confirm(
+        "Ujian sedang berjalan. Halaman ini akan ditutup dan masa akan berhenti. " +
+        "Kertas yang sedang dikerjakan akan hilang. Teruskan?"
+      );
+      if (!ok) return;
+      stopUjianTimer();
+    }
+
     state.view = view;
 
     if (view === "topics" && param) {
@@ -1209,6 +1220,7 @@ const ICONS = {
   practice:
     '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="m8.5 13 2 2 4-4.5"/></svg>',
   game: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9.5h2M8 8.5v2"/><circle cx="15.5" cy="9" r="0.6" fill="currentColor"/><circle cx="17" cy="11" r="0.6" fill="currentColor"/><path d="M5.5 7h11a3.5 3.5 0 0 1 3.4 4.3l-1 4.5A2.6 2.6 0 0 1 14.6 16l-1.4-1.5h-2.4L9.4 16a2.6 2.6 0 0 1-4.3-0.2l-1-4.5A3.5 3.5 0 0 1 5.5 7z"/></svg>',
+  exam: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 13.5h5M9.5 17h3"/></svg>',
   arrowRight:
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   arrowLeft:
@@ -1244,6 +1256,7 @@ function renderNav() {
     ${navBtn("Utama",     ICONS.home,     "home",     ["home"])}
     ${navBtn("Pelajaran", ICONS.learning, "learning", ["learning", "topics", "lesson"])}
     ${navBtn("Latihan",   ICONS.practice, "practice", ["practice", "quiz"])}
+    ${navBtn("Ujian",     ICONS.exam,     "ujian",    ["ujian"])}
     ${navBtn("Permainan", ICONS.game,     "game",     ["game", "dragdrop", "wordmatch", "scoreboard"])}
   `;
 }
@@ -2472,6 +2485,7 @@ function render() {
     lesson:    renderLesson,
     practice:  renderPractice,
     quiz:      renderQuiz,
+    ujian:     renderUjian,
     game:      renderGame,
     dragdrop:  renderDragDrop,
     wordmatch: renderWordMatch,

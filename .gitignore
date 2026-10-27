@@ -3,3 +3,6 @@ video_output/
 *.mp4
 *.mov
 *.webm
+
+# Generated dump of the exam question bank (recreated by _verify_ujian_math.py)
+_ujian_data.json

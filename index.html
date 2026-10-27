@@ -99,6 +99,14 @@
     </div>
   </div>
 
+  <!-- Ujian (exam papers) — these MUST load before app.js:
+       ujian-svg.js  = the SPM-style diagram builders
+       ujian-data.js = the 3 papers (60 questions)
+       ujian.js      = the exam engine (timer, answer sheet, review) -->
+  <script src="ujian-svg.js"></script>
+  <script src="ujian-data.js"></script>
+  <script src="ujian.js"></script>
+
   <script src="app.js"></script>
 
   <!-- Floating music control widget -->

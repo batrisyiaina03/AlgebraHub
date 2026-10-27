@@ -2903,3 +2903,455 @@ button { font: inherit; }
 .game-card-banner.speedrace-banner { background: linear-gradient(135deg, #064E3B, #10B981); }
 
 }
+
+/* =========================================================
+   UJIAN (Exam papers)
+   ---------------------------------------------------------
+   The exam screen is deliberately different from the practice
+   quiz: no green/red feedback, no hints, no explanations.
+   The only feedback during the paper is "answered / not
+   answered" on the answer sheet strip.
+   ========================================================= */
+.ujian-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 22px 70px;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* ---------- rules strip on the menu ---------- */
+.ujian-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 0 0 30px;
+}
+.ujian-rule {
+  background: #FFFFFF;
+  border: 1px solid #ECE7FB;
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(91, 33, 182, 0.06);
+}
+.ujian-rule-icon { font-size: 30px; line-height: 1; }
+.ujian-rule-title {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--purple);
+  margin: 8px 0 4px;
+}
+.ujian-rule-text { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+
+/* ---------- the three paper cards ---------- */
+.ujian-set-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+.ujian-set-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  background: #FFFFFF;
+  border: 2px solid #ECE7FB;
+  border-radius: 22px;
+  padding: 22px;
+  cursor: pointer;
+  font: inherit;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.ujian-set-card:hover {
+  transform: translateY(-3px);
+  border-color: #C9B6F6;
+  box-shadow: 0 12px 26px rgba(91, 33, 182, 0.12);
+}
+.ujian-set-letter {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--purple), #A06BF5);
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ujian-set-body { flex: 1; min-width: 0; }
+.ujian-set-title {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+  color: #2E2A45;
+}
+.ujian-set-desc { font-size: 13px; color: var(--text-muted); margin-top: 3px; line-height: 1.45; }
+.ujian-set-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #9580C7;
+  font-weight: 700;
+}
+.ujian-set-go {
+  flex-shrink: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--purple);
+}
+
+/* ---------- exam header: set name + clock ---------- */
+.ujian-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #FFFFFF;
+  border: 1px solid #ECE7FB;
+  border-radius: 18px;
+  padding: 14px 20px;
+  box-shadow: 0 6px 18px rgba(91, 33, 182, 0.06);
+  margin-bottom: 16px;
+}
+.ujian-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.ujian-set-badge {
+  background: var(--purple);
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+.ujian-progress strong { color: #2E2A45; }
+.ujian-answered-count { color: #9580C7; font-weight: 700; }
+
+.ujian-timer-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #F2EEFB;
+  border-radius: 14px;
+  padding: 8px 16px;
+}
+.ujian-timer-label { font-size: 13px; color: var(--text-muted); font-weight: 700; }
+.ujian-timer {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--purple);
+  font-variant-numeric: tabular-nums;
+  min-width: 78px;
+  text-align: center;
+}
+.ujian-timer-danger { color: #F59E0B; }
+.ujian-timer-critical { color: var(--red); animation: ujian-pulse 1s ease-in-out infinite; }
+@keyframes ujian-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* ---------- answer sheet strip ---------- */
+.ujian-sheet-wrap {
+  background: #FFFFFF;
+  border: 1px solid #ECE7FB;
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+.ujian-sheet-label {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9580C7;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.ujian-sheet { display: flex; flex-wrap: wrap; gap: 8px; }
+.ujian-sheet-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 2px solid #ECE7FB;
+  background: #fff;
+  color: #9580C7;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.ujian-sheet-btn:hover { border-color: #C9B6F6; }
+.ujian-sheet-btn.answered {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+.ujian-sheet-btn.current {
+  outline: 3px solid #FBC04A;
+  outline-offset: 1px;
+}
+
+/* ---------- the question card ---------- */
+.ujian-question-card {
+  background: #FFFFFF;
+  border: 1px solid #ECE7FB;
+  border-radius: 24px;
+  padding: 30px 32px;
+  box-shadow: 0 10px 28px rgba(91, 33, 182, 0.08);
+}
+.ujian-q-number {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9580C7;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.ujian-q-text {
+  font-size: 19px;
+  line-height: 1.6;
+  color: #2E2A45;
+  font-weight: 600;
+}
+.ujian-figure {
+  margin: 20px 0 6px;
+  padding: 14px;
+  background: #FBFAFF;
+  border: 1px solid #ECE7FB;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+}
+.ujian-figure svg { display: block; }
+
+/* ---------- options (no correct/wrong colours during the paper) ---------- */
+.ujian-options { display: grid; gap: 12px; margin-top: 22px; }
+.ujian-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid #ECE7FB;
+  border-radius: 16px;
+  padding: 15px 18px;
+  cursor: pointer;
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ujian-option:hover { border-color: #C9B6F6; background: #FAF8FF; }
+.ujian-option.selected {
+  border-color: var(--purple);
+  background: #F5F1FF;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+.ujian-option-letter {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #F2EEFB;
+  color: var(--purple);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ujian-option.selected .ujian-option-letter { background: var(--purple); color: #fff; }
+.ujian-option-text { font-size: 16.5px; color: #2E2A45; line-height: 1.5; }
+
+/* ---------- footer navigation ---------- */
+.ujian-footer {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.ujian-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 2px solid #ECE7FB;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.ujian-nav-btn:hover:not(:disabled) { border-color: #C9B6F6; color: var(--purple); }
+.ujian-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.ujian-submit-btn {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 26px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(31, 157, 85, 0.28);
+}
+.ujian-submit-btn:hover { filter: brightness(1.05); }
+
+/* ---------- results ---------- */
+.ujian-results-page { max-width: 940px; }
+.ujian-result-hero {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #2E1065, var(--purple));
+  color: #fff;
+  border-radius: 24px;
+  padding: 28px 32px;
+  box-shadow: 0 14px 34px rgba(91, 33, 182, 0.25);
+}
+.ujian-result-score { text-align: center; }
+.ujian-result-num {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 1;
+}
+.ujian-result-num span { font-size: 24px; opacity: 0.7; }
+.ujian-result-pct {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 18px;
+  color: #FBC04A;
+  margin-top: 4px;
+  font-weight: 600;
+}
+.ujian-result-text { flex: 1; min-width: 220px; }
+.ujian-result-text h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  margin: 0 0 4px;
+}
+.ujian-result-text p { margin: 0 0 10px; opacity: 0.9; font-size: 15px; }
+.ujian-result-meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; opacity: 0.92; font-weight: 700; }
+.ujian-result-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 28px; }
+
+.ujian-breakdown, .ujian-review {
+  background: #FFFFFF;
+  border: 1px solid #ECE7FB;
+  border-radius: 22px;
+  padding: 24px 26px;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 22px rgba(91, 33, 182, 0.06);
+}
+.ujian-breakdown h3, .ujian-review h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 21px;
+  margin: 0 0 16px;
+  color: #2E2A45;
+}
+.ujian-topic-row {
+  display: grid;
+  grid-template-columns: 190px 1fr 52px;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+}
+.ujian-topic-name { font-size: 14.5px; color: #2E2A45; font-weight: 600; }
+.ujian-topic-bar {
+  height: 10px;
+  background: #F2EEFB;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ujian-topic-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+.ujian-topic-score { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; text-align: right; }
+
+/* ---------- per-question review ---------- */
+.ujian-review-item {
+  border: 1px solid #ECE7FB;
+  border-left: 5px solid #ECE7FB;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: #FDFCFF;
+}
+.ujian-review-item.correct { border-left-color: var(--green); }
+.ujian-review-item.wrong { border-left-color: var(--red); }
+.ujian-review-item.skipped { border-left-color: #F59E0B; }
+.ujian-review-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.ujian-review-num {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: #9580C7;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.ujian-review-topic {
+  font-size: 12px;
+  background: #F2EEFB;
+  color: var(--purple);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.ujian-review-badge { margin-left: auto; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; }
+.ujian-review-item.correct .ujian-review-badge { color: var(--green); }
+.ujian-review-item.wrong .ujian-review-badge { color: var(--red); }
+.ujian-review-item.skipped .ujian-review-badge { color: #F59E0B; }
+.ujian-review-q { font-size: 16.5px; color: #2E2A45; font-weight: 600; line-height: 1.55; }
+.ujian-review-answers { margin-top: 10px; display: grid; gap: 6px; }
+.ujian-review-ans {
+  font-size: 14.5px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  line-height: 1.45;
+}
+.ujian-review-ans.right { background: #E2F5EA; color: #166534; font-weight: 700; }
+.ujian-review-ans.wrong { background: #FEE2E2; color: #991B1B; font-weight: 700; }
+.ujian-review-ans.unanswered { background: #FEF3C7; color: #92400E; font-weight: 700; }
+.ujian-review-exp {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #4A4658;
+  line-height: 1.55;
+  border-top: 1px dashed #E4DEF7;
+  padding-top: 10px;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .ujian-question-card { padding: 22px 18px; }
+  .ujian-q-text { font-size: 17px; }
+  .ujian-topic-row { grid-template-columns: 1fr 52px; }
+  .ujian-topic-bar { display: none; }
+  .ujian-sheet-btn { width: 34px; height: 34px; }
+  .ujian-result-num { font-size: 42px; }
+}
