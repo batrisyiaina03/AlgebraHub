@@ -683,7 +683,7 @@ const SFX = (() => {
 // Navbar dikecualikan kerana ia berada di luar #app.
 // ---------------------------------------------------------------------------
 const HoverSound = (() => {
-  const VOLUME = 0.35;
+  const VOLUME = 1;
   let audio = null;
   let lastBtn = null;   // butang terakhir yang sudah berbunyi
 
@@ -1158,7 +1158,7 @@ const App = {
     // Stop ALL owl voice audios on every navigation.
     // Without this, the previous page's voice keeps playing until it finishes
     // (e.g. you click "Latihan" while "Pelajaran" voice is still playing).
-    ["welcome-audio", "belajar-audio", "latihan-audio", "main-audio"].forEach((id) => {
+    ["welcome-audio", "belajar-audio", "latihan-audio", "tajuk-audio", "main-audio"].forEach((id) => {
       const audio = document.getElementById(id);
       if (audio) {
         audio.pause();
@@ -1441,6 +1441,13 @@ function renderTopics() {
   `;
 }
 
+// Each owl message gets its own token. The typewriter looks the bubble up
+// again on every tick, so without this an old page's typewriter would keep
+// writing its message into the NEW page's bubble (two typewriters fighting
+// over the same element). A newer owl invalidates the older token and the
+// stale typewriter stops immediately.
+let owlTypingToken = 0;
+
 function initPageOwl(message, audioId) {
   const bubble = document.getElementById("learnOwlBubble");
   const textEl = document.getElementById("learnOwlText");
@@ -1450,9 +1457,11 @@ function initPageOwl(message, audioId) {
   bubble.classList.remove("hide");
   bubble.classList.add("show");
 
+  const token = ++owlTypingToken;
   let i = 0;
   textEl.innerHTML = '<span class="owl-cursor"></span>';
   const type = () => {
+    if (token !== owlTypingToken) return;  // a newer owl has taken over
     const el = document.getElementById("learnOwlText");
     if (!el) return;
     if (i < message.length) {
@@ -1460,6 +1469,7 @@ function initPageOwl(message, audioId) {
       setTimeout(type, 45);
     } else {
       setTimeout(() => {
+        if (token !== owlTypingToken) return;
         const el2 = document.getElementById("learnOwlText");
         if (el2) el2.innerHTML = message;
       }, 500);
@@ -1472,7 +1482,11 @@ function initPageOwl(message, audioId) {
 }
 
 function initLearningOwl() {
-  initPageOwl("Jom Belajar! Pilih Tingkatan anda!", "belajar-audio");
+  initPageOwl("Jom Belajar! Pilih Topik yang anda!", "belajar-audio");
+}
+
+function initTopicOwl() {
+  initPageOwl("Okay, sekarang pilih tajuk yang ingin anda belajar!", "tajuk-audio");
 }
 
 function initPracticeOwl() {
@@ -2475,7 +2489,7 @@ function render() {
 
   if (state.view === "home")     setTimeout(initOwlGreeting,  200);
   if (state.view === "learning") setTimeout(initLearningOwl,  300);
-  if (state.view === "topics")   setTimeout(initLearningOwl,  300);
+  if (state.view === "topics")   setTimeout(initTopicOwl,     300);
   if (state.view === "practice") setTimeout(initPracticeOwl,  300);
   if (state.view === "game")     setTimeout(initGameOwl,      300);
 }
