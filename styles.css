@@ -695,6 +695,10 @@ button { font: inherit; }
 .quiz-option.selected-wrong { border-color: var(--red) !important; background: #FEE2E2 !important; }
 .quiz-option.selected-wrong .quiz-option-letter { background: var(--red) !important; color: #fff !important; }
 .quiz-option.selected-wrong .quiz-option-text { color: var(--red) !important; font-weight: 700; }
+/* Options that are neither the student's pick nor the correct answer fade
+   back, so the eye goes straight to the red pick and the green answer. */
+.quiz-option.dimmed { opacity: 0.45; cursor: default; }
+.quiz-option.dimmed:hover { border-color: #ECE7FB; background: #fff; }
 .quiz-option-text { font-size: 16px; }
 .quiz-option.selected .quiz-option-text { font-weight: 700; color: #5B21B6; }
 
@@ -1784,15 +1788,35 @@ button { font: inherit; }
   background: #F0FFF4;
   border: 2px solid #48BB78;
   border-radius: 10px;
-  padding: 10px 16px;
+  padding: 12px 16px;
   margin-bottom: 16px;
   font-family: 'Fredoka', sans-serif;
   font-size: 15px;
   color: #276749;
   text-align: center;
+  animation: hint-in 0.3s ease-out;
+}
+@keyframes hint-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 .quiz-correct-hint strong {
   color: #2F855A;
+}
+.quiz-hint-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #276749;
+  margin-bottom: 4px;
+}
+.quiz-hint-answer { font-size: 16px; }
+.quiz-hint-exp {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #A7D9BC;
+  font-size: 14px;
+  color: #3F6F52;
+  text-align: left;
 }
 .quiz-btn-home {
   background: #F2EEFB;
@@ -1988,6 +2012,25 @@ button { font: inherit; }
 .dd-target-icon { font-size: 22px; flex-shrink: 0; }
 .dd-target-def { flex: 1; font-size: 14px; color: #2E2A45; }
 .dd-target-matched { font-family: 'Fredoka', sans-serif; font-weight: 600; color: #1F9D55; font-size: 14px; white-space: nowrap; }
+/* A definition box that received the WRONG term — it turns red so the
+   mistake is visible. It still accepts a drop: the correct term can still
+   be placed there later, and a correct match turns the box green again. */
+.dd-target-failed {
+  background: #FFF5F5;
+  border-color: #F3A0A0;
+}
+.dd-target-mismatch {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  color: #B91C1C;
+  font-size: 14px;
+  white-space: nowrap;
+  background: #FEE2E2;
+  border: 1px solid #F3A0A0;
+  border-radius: 10px;
+  padding: 7px 12px;
+  text-decoration: line-through;
+}
 .dd-target-over { border-color: #7C3AED !important; background: #FAF8FF !important; }
 .dd-drop-zone { border: 2px dashed #D3C6F4; border-radius: 12px; min-width: 120px; height: 46px; display: flex; align-items: center; justify-content: center; color: #B6A8DE; font-family: 'Fredoka', sans-serif; font-size: 13px; }
 

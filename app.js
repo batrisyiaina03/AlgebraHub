@@ -1532,7 +1532,7 @@ function renderLesson() {
         ${steps}
       </div>
 
-      <button class="practice-cta" onclick="App.go('practice')">Berlatih topik ini →</button>
+      <button class="practice-cta" onclick="startQuiz('${state.topic}')">Berlatih topik ini →</button>
     </div>
   `;
 }
@@ -1626,7 +1626,10 @@ const QuizState = {
   current: 0,
   score: 0,
   answers: [],   // -1 = unanswered, 0..3 = selected index
-  answered: false,
+  // NOTE: there is deliberately no global "answered" flag any more.
+  // Whether the current question has been answered is derived from
+  // answers[current] !== -1, so the page always shows the same thing
+  // for a question no matter how the student arrived at it.
   topic: '',
   started: false,
   startTime: 0,  // ms timestamp when the stopwatch started
@@ -1698,7 +1701,6 @@ function startQuiz(topic) {
   QuizState.current = 0;
   QuizState.score = 0;
   QuizState.answers = new Array(picked.length).fill(-1);
-  QuizState.answered = false;
   QuizState.topic = topic;
   QuizState.started = true;
   QuizState.saved = false;
@@ -1721,7 +1723,7 @@ function saveQuizResult() {
 }
 
 function renderQuizPage() {
-  const { questions, current, answers, answered } = QuizState;
+  const { questions, current, answers } = QuizState;
   if (current >= questions.length) {
     // Show results screen
     const score = QuizState.score;
@@ -1759,7 +1761,11 @@ function renderQuizPage() {
   const letters = ['A', 'B', 'C', 'D'];
   const pct = Math.round(((current) / questions.length) * 100);
   const selectedIdx = answers[current];
-  const isAnswered = answered && selectedIdx !== -1;
+  // A question counts as answered as soon as the student has picked an
+  // option. Deriving this from `answers` (instead of a separate flag) means
+  // the page looks identical whether the student just answered, jumped
+  // forward, or came back with "← Sebelumnya".
+  const isAnswered = selectedIdx !== -1;
   const isCorrect = isAnswered && selectedIdx === q.ans;
 
   // Build options HTML based on answer state
@@ -1777,9 +1783,9 @@ function renderQuizPage() {
       let cls = 'quiz-option';
       if (i === selectedIdx) {
         cls += isCorrect ? ' selected-correct' : ' selected-wrong';
-      } else if (!isCorrect && i === q.ans) {
-        cls += ' selected-correct'; // show correct answer when wrong
-      } else if (i !== selectedIdx && i !== q.ans) {
+      } else if (i === q.ans) {
+        cls += ' selected-correct'; // reveal the correct answer when wrong
+      } else {
         cls += ' dimmed';
       }
       return `<div class="${cls}">
@@ -1789,25 +1795,25 @@ function renderQuizPage() {
     }).join('');
   }
 
-  // Bottom action button
-  let actionBtn;
-  if (!isAnswered) {
-    // No answer yet — show "Seterusnya" (skip) button
-    actionBtn = `<button class="quiz-btn-next" onclick="advanceQuestion()">Seterusnya →</button>`;
-  } else if (isCorrect) {
-    // Correct — show "Seterusnya" to go to next question
-    actionBtn = current < questions.length - 1
-      ? `<button class="quiz-btn-next" onclick="advanceQuestion()">Seterusnya →</button>`
-      : `<button class="quiz-btn-next" onclick="advanceQuestion()">Lihat Keputusan →</button>`;
-  } else {
-    // Wrong — show "Cuba Lagi!" button
-    actionBtn = `<button class="quiz-btn-retry" onclick="retryQuestion()">🔄 Cuba Lagi!</button>`;
-  }
+  // Bottom action button.
+  // It is ALWAYS "Seterusnya" — never "Cuba Lagi". The moment the student
+  // answers wrongly we show the correct answer as a hint, so there is
+  // nothing to retry; the only sensible way forward is the next question.
+  const actionBtn = current < questions.length - 1
+    ? `<button class="quiz-btn-next" onclick="advanceQuestion()">Seterusnya →</button>`
+    : `<button class="quiz-btn-next" onclick="advanceQuestion()">Lihat Keputusan →</button>`;
 
-  // Show correct answer hint when wrong
+  // Immediate hint the moment the student answers wrongly: it spells out the
+  // correct option (and any explanation the question carries) so the mistake
+  // turns into a learning point straight away.
   let correctHint = '';
   if (isAnswered && !isCorrect) {
-    correctHint = `<div class="quiz-correct-hint">✅ Jawapan betulkan: <strong>${letters[q.ans]}. ${q.opts[q.ans]}</strong></div>`;
+    correctHint = `
+    <div class="quiz-correct-hint">
+      <div class="quiz-hint-title">💡 Jawapan betulkan</div>
+      <div class="quiz-hint-answer"><strong>${letters[q.ans]}. ${q.opts[q.ans]}</strong></div>
+      ${q.exp ? `<div class="quiz-hint-exp">${q.exp}</div>` : ''}
+    </div>`;
   }
 
   return `
@@ -1836,23 +1842,17 @@ function renderQuizPage() {
     </div>`;
 }
 
-// Retry current question (called when student clicks "Cuba Lagi")
-function retryQuestion() {
-  QuizState.answered = false;
-  // Reset the answer for current question so they can try again
-  QuizState.answers[QuizState.current] = -1;
-  // Re-render the whole quiz page
-  document.getElementById("app").innerHTML = renderQuizPage();
-}
-
+// Pick an answer for the current question
 function selectOption(idx) {
-  if (QuizState.answered) return; // prevent double-click
-  QuizState.answers[QuizState.current] = idx;
   const q = QuizState.questions[QuizState.current];
+  if (!q) return;
+  // A question is locked once it has been answered, so a second click on
+  // any option (correct or not) is ignored.
+  if (QuizState.answers[QuizState.current] !== -1) return;
+  QuizState.answers[QuizState.current] = idx;
   const isCorrect = idx === q.ans;
 
   if (isCorrect) {
-    QuizState.answered = true;
     QuizState.score++;
     SFX.correct();
     showPopup('✅ Betul!', 'tahniah');
@@ -1862,19 +1862,20 @@ function selectOption(idx) {
     }, 50);
   } else {
     SFX.wrong();
-    showPopup(`❌ Salah! Cuba lagi!`, 'salah');
+    showPopup('❌ Salah! Lihat petunjuk di bawah.', 'salah');
     setTimeout(() => {
       const card = document.querySelector('.quiz-card');
       if (card) card.classList.add('card-shake');
     }, 50);
   }
 
-  // Re-render the whole quiz page to show correct/wrong state + appropriate button
+  // Re-render the whole quiz page to show correct/wrong state + the hint
   document.getElementById("app").innerHTML = renderQuizPage();
+  // Keep "a/b" inside the hint and the options as stacked fractions
+  applyFractionFormat(document.getElementById("app"));
 }
 
 function advanceQuestion() {
-  QuizState.answered = false;
   if (QuizState.current < QuizState.questions.length - 1) {
     QuizState.current++;
   } else {
@@ -1890,6 +1891,7 @@ function advanceQuestion() {
   }
   // Re-render the whole quiz page
   document.getElementById("app").innerHTML = renderQuizPage();
+  applyFractionFormat(document.getElementById("app"));
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1900,9 +1902,11 @@ function nextQuestion() {
 function prevQuestion() {
   if (QuizState.current > 0) {
     QuizState.current--;
-    // Restore answered state based on whether this question was already answered
-    QuizState.answered = QuizState.answers[QuizState.current] !== -1;
+    // No state juggling needed here: the page is rebuilt from
+    // answers[current], so a question that was answered wrongly still shows
+    // its red answer, its hint and the "Seterusnya" button.
     document.getElementById("app").innerHTML = renderQuizPage();
+    applyFractionFormat(document.getElementById("app"));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }
@@ -2171,7 +2175,13 @@ function initDragDrop() {
   // A term only ever gets ONE attempt — once it has been dropped it is
   // locked and can never be dragged again.
   const items = pool.map(i => ({ ...i, state: 'pending' }));
-  const defs = gShuffle(items.map(i => ({ term: i.term, def: i.def, icon: i.icon, matched: false })));
+  // Each definition box also remembers a wrong attempt: `failed` marks the
+  // box as red and `failedTerm` remembers which term was wrongly dropped
+  // there, so the player can see the mistake instead of guessing blindly.
+  const defs = gShuffle(items.map(i => ({
+    term: i.term, def: i.def, icon: i.icon,
+    matched: false, failed: false, failedTerm: null,
+  })));
   GameState.dragdrop = {
     items,
     defs,
@@ -2204,6 +2214,18 @@ function renderDragDrop() {
         <div class="dd-target-icon">${item.icon}</div>
         <div class="dd-target-def">${item.def}</div>
         <div class="dd-target-matched">${item.term} ✓</div>
+      </div>`;
+    }
+    // A term was wrongly dropped here — the box turns red and shows which
+    // term was misplaced. It still accepts a drop, so the correct term can
+    // still be placed here later.
+    if (item.failed) {
+      return `<div class="dd-target dd-target-failed ${gs.dragover === i ? 'dd-target-over' : ''}"
+        ondragover="ddDragOver(event,${i})" ondrop="ddDrop(event,${i})"
+        ondragleave="ddDragLeave(event)">
+        <div class="dd-target-icon">${item.icon}</div>
+        <div class="dd-target-def">${item.def}</div>
+        <div class="dd-target-mismatch">✗ ${item.failedTerm}</div>
       </div>`;
     }
     return `<div class="dd-target ${gs.dragover === i ? 'dd-target-over' : ''}"
@@ -2283,14 +2305,20 @@ function ddDrop(e, defIndex) {
   if (def.term === term) {
     item.state = 'matched';
     def.matched = true;
+    // The box was wrong before but is now solved — clear the red flag
+    def.failed = false;
+    def.failedTerm = null;
     gs.matched++;
     gs.score += 10;
     SFX.correct();
     showPopup('✅ Betul!', 'tahniah');
   } else {
     // Warning only — the correct answer is never revealed, and this term is
-    // locked so the player cannot try it a second time.
+    // locked so the player cannot try it a second time. The definition box
+    // that received the wrong term turns red so the mistake is visible.
     item.state = 'failed';
+    def.failed = true;
+    def.failedTerm = term;
     gs.score = Math.max(0, gs.score - 2);
     SFX.wrong();
     showPopup('❌ Salah! Cuba istilah yang lain.', 'salah');
