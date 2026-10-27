@@ -297,7 +297,7 @@ const DATA = {
       {
         n: "3",
         title: "Indeks sifar dan Indeks Negatif",
-        body: "a^(1/n) = ⁿ√a (punca ke-n). a^(m/n) = ⁿ√aᵐ. Contoh: 8^(2/3) = ³√8² = ³√64 = 4. Indeks pecahan bermaksud punca dan kuasa.",
+        body: "a<sup>1/n</sup> = ⁿ√a (punca ke-n). a<sup>m/n</sup> = ⁿ√aᵐ. Contoh: 8<sup>2/3</sup> = ³√8² = ³√64 = 4. Indeks pecahan bermaksud punca dan kuasa.",
       },
     ],
     exampleQ: "Permudahkan 5² ÷ 5⁴.",
@@ -3252,7 +3252,7 @@ const CHAT_KB = [
   },
   {
     keys: ["indeks", "kuasa", "hukum indeks", "pecahan indeks"],
-    reply: "Hukum Indeks: aᵐ×aⁿ = aᵐ⁺ⁿ, aᵐ÷aⁿ = aᵐ⁻ⁿ, a⁰ = 1, a⁻ⁿ = 1/aⁿ. Indeks pecahan: a^(m/n) = ⁿ√aᵐ. Asas mesti SAMA untuk darab/bahagi! 💡",
+    reply: "Hukum Indeks: aᵐ×aⁿ = aᵐ⁺ⁿ, aᵐ÷aⁿ = aᵐ⁻ⁿ, a⁰ = 1, a⁻ⁿ = 1/aⁿ. Indeks pecahan: a<sup>m/n</sup> = ⁿ√aᵐ. Asas mesti SAMA untuk darab/bahagi! 💡",
   },
   {
     keys: ["kuadratik", "parabola", "punca", "ax2", "ax²", "fungsi kuadratik"],
