@@ -608,22 +608,29 @@ const TINGKATAN_DATA = [
 ];
 
 // ---------------------------------------------------------------------------
-// VIDEO DATA — fill in YouTube embed URLs when ready (null = coming soon)
+// VIDEO DATA — fail video tempatan dalam folder "video/"
+// (null = belum ada video untuk topik ini)
 // ---------------------------------------------------------------------------
 const VIDEO_DATA = {
-  ungkapan:        null,
-  persamaan_linear: null,
-  pemfaktoran:     null,
-  rumus:           null,
-  linear:          null,
-  ketaksamaan:     null,
-  indeks:          null,
-  quadratic:       null,
-  fungsi:          null,
-  system:          null,
-  ubahan:          null,
-  matriks:         null,
+  ungkapan:         "ungkapan algebra.mp4",
+  persamaan_linear: "persamaan linear (1).mp4",
+  pemfaktoran:      "Pemfaktoran dan Pecahan Algebra.mp4",
+  rumus:            "rumus algebra.mp4",
+  linear:           "garis lurus.mp4",
+  ketaksamaan:      "Ketaksamaan Linear dalam Dua Pemboleh Ubah.mp4",
+  indeks:           "indeks.mp4",
+  quadratic:        "Fungsi & Persamaan Kuadratik dalam 1 Pemboleh Ubah.mp4",
+  fungsi:           "Fungsi & Persamaan Kuadratik dalam 1 Pemboleh Ubah.mp4",
+  system:           "persamaan linear (1).mp4",
+  ubahan:           "ubahan.mp4",
+  matriks:          "matriks.mp4",
 };
+
+// Membina URL fail video (nama fail di-encode supaya aksara seperti "&" dan
+// ruang tidak rosak dalam atribut HTML)
+function videoSrc(fileName) {
+  return "video/" + encodeURIComponent(fileName);
+}
 
 // ---------------------------------------------------------------------------
 // SOUND FX — Web Audio API synthesizer (no external files needed)
@@ -1538,18 +1545,19 @@ function renderLesson() {
 }
 
 function renderVideoSection(topicKey) {
-  const url = VIDEO_DATA[topicKey];
+  const file = VIDEO_DATA[topicKey];
   return `
     <div class="card video-card">
       <div class="card-heading video-card-heading">
         <span class="video-card-icon">▶</span>
         Tonton Video
       </div>
-      ${url
+      ${file
         ? `<div class="video-wrapper">
-             <iframe src="${url}" frameborder="0" allowfullscreen
-               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-             </iframe>
+             <video class="video-player" controls preload="metadata" playsinline
+               src="${videoSrc(file)}">
+               Browser anda tidak menyokong main video. <a href="${videoSrc(file)}">Muat turun video</a>.
+             </video>
            </div>`
         : `<div class="video-placeholder">
              <div class="video-play-ring">

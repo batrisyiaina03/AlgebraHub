@@ -1230,6 +1230,17 @@ button { font: inherit; }
   border-radius: 14px;
 }
 
+.video-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
 .video-placeholder {
   display: flex;
   flex-direction: column;
