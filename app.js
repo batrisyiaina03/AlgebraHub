@@ -1,4 +1,4 @@
-﻿/**
+/**
  * AlgebraHub — vanilla JS single-page app.
  *
  * How this works (for learning purposes):
@@ -147,24 +147,18 @@ const DATA = {
       {
         n: "1",
         title: "Pemboleh Ubah, Pekali dan Pemalar",
-        body: "Pemboleh ubah ialah huruf yang mewakili nilai, seperti \(x\) dan \(y\). Pekali ialah nombor yang mendarab pemboleh ubah. Pemalar ialah nombor tanpa pemboleh ubah. Contoh: Dalam \(3x+5\), pekali ialah 3 dan pemalar ialah 5.",
+        body: "Pemboleh ubah ialah huruf yang mewakili nilai, seperti x dan y. Pekali ialah nombor yang mendarab pemboleh ubah. Pemalar ialah nombor tanpa pemboleh ubah. Contoh: Dalam 3x+5, pekali ialah 3 dan pemalar ialah 5.",
       },
       {
         n: "2",
         title: "Sebutan Serupa dan Sebutan Tidak Serupa",
-        body: "Sebutan serupa mempunyai pemboleh ubah dan kuasa yang sama. Contoh: \(2x+4x=6x\). Sebutan tidak serupa tidak boleh digabungkan, contohnya \(2x+3y\).",
+        body: "Sebutan serupa mempunyai pemboleh ubah dan kuasa yang sama. Contoh: 2x+4x=6x. Sebutan tidak serupa tidak boleh digabungkan, contohnya 2x+3y.",
       },
       {
         n: "3",
         title: "Operasi Asas Ungkapan Algebra",
-        body: "Ungkapan algebra boleh ditambah, ditolak, didarab dan dibahagi mengikut peraturan matematik. Contoh: \(5x-2x=3x\) dan \(3(x+2)=3x+6\).",
+        body: "Ungkapan algebra boleh ditambah, ditolak, didarab dan dibahagi mengikut peraturan matematik. Contoh: 5x-2x=3x dan 3(x+2)=3x+6.",
       },
-    ],
-    exampleQ: "Kembangkan dan permudahkan 3(2x + 4) − 2x.",
-    exampleSteps: [
-      { label: "Langkah 1", text: "Kembangkan kurungan: 3(2x + 4) = 6x + 12" },
-      { label: "Langkah 2", text: "Kumpul sebutan serupa: 6x − 2x = 4x" },
-      { label: "Jawapan", text: "4x + 12" },
     ],
     question: "Kembangkan 3(2x − 5).",
     opts: ["6x + 15", "6x − 15", "5x − 15", "6x − 8"],
@@ -195,12 +189,6 @@ const DATA = {
         body: "Setelah mendapat rumus, gantikan nilai yang diberi untuk mendapat jawapan. Semak dengan gantikan semula ke rumus asal.",
       },
     ],
-    exampleQ: "Diberi y = mx + c. Ungkapkan m sebagai perkara rumus.",
-    exampleSteps: [
-      { label: "Langkah 1", text: "Pindah c: y − c = mx" },
-      { label: "Langkah 2", text: "Bahagi dengan x: m = (y − c) / x" },
-      { label: "Jawapan", text: "m = (y − c) / x" },
-    ],
     question: "Diberi A = ½bh, ungkapkan h sebagai perkara rumus.",
     opts: ["h = A/2b", "h = 2A/b", "h = Ab/2", "h = 2b/A"],
     icon: "S=",
@@ -211,13 +199,13 @@ const DATA = {
     bab: "Bab 9",
     tag: "y = mx + c",
     intro:
-      "Garis lurus boleh diwakilkan pada satah Cartesan menggunakan persamaan yang menghubungkan koordinat \(x\) dan \(y\).",
+      "Garis lurus boleh diwakilkan pada satah Cartesan menggunakan persamaan yang menghubungkan koordinat x dan y.",
     formula: "y = mx + c  ,  m = (y₂ − y₁) / (x₂ − x₁)",
     concepts: [
       {
         n: "1",
         title: "Persamaan Garis Lurus",
-        body: "Persamaan garis lurus boleh ditulis dalam bentuk \(y=mx+c\), dengan \(m\) ialah kecerunan dan \(c\) ialah pintasan paksi-\(y\)",
+        body: "Persamaan garis lurus boleh ditulis dalam bentuk y=mx+c, dengan m ialah kecerunan dan c ialah pintasan paksi-y",
       },
       {
         n: "2",
@@ -230,12 +218,6 @@ const DATA = {
         body: "Gunakan beberapa pasangan koordinat yang memenuhi persamaan, plot titik pada satah Cartesan dan sambungkan titik menggunakan garis lurus.",
       },
     ],
-    exampleQ: "Cari kecerunan garis melalui titik (1, 2) dan (3, 8).",
-    exampleSteps: [
-      { label: "Langkah 1", text: "m = (y₂ − y₁) / (x₂ − x₁)" },
-      { label: "Langkah 2", text: "m = (8 − 2) / (3 − 1) = 6 / 2" },
-      { label: "Jawapan", text: "m = 3" },
-    ],
     question: "Apakah kecerunan garis y = 4x − 7?",
     opts: ["−7", "4", "7", "−4"],
     icon: "📈",
@@ -247,29 +229,23 @@ const DATA = {
     tag: "a < x < b",
     intro:
       "Ketaksamaan linear menunjukkan julat nilai yang mungkin bagi pemboleh ubah. Diselesaikan dengan kaedah 'pindah'  sama seperti persamaan linear  tetapi ada 1 peraturan istimewa: tanda TERBALIK apabila darab atau bahagi dengan nombor NEGATIF.",
-    formula: "ax+by\leq c",
+    formula: "ax + by ≤ c",
     concepts: [
       {
         n: "1",
         title: "Mewakilkan ketaksamaan Linear",
-        body: "Ketaksamaan linear menggunakan simbol seperti \(<\), \(>\), \(\leq\) dan \(\geq\). Contoh: \(y\leq2x+3\).",
+        body: "Ketaksamaan linear menggunakan simbol seperti &lt;, &gt;, ≤ dan ≥. Contoh: y ≤ 2x + 3.",
       },
       {
         n: "2",
         title: "Melukis Garis Sempadan dan Rantau",
-        body: "Garis penuh digunakan bagi simbol \(\leq\) atau \(\geq\), manakala garis putus-putus digunakan bagi simbol \(<\) atau \(>\). Lorek rantau yang memenuhi ketaksamaan.",
+        body: "Garis penuh digunakan bagi simbol ≤ atau ≥, manakala garis putus-putus digunakan bagi simbol &lt; atau &gt;. Lorek rantau yang memenuhi ketaksamaan.",
       },
       {
         n: "3",
         title: "Sistem Ketaksamaan Linear",
         body: "Sistem ketaksamaan linear menggabungkan dua atau lebih ketaksamaan. Rantau penyelesaian ialah kawasan yang memenuhi semua ketaksamaan tersebut.",
       },
-    ],
-    exampleQ: "Selesaikan 7y − 4 < 15 dan senaraikan nilai y.",
-    exampleSteps: [
-      { label: "Langkah 1", text: "7y < 15 + 4 = 19  →  y < 19/7" },
-      { label: "Langkah 2", text: "Hmm, cuba contoh mudah: 2x + 5 < 11  →  2x < 6" },
-      { label: "Jawapan", text: "x < 3  (senaraikan: x = 2, 1, 0, −1, ...)" },
     ],
     question: "Selesaikan 3x − 6 > 9.",
     opts: ["x > 1", "x > 5", "x > 3", "x < 5"],
@@ -287,7 +263,7 @@ const DATA = {
       {
         n: "1",
         title: "Asas dan Indeks",
-        body: "Asas ialah nombor yang didarab berulang kali, manakala indeks menunjukkan bilangan pendaraban. Contoh: \(2^3=2\times2\times2=8\).",
+        body: "Asas ialah nombor yang didarab berulang kali, manakala indeks menunjukkan bilangan pendaraban. Contoh: 2³=2×2×2=8.",
       },
       {
         n: "2",
@@ -299,12 +275,6 @@ const DATA = {
         title: "Indeks sifar dan Indeks Negatif",
         body: "a<sup>1/n</sup> = ⁿ√a (punca ke-n). a<sup>m/n</sup> = ⁿ√aᵐ. Contoh: 8<sup>2/3</sup> = ³√8² = ³√64 = 4. Indeks pecahan bermaksud punca dan kuasa.",
       },
-    ],
-    exampleQ: "Permudahkan 5² ÷ 5⁴.",
-    exampleSteps: [
-      { label: "Langkah 1", text: "Asas sama (5), tolak indeks: 2 − 4 = −2" },
-      { label: "Langkah 2", text: "5⁻² = 1/5² = 1/25" },
-      { label: "Jawapan", text: "5⁻² atau 1/25" },
     ],
     question: "Permudahkan 5² ÷ 5⁴.",
     opts: ["5⁶", "5⁻²", "5²", "25"],
@@ -335,12 +305,6 @@ const DATA = {
         body: "Punca ialah nilai x di mana f(x) = 0. Kaedah: (1) Pemfaktoran — cari dua nombor yang darab = c dan tambah = b. (2) Kalkulator: tekan MODE → EQN → DEGREE 2.",
       },
     ],
-    exampleQ: "Selesaikan x² − 6x + 8 = 0 dengan pemfaktoran.",
-    exampleSteps: [
-      { label: "Langkah 1", text: "Cari dua nombor: darab = 8, tambah = −6 → (−4) dan (−2)" },
-      { label: "Langkah 2", text: "Faktorkan: (x − 4)(x − 2) = 0" },
-      { label: "Jawapan", text: "x = 4  atau  x = 2" },
-    ],
     question: "Berapa banyak punca nyata bagi x² − 5x + 6 = 0?",
     opts: ["0", "1", "2", "3"],
     icon: "⌣",
@@ -357,24 +321,18 @@ const DATA = {
       {
         n: "1",
         title: "Bentuk Am Fungsi Kuadratik",
-        body: "Bentuk am fungsi kuadratik ialah \(f(x)=ax² + bx + c\), dengan \(a\neq0\). Nilai \(a\), \(b\) dan \(c\) ialah pemalar.",
+        body: "Bentuk am fungsi kuadratik ialah f(x)=ax² + bx + c, dengan a ≠ 0. Nilai a, b dan c ialah pemalar.",
       },
       {
         n: "2",
         title: "Graf Fungsi Kuadratik",
-        body: "Graf fungsi kuadratik berbentuk parabola. Jika \(a>0\), graf membuka ke atas. Jika \(a<0\), graf membuka ke bawah.",
+        body: "Graf fungsi kuadratik berbentuk parabola. Jika a>0, graf membuka ke atas. Jika a<0, graf membuka ke bawah.",
       },
       {
         n: "3",
         title: "Menyelesaikan Persamaan Kuadratik",
         body: "f⁻¹(x) membalikkan tindakan f. Cara cari: (1) Tulis y = f(x). (2) Ungkapkan x sebagai perkara rumus. (3) Tukar simbol x dan y. Semak: ff⁻¹(x) = x.",
       },
-    ],
-    exampleQ: "Diberi f(x) = 2x + 1 dan g(x) = x², cari fg(3).",
-    exampleSteps: [
-      { label: "Langkah 1", text: "Kira g(3) dahulu: g(3) = 3² = 9" },
-      { label: "Langkah 2", text: "Masukkan ke f: f(9) = 2(9) + 1 = 19" },
-      { label: "Jawapan", text: "fg(3) = 19" },
     ],
     question: "Diberi f(x) = x + 3, cari f⁻¹(x).",
     opts: ["x + 3", "x − 3", "3 − x", "3x"],
@@ -405,12 +363,6 @@ const DATA = {
         body: "Tekan MODE → EQN → Unknowns? pilih 2. Masukkan nilai a₁, b₁, c₁ (baris pertama) dan a₂, b₂, c₂ (baris kedua). Kalkulator beri jawapan x dan y terus.",
       },
     ],
-    exampleQ: "Selesaikan: x − 3y = 7 dan 5x + 2y = 1.",
-    exampleSteps: [
-      { label: "Kaedah Penghapusan", text: "Darab persamaan 1 dengan 5: 5x − 15y = 35. Tolak: −17y = 34, maka y = −2." },
-      { label: "Cari x", text: "Gantikan y = −2 ke persamaan 1: x − 3(−2) = 7, x = 1." },
-      { label: "Jawapan", text: "x = 1, y = −2" },
-    ],
     question: "Selesaikan: x + y = 5, x − y = 1. Apakah nilai x?",
     opts: ["2", "3", "4", "5"],
     icon: "{ }",
@@ -439,12 +391,6 @@ const DATA = {
         title: "Ubahan Tercantum & Bergabung",
         body: "Tercantum: y ∝ xⁿ → y = kxⁿ. Bergabung: melibatkan dua pemboleh ubah atau lebih. Contoh: z ∝ xy → z = kxy. Sentiasa cari k dahulu, kemudian selesaikan.",
       },
-    ],
-    exampleQ: "y berubah langsung dengan x. Jika y = 12 apabila x = 4, cari y apabila x = 7.",
-    exampleSteps: [
-      { label: "Langkah 1", text: "Cari k: k = y/x = 12/4 = 3" },
-      { label: "Langkah 2", text: "Tulis persamaan: y = 3x" },
-      { label: "Jawapan", text: "y = 3 × 7 = 21" },
     ],
     question: "y berubah songsang dengan x. Jika y = 8 apabila x = 3, cari y apabila x = 6.",
     opts: ["16", "4", "24", "6"],
@@ -475,12 +421,6 @@ const DATA = {
         body: "Pendaraban matriks dengan nombor melibatkan pendaraban setiap unsur dengan nombor tersebut. Pendaraban dua matriks pula memerlukan bilangan lajur matriks pertama sama dengan bilangan baris matriks kedua.",
       },
     ],
-    exampleQ: "Cari penentu matriks [[3, 1], [2, 4]].",
-    exampleSteps: [
-      { label: "Langkah 1", text: "det = (a × d) − (b × c) = (3 × 4) − (1 × 2)" },
-      { label: "Langkah 2", text: "det = 12 − 2" },
-      { label: "Jawapan", text: "det = 10  (matriks songsang WUJUD)" },
-    ],
     question: "Cari penentu matriks [[3, 1], [2, 4]].",
     opts: ["12", "10", "14", "8"],
     icon: "[]",
@@ -497,24 +437,18 @@ const DATA = {
       {
         n: "1",
         title: "Memahami Persamaan Linear",
-        body: "Persamaan linear mempunyai tanda sama dengan (\(=\)) dan pemboleh ubah. Contoh: \(2x+3=9\). Matlamatnya ialah mencari nilai \(x\) yang memenuhi persamaan tersebut.",
+        body: "Persamaan linear mempunyai tanda sama dengan (=) dan pemboleh ubah. Contoh: 2x+3=9. Matlamatnya ialah mencari nilai x yang memenuhi persamaan tersebut.",
       },
       {
         n: "2",
         title: "Menyelesaikan Persamaan Linear",
-        body: "Gunakan operasi songsang untuk mencari nilai pemboleh ubah, contohnya \(x+4=10\), maka \(x=10-4=6\).",
+        body: "Gunakan operasi songsang untuk mencari nilai pemboleh ubah, contohnya x+4=10, maka x=10-4=6.",
       },
       {
         n: "3",
         title: "Menyelesaikan Persamaan dengan Operasi Darab dan Bahagi",
-        body: "Asingkan pemboleh ubah menggunakan operasi songsang, contohnya \(3x=12\), maka \(x=\{12}/{3}=4\).",
+        body: "Asingkan pemboleh ubah menggunakan operasi songsang, contohnya 3x=12, maka x=12/3=4.",
       },
-    ],
-    exampleQ: "Selesaikan 5x − 7 = 23.",
-    exampleSteps: [
-      { label: "Langkah 1", text: "Tambah 7 pada kedua-dua belah: 5x = 30" },
-      { label: "Langkah 2", text: "Bahagikan dengan 5: x = 6" },
-      { label: "Jawapan", text: "x = 6" },
     ],
     question: "Selesaikan 4x + 3 = 19.",
     opts: ["x = 3", "x = 4", "x = 5", "x = 6"],
@@ -544,13 +478,6 @@ const DATA = {
         title: "Pecahan Algebra — Tambah & Tolak",
         body: "Cari LCM penyebut, darab untuk samakan, kemudian gabungkan pengangka. Contoh: 2/(x+1) + 3/(x+2) = [2(x+2) + 3(x+1)] / [(x+1)(x+2)].",
       },
-    ],
-    exampleQ: "Faktorkan x² − 7x + 12.",
-    exampleSteps: [
-      { label: "Langkah 1", text: "Cari dua nombor: darab = 12, tambah = −7 → (−3) dan (−4)" },
-      { label: "Langkah 2", text: "Tulis: x² − 3x − 4x + 12" },
-      { label: "Langkah 3", text: "Kumpulan: x(x − 3) − 4(x − 3) = (x − 3)(x − 4)" },
-      { label: "Jawapan", text: "(x − 3)(x − 4) = 0  →  x = 3 atau x = 4" },
     ],
     question: "Faktorkan x² − 5x + 6.",
     opts: ["(x − 1)(x − 6)", "(x − 2)(x − 3)", "(x + 2)(x + 3)", "(x − 3)(x + 2)"],
@@ -599,7 +526,7 @@ const TINGKATAN_DATA = [
   },
   {
     id: "5",
-    label: "Ubahahan & Matriks",
+    label: "Ubahan & Matriks",
     subtitle: "Bab 1 & 2",
     banner: "Tingkatan 5",
     colorClass: "red",
@@ -1063,15 +990,15 @@ const ROCKET_QUESTIONS = {
   1: [
     { q: "3x + 2x = ?", opts: ["5x","6x","5","5x²"], ans: 0, exp: "3x dan 2x ialah sebutan serupa. Tambah pekali: 3+2=5. Jadi 5x." },
     { q: "4y − 2y = ?", opts: ["2y","6y","2","2y²"], ans: 0, exp: "4y tolak 2y = 2y (sebutan serupa)." },
-    { q: "5 + 3 = ?", opts: ["8","15","2","53"], ans: 0, exp: "5 + 3 = 8 (nombor biasa)." },
+    { q: "Ringkaskan 3a + 5 + 2a.", opts: ["5a + 5","10a","5a","3a + 7"], ans: 0, exp: "Kumpulkan sebutan serupa: 3a + 2a = 5a. Jadi 5a + 5." },
     { q: "7x − 3x = ?", opts: ["4x","10x","4","3x"], ans: 0, exp: "7x − 3x = 4x." },
     { q: "2 × 3x = ?", opts: ["6x","5x","6","3x"], ans: 0, exp: "2 × 3x = 6x." },
     { q: "x + x + x = ?", opts: ["3x","3","x³","1x"], ans: 0, exp: "x + x + x = 3x." },
     { q: "8y ÷ 2 = ?", opts: ["4y","6y","4","10y"], ans: 0, exp: "8y ÷ 2 = 4y." },
     { q: "Jika x = 4, cari 2x.", opts: ["8","6","2","4"], ans: 0, exp: "2x = 2 × 4 = 8." },
-    { q: "6 + 4 = ?", opts: ["10","2","24","64"], ans: 0, exp: "6 + 4 = 10." },
+    { q: "Jika y = 5, cari 3y − 4.", opts: ["11","15","19","8"], ans: 0, exp: "3y − 4 = 3(5) − 4 = 15 − 4 = 11." },
     { q: "5x + x = ?", opts: ["6x","5x²","5","4x"], ans: 0, exp: "5x + x = 6x." },
-    { q: "9 − 3 = ?", opts: ["6","12","3","27"], ans: 0, exp: "9 − 3 = 6." },
+    { q: "Ringkaskan 4m + 3n − m.", opts: ["3m + 3n","5m + 3n","6mn","4m + 2n"], ans: 0, exp: "4m − m = 3m. Sebutan 3n tiada sebutan serupa. Jadi 3m + 3n." },
     { q: "4 × 2x = ?", opts: ["8x","6x","8","2x"], ans: 0, exp: "4 × 2x = 8x." },
     { q: "7y − y = ?", opts: ["6y","8y","7","6"], ans: 0, exp: "7y − y = 6y." },
     { q: "Jika a = 3, cari 2a + 1.", opts: ["7","8","6","9"], ans: 0, exp: "2a + 1 = 2(3) + 1 = 6 + 1 = 7." },
@@ -1158,6 +1085,11 @@ const state = {
   view: "home",        // home | learning | topics | lesson | practice | quiz | ujian | game | dragdrop | wordmatch | scoreboard
   topic: "linear",    // key into DATA
   tingkatan: "3",     // id from TINGKATAN_DATA
+  history: [],        // previous pages, used by App.back()
+  lessonStep: 0,      // which concept the lesson stepper is showing
+  exampleStep: 0,     // how many worked-example steps are revealed
+  helpTopic: "",      // topic to open on the Help page
+  practiceFilter: "all", // Tingkatan filter on the Latihan page
 };
 
 const App = {
@@ -1200,6 +1132,25 @@ const App = {
       stopUjianTimer();
     }
 
+    // Remember where we came from so every "Kembali" button can return to
+    // the previous page (heuristic 3: user control and freedom).
+    if (!App._goingBack && state.view !== view) {
+      const prevParam = state.view === "topics" ? state.tingkatan
+        : (state.view === "lesson" ? state.topic : (state.view === "help" ? state.helpTopic : undefined));
+      // A finished or abandoned quiz cannot be resumed, so never return to it
+      if (state.view !== "quiz") {
+        state.history.push({ view: state.view, param: prevParam });
+        if (state.history.length > 30) state.history.shift();
+      }
+    }
+    App._goingBack = false;
+
+    if (view === "lesson" && (state.view !== "lesson" || param !== state.topic)) {
+      state.lessonStep = 0;     // one concept at a time, start from the first
+      state.exampleStep = 0;    // worked example revealed one step at a time
+    }
+    if (view === "help") state.helpTopic = param || "";
+
     state.view = view;
 
     if (view === "topics" && param) {
@@ -1214,6 +1165,17 @@ const App = {
 
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    const appEl = document.getElementById("app");
+    if (appEl) appEl.scrollTop = 0;
+  },
+
+  // Go to the previous page in the history (falls back to `fallback`/home)
+  back(fallback) {
+    let prev = state.history.pop();
+    while (prev && prev.view === state.view) prev = state.history.pop();
+    App._goingBack = true;
+    if (prev) App.go(prev.view, prev.param);
+    else App.go(fallback || "home");
   },
 };
 
@@ -1264,7 +1226,8 @@ function renderNav() {
     ${navBtn("Pelajaran", ICONS.learning, "learning", ["learning", "topics", "lesson"])}
     ${navBtn("Latihan",   ICONS.practice, "practice", ["practice", "quiz"])}
     ${navBtn("Ujian",     ICONS.exam,     "ujian",    ["ujian"])}
-    ${navBtn("Permainan", ICONS.game,     "game",     ["game", "dragdrop", "wordmatch", "scoreboard"])}
+    ${navBtn("Permainan", ICONS.game,     "game",     ["game", "dragdrop", "wordmatch", "scoreboard", "rocket", "speedrace"])}
+    ${navBtn("Bantuan",   TB_ICONS.help,  "help",     ["help"])}
   `;
 }
 
@@ -1285,7 +1248,7 @@ function renderHome() {
         <div class="hero-title"><span class="p">Algebra</span><span class="g">Hub!</span></div>
         <div class="hero-underline"></div>
         <div class="hero-subtitle">Belajar Algebra dengan Cara Menyenangkan!</div>
-        <p class="hero-desc">Terokai pelajaran interaktif, aktiviti dan kuiz menarik untuk menguasai Algebra langkah demi langkah — dari Tingkatan 1 hingga Tingkatan 5.</p>
+        <p class="hero-desc"><strong class="hero-desc-lead">Khas untuk pelajar </strong> yang ingin mengulang kaji  topik Algebra terpilih dari Tingkatan 1 hingga Tingkatan 5 di satu tempat. Terokai pelajaran interaktif, latihan, ujian dan permainan yang menarik untuk menguasai Algebra langkah demi langkah dan bersedia menghadapi SPM.</p>
         <div class="hero-actions">
           <button class="btn btn-purple" onclick="App.go('learning')">
             Mula Belajar
@@ -1294,6 +1257,7 @@ function renderHome() {
         </div>
       </div>
     </section>
+    ${renderHomeFormulas()}
   `;
 }
 
@@ -1384,6 +1348,7 @@ function renderLearning() {
         <div class="tingkatan-card-label">${t.label}</div>
         <div class="tingkatan-card-subtitle">${t.subtitle}</div>
         <div class="tingkatan-card-count">${t.topics.length} topik</div>
+        ${(() => { const p = Progress.tingkatan(t); return progressBar(p.mastered, p.total, "Dikuasai:"); })()}
         <div class="topic-card-link">Pilih Topik ${ICONS.arrowRight}</div>
       </div>
     </button>
@@ -1431,6 +1396,7 @@ function renderTopics() {
         <div class="topic-card-body">
           <div class="topic-card-title">${bab}</div>
           <div class="topic-card-desc">${shortDesc}</div>
+          <div class="topic-card-progress">${progressBadge(key)}</div>
           <div class="topic-card-link">Mula pelajaran ${ICONS.arrowRight}</div>
         </div>
       </button>
@@ -1438,7 +1404,7 @@ function renderTopics() {
   }).join("");
 
   return `
-    <button class="back-btn" onclick="App.go('learning')">${ICONS.arrowLeft} Semua tingkatan</button>
+    ${pageToolbar({ back: "App.back('learning')", menu: "App.go('learning')", help: "App.go('help')" })}
     <div class="section-heading">
       <div class="tingkatan-page-badge ${tData.colorClass}">${tData.banner}</div>
       <h1>${tData.label}</h1>
@@ -1518,57 +1484,115 @@ function initPracticeOwl() {
 // ---------------------------------------------------------------------------
 function renderLesson() {
   const t = DATA[state.topic];
-  const concepts = t.concepts
-    .map(
-      (c) => `
-    <div class="concept-item">
-      <div class="concept-num">${c.n}</div>
-      <div>
-        <div class="concept-title">${c.title}</div>
-        <div class="concept-body">${c.body}</div>
-      </div>
-    </div>`,
-    )
-    .join("");
-
-  const steps = t.exampleSteps
-    .map(
-      (s) => `
-    <div class="example-step">
-      <span class="example-step-label">${s.label}</span>
-      <span>${s.text}</span>
-    </div>`,
-    )
-    .join("");
+  const tData = TINGKATAN_DATA.find(x => x.id === state.tingkatan);
 
   return `
     <div class="lesson-page">
-      <button class="back-btn" onclick="App.go('topics', '${state.tingkatan}')">${ICONS.arrowLeft} Kembali ke topik</button>
+      ${pageToolbar({
+        back: `App.back('topics')`,
+        menu: `App.go('topics', '${state.tingkatan}')`,
+        retry: "lessonRestart()",
+        help: `HelpDrawer.open('${state.topic}')`,
+      })}
+      <div class="lesson-meta">${tData ? `<span class="tingkatan-page-badge ${tData.colorClass}">${tData.banner}</span>` : ""}<span class="lesson-bab">${t.bab}</span></div>
       <div class="lesson-tag">${t.tag}</div>
       <h1 class="lesson-title">${t.title}</h1>
       <p class="lesson-intro">${t.intro}</p>
 
-      <div class="card">
-        <div class="card-heading">Konsep utama</div>
-        ${concepts}
-      </div>
-
       <div class="formula-card">
         <div class="formula-label">Formula utama</div>
-        <div class="formula-value">${t.formula}</div>
+        <div class="formula-list">${formulaListHTML(state.topic)}</div>
       </div>
+
+      <div class="card lesson-step-card" id="conceptStepper">${renderConceptStep()}</div>
+
+      <div class="card lesson-step-card" id="exampleStepper">${renderExampleStep()}</div>
 
       ${renderVideoSection(state.topic)}
 
-      <div class="card">
-        <div class="card-heading">Contoh kerja</div>
-        <div class="example-q">${t.exampleQ}</div>
-        ${steps}
-      </div>
+      ${renderEbookCard(state.topic)}
 
-      <button class="practice-cta" onclick="startQuiz('${state.topic}')">Berlatih topik ini →</button>
+      <button class="practice-cta" onclick="askStartQuiz('${state.topic}')">Berlatih topik ini →</button>
     </div>
   `;
+}
+
+// One concept at a time (heuristic 8: aesthetic & minimalist design)
+function renderConceptStep() {
+  const t = DATA[state.topic];
+  const n = t.concepts.length;
+  const i = Math.min(state.lessonStep, n - 1);
+  const c = t.concepts[i];
+  const dots = t.concepts.map((_, j) => `
+    <button class="step-dot ${j === i ? "active" : ""} ${j < i ? "done" : ""}" onclick="lessonGo(${j})" aria-label="Konsep ${j + 1}"></button>`).join("");
+  return `
+    <div class="step-head">
+      <div class="card-heading">Konsep ${i + 1} daripada ${n}</div>
+      <div class="step-dots">${dots}</div>
+    </div>
+    <div class="concept-focus">
+      <div class="concept-num">${c.n}</div>
+      <div>
+        <h2 class="concept-focus-title">${c.title}</h2>
+        <p class="concept-focus-body">${c.body}</p>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="quiz-btn-prev" ${i === 0 ? "disabled" : ""} onclick="lessonGo(${i - 1})">← Sebelumnya</button>
+      ${i < n - 1
+        ? `<button class="quiz-btn-next" onclick="lessonGo(${i + 1})">Konsep seterusnya →</button>`
+        : `<button class="quiz-btn-next" onclick="document.getElementById('exampleStepper').scrollIntoView({behavior:'smooth',block:'start'})">Lihat contoh berlangkah ↓</button>`}
+    </div>`;
+}
+
+// Worked example — reveal one step at a time
+function renderExampleStep() {
+  const ex = helpFor(state.topic).example;
+  const shown = Math.min(state.exampleStep, ex.steps.length);
+  const steps = ex.steps.slice(0, shown).map((s, i) => `
+    <li class="hx-step reveal"><span class="hx-step-n">Langkah ${i + 1}</span><span class="hx-step-eq">${s}</span></li>`).join("");
+  const done = shown >= ex.steps.length;
+  return `
+    <div class="step-head">
+      <div class="card-heading">Contoh berlangkah</div>
+      <div class="step-count">${shown} daripada ${ex.steps.length} langkah</div>
+    </div>
+    <div class="hx-example-q"><span class="hx-mini-label">Soalan</span>${ex.q}</div>
+    <ol class="hx-steps">${steps}</ol>
+    ${done ? `<div class="hx-example-ans">Jawapan: <strong>${ex.ans}</strong></div>` : ""}
+    <div class="step-nav">
+      <button class="quiz-btn-prev" ${shown === 0 ? "disabled" : ""} onclick="exampleGo(0)">↻ Sembunyi semula</button>
+      ${done
+        ? `<button class="quiz-btn-next" onclick="askStartQuiz('${state.topic}')">Cuba soalan sendiri →</button>`
+        : `<button class="quiz-btn-next" onclick="exampleGo(${shown + 1})">${shown === 0 ? "Tunjuk langkah 1" : "Langkah seterusnya"} →</button>`}
+    </div>`;
+}
+
+function lessonGo(i) {
+  const n = DATA[state.topic].concepts.length;
+  state.lessonStep = Math.max(0, Math.min(i, n - 1));
+  if (state.lessonStep === n - 1) Progress.markLesson(state.topic);
+  const el = document.getElementById("conceptStepper");
+  if (!el) return;
+  el.innerHTML = renderConceptStep();
+  applyFractionFormat(el);
+}
+
+function exampleGo(i) {
+  state.exampleStep = Math.max(0, i);
+  const el = document.getElementById("exampleStepper");
+  if (!el) return;
+  el.innerHTML = renderExampleStep();
+  applyFractionFormat(el);
+}
+
+function lessonRestart() {
+  state.lessonStep = 0;
+  state.exampleStep = 0;
+  lessonGo(0);
+  exampleGo(0);
+  const app = document.getElementById("app");
+  if (app) app.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderVideoSection(topicKey) {
@@ -1602,6 +1626,13 @@ function renderVideoSection(topicKey) {
 // PRACTICE — landing with all topics grouped by Tingkatan
 // ---------------------------------------------------------------------------
 function renderPractice() {
+  const filter = state.practiceFilter || "all";
+  const chips = `
+    <div class="hx-chips" role="group" aria-label="Tapis mengikut tingkatan">
+      <button class="hx-chip ${filter === "all" ? "active" : ""}" onclick="setPracticeFilter('all')">Semua</button>
+      ${TINGKATAN_DATA.map(t => `<button class="hx-chip ${filter === t.id ? "active" : ""}" onclick="setPracticeFilter('${t.id}')">${t.banner}</button>`).join("")}
+    </div>`;
+
   const sections = TINGKATAN_DATA.map(tData => {
     const colsClass = tData.topics.length === 2 ? "cols-2" : "";
 
@@ -1609,21 +1640,27 @@ function renderPractice() {
       const d = DATA[key];
       // The icon tile shows the chapter (Bab) instead of a formula
       const bab = d.bab && d.bab !== "—" ? d.bab : "—";
-      const count = Math.min(QUIZ_QUESTION_COUNT, getQuizPool(key).length);
+      const countObj = Math.min(QUIZ_QUESTION_COUNT, getQuizPool(key).length);
+      const countPm = Math.min(QUIZ_QUESTION_COUNT, getPmPool(key).length);
       return `
-        <button class="quiz-topic-card" onclick="startQuiz('${key}')">
-          <div class="quiz-topic-icon ${d.iconClass} bab">${bab}</div>
-          <div class="quiz-topic-title">${d.title}</div>
-          <div class="quiz-topic-meta">${count} soalan · Pilihan berganda</div>
-          <div class="pill-badge">Mula kuiz</div>
-        </button>
+        <div class="quiz-topic-card-wrap">
+          <button class="quiz-topic-card" onclick="askStartQuiz('${key}')">
+            <div class="quiz-topic-icon ${d.iconClass} bab">${bab}</div>
+            <div class="quiz-topic-title">${d.title}</div>
+            <div class="quiz-topic-meta">🔘 ${countObj} soalan objektif · 🧩 ${countPm} soalan penyelesaian masalah</div>
+            <div class="quiz-topic-progress">${progressBadge(key)}</div>
+            <div class="pill-badge">Mula kuiz</div>
+          </button>
+          <button class="tb-btn tb-help card-help-btn" onclick="HelpDrawer.open('${key}')" title="Panduan topik ${d.title}">${TB_ICONS.help}<span>Bantuan</span></button>
+        </div>
       `;
     }).join("");
 
     return `
-      <div class="practice-section">
+      <div class="practice-section" data-ting="${tData.id}" ${filter !== "all" && filter !== tData.id ? "hidden" : ""}>
         <div class="practice-section-header">
-          <span class="tingkatan-page-badge ${tData.colorClass}">${tData.label}</span>
+          <span class="tingkatan-page-badge ${tData.colorClass}">${tData.banner}</span>
+          <span class="practice-section-title">${tData.label}</span>
           <span class="practice-section-subtitle">${tData.subtitle}</span>
         </div>
         <div class="topics-grid ${colsClass}">${cards}</div>
@@ -1634,7 +1671,17 @@ function renderPractice() {
   return `
     <div class="section-heading">
       <h1><span class="p"></span> Latihan</h1>
-      <p>Soalan pilihan berganda mengikut tingkatan — pilih topik untuk memulakan kuiz.</p>
+      <p>Pilih mod latihan, kemudian pilih topik. Soalan Objektif: 10 soalan dalam 5 minit. Penyelesaian Masalah: 10 soalan dalam 10 minit.</p>
+    </div>
+    <div class="practice-controls">
+      <div class="practice-control">
+        <div class="hx-mini-label">Tapis mengikut tingkatan</div>
+        ${chips}
+      </div>
+      <div class="practice-control">
+        <div class="hx-mini-label">Mod latihan</div>
+        ${modeSwitchHTML()}
+      </div>
     </div>
     ${sections}
 
@@ -1659,14 +1706,19 @@ function renderPractice() {
 const QuizState = {
   questions: [],
   current: 0,
-  score: 0,
-  answers: [],   // -1 = unanswered, 0..3 = selected index
-  // NOTE: there is deliberately no global "answered" flag any more.
-  // Whether the current question has been answered is derived from
-  // answers[current] !== -1, so the page always shows the same thing
-  // for a question no matter how the student arrived at it.
+  score: 0,      // first-try correct answers (recomputed by quizScore())
+  answers: [],   // -1 = never answered, else the option picked last
+                 // (in 'pm' mode: the text the student submitted last)
+  drafts: [],    // 'pm' mode: what is typed in the answer box, not yet checked
+  status: [],    // 'new' | 'wrong' | 'correct' | 'revealed'
+  attempts: [],  // how many times each question was tried
+  wrongPicks: [],// options already tried and wrong (crossed out on retry)
+  hints: [],     // how many step-by-step hints are revealed per question
+  mode: 'objektif', // 'objektif' (Soalan Objektif) | 'pm' (Penyelesaian Masalah)
+  panelOpen: true,  // formula & hint panel beside the question
   topic: '',
   started: false,
+  finished: false,
   startTime: 0,  // ms timestamp when the stopwatch started
   elapsed: 0,    // seconds elapsed (frozen once the quiz ends)
   timerId: null, // setInterval handle for the stopwatch
@@ -1705,17 +1757,50 @@ function stopTimer() {
   }
 }
 
+// Had masa latihan: Soalan Objektif 5 minit, Penyelesaian Masalah 10 minit.
+const QUIZ_TIME_LIMIT = { objektif: 5 * 60, pm: 10 * 60 };
+const QUIZ_ALERT_SECONDS = 60;   // minit terakhir: masa merah & berkelip
+
+function quizTimeLimit() {
+  return QUIZ_TIME_LIMIT[QuizState.mode] || QUIZ_TIME_LIMIT.objektif;
+}
+function quizTimeLeft() {
+  return Math.max(0, quizTimeLimit() - QuizState.elapsed);
+}
+
 function startTimer() {
   stopTimer();
   QuizState.startTime = Date.now();
   QuizState.elapsed = 0;
-  QuizState.timerId = setInterval(() => {
-    QuizState.elapsed = Math.floor((Date.now() - QuizState.startTime) / 1000);
-    const el = document.getElementById("quizTimerText");
-    // Element gone means we left the quiz page — stop the interval
-    if (!el) { stopTimer(); return; }
-    el.textContent = formatTime(QuizState.elapsed);
-  }, 500);
+  QuizState.timeUp = false;
+  QuizState.timerId = setInterval(quizTick, 500);
+}
+
+// Kira detik: masa baki dipaparkan; bila habis, kuiz dihantar automatik.
+function quizTick() {
+  QuizState.elapsed = Math.min(quizTimeLimit(), Math.floor((Date.now() - QuizState.startTime) / 1000));
+  const el = document.getElementById("quizTimerText");
+  // Element gone means we left the quiz page — stop the interval
+  if (!el) { stopTimer(); return; }
+  const left = quizTimeLeft();
+  el.textContent = formatTime(left);
+  const box = el.closest(".quiz-timer");
+  if (box) box.classList.toggle("quiz-timer-alert", left <= QUIZ_ALERT_SECONDS);
+  if (left <= 0 && !QuizState.finished) quizTimeUp();
+}
+
+function quizTimeUp() {
+  stopTimer();
+  QuizState.timeUp = true;
+  if (typeof Modal !== "undefined" && Modal.isOpen && Modal.isOpen()) Modal.close(true);
+  quizFinish();
+  Modal.open({
+    icon: "⏰",
+    title: "Masa tamat!",
+    body: `<p class="hx-remind-msg">Masa ${Math.round(quizTimeLimit() / 60)} minit telah tamat. Jawapan anda telah dihantar secara automatik.</p>
+      <p class="hx-modal-note">Soalan yang belum dijawab dikira salah.</p>`,
+    actions: [{ label: "Lihat Keputusan", primary: true }],
+  });
 }
 
 // Fisher-Yates shuffle
@@ -1728,19 +1813,74 @@ function shuffle(arr) {
   return a;
 }
 
-function startQuiz(topic) {
-  const pool = getQuizPool(topic);
+function startQuiz(topic, mode) {
+  initQuizState(topic, mode);
+  if (state.view === 'quiz') {
+    // Retry from inside the quiz — just redraw
+    state.topic = topic;
+    rerenderQuiz();
+  } else {
+    App.go('quiz', topic);
+  }
+}
+
+// Problem-solving questions of a topic (latihan-pm.js)
+function getPmPool(topic) {
+  return (typeof PM_QUESTIONS !== 'undefined' && PM_QUESTIONS[topic]) || [];
+}
+
+function initQuizState(topic, mode) {
+  QuizState.mode = normPracticeMode(mode || getPracticeMode());
+  const pool = QuizState.mode === 'pm' ? getPmPool(topic) : getQuizPool(topic);
   // Serve QUIZ_QUESTION_COUNT questions, all drawn from this topic's Bab
   const picked = shuffle(pool).slice(0, QUIZ_QUESTION_COUNT);
+  const n = picked.length;
+  QuizState.panelOpen = true;
   QuizState.questions = picked;
   QuizState.current = 0;
   QuizState.score = 0;
-  QuizState.answers = new Array(picked.length).fill(-1);
+  QuizState.answers = new Array(n).fill(-1);
+  QuizState.drafts = new Array(n).fill('');
+  QuizState.status = new Array(n).fill('new');
+  QuizState.attempts = new Array(n).fill(0);
+  QuizState.wrongPicks = picked.map(() => []);
+  QuizState.hints = new Array(n).fill(0);
   QuizState.topic = topic;
   QuizState.started = true;
+  QuizState.finished = false;
   QuizState.saved = false;
   startTimer();
-  App.go('quiz', topic);
+}
+
+// ---- Penyelesaian Masalah helpers ----
+function quizIsPm() {
+  return QuizState.mode === 'pm';
+}
+// Read the number out of a typed answer ("RM 9", "x = 9", "1,5" all work)
+function pmParse(text) {
+  const s = String(text).replace(/−/g, '-').replace(/(\d),(\d)/g, '$1.$2');
+  const m = s.match(/-?\d+(?:\.\d+)?/);
+  return m ? parseFloat(m[0]) : NaN;
+}
+function pmAnswerText(q, value) {
+  return [q.before, value, q.after].filter(x => x !== undefined && x !== '').join(' ');
+}
+function pmEsc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+// Hints shown in the side panel: rule-based steps for objective questions,
+// the topic's general method for problem solving (so the panel never
+// gives the worked answer away).
+function quizHintSteps(q) {
+  return quizIsPm() ? helpFor(QuizState.topic).hints : stepsFor(q.q, QuizState.topic).steps;
+}
+
+// Score = questions answered correctly on the FIRST try
+function quizScore() {
+  return QuizState.status.filter((s, i) => s === 'correct' && QuizState.attempts[i] === 1).length;
+}
+function quizUnanswered() {
+  return QuizState.attempts.filter(a => a === 0).length;
 }
 
 // Write the attempt to the scoreboard — but only once per attempt, so the
@@ -1750,29 +1890,338 @@ function saveQuizResult() {
   if (QuizState.questions.length === 0) return;
   // If the stopwatch is still ticking, freeze it now so the stored time is exact
   if (QuizState.timerId) {
-    QuizState.elapsed = Math.floor((Date.now() - QuizState.startTime) / 1000);
+    QuizState.elapsed = Math.min(quizTimeLimit(), Math.floor((Date.now() - QuizState.startTime) / 1000));
     stopTimer();
   }
+  QuizState.score = quizScore();
   ScoreBoard.add(QuizState.topic, QuizState.score, QuizState.questions.length, QuizState.elapsed);
   QuizState.saved = true;
 }
 
+function rerenderQuiz() {
+  const app = document.getElementById("app");
+  app.innerHTML = renderQuizPage();
+  applyFractionFormat(app);
+}
+
+// ---------------------------------------------------------------------------
+// QUIZ PAGE
+// ---------------------------------------------------------------------------
+const QUIZ_LETTERS = ['A', 'B', 'C', 'D'];
+
+function quizToolbar() {
+  return pageToolbar({
+    back: "quizExit('back')",
+    menu: "quizExit('menu')",
+    retry: "quizRetry()",
+    help: `HelpDrawer.open('${QuizState.topic}')`,
+  });
+}
+
 function renderQuizPage() {
-  const { questions, current, answers } = QuizState;
-  if (current >= questions.length) {
-    // Show results screen
-    const score = QuizState.score;
-    const total = questions.length;
-    const pct = Math.round((score / total) * 100);
-    const topic = DATA[QuizState.topic];
-    let emoji = '😢';
-    let msg = 'Cuba lagi!';
-    if (pct >= 80) { emoji = '🎉'; msg = 'Hebat!'; }
-    else if (pct >= 60) { emoji = '😊'; msg = 'Bagus!'; }
-    else if (pct >= 40) { emoji = '🙂'; msg = 'Tidak bahaya!'; }
+  if (QuizState.finished) return renderQuizResults();
+
+  const { questions, current, status, attempts } = QuizState;
+  const q = questions[current];
+  const st = status[current];
+  const topicTitle = DATA[QuizState.topic]?.title || 'Kuiz';
+  const answeredCount = attempts.filter(a => a > 0).length;
+  const pct = Math.round((answeredCount / questions.length) * 100);
+  const isLast = current === questions.length - 1;
+  const mode = PRACTICE_MODES[QuizState.mode];
+
+  // ---- answer area: A–D options, or a typed answer for problem solving ----
+  const options = quizIsPm() ? '' : q.opts.map((opt, i) => {
+    let cls = 'quiz-option';
+    let clickable = false;
+    const triedWrong = QuizState.wrongPicks[current].includes(i);
+    if (st === 'new') {
+      if (triedWrong) cls += ' tried-wrong';
+      else clickable = true;
+    } else if (st === 'correct') {
+      cls += i === q.ans ? ' selected-correct' : ' dimmed';
+    } else if (st === 'wrong') {
+      cls += i === QuizState.answers[current] ? ' selected-wrong' : ' dimmed';
+    } else if (st === 'revealed') {
+      if (i === q.ans) cls += ' selected-correct';
+      else if (i === QuizState.answers[current]) cls += ' selected-wrong';
+      else cls += ' dimmed';
+    }
+    const tag = clickable ? 'button' : 'div';
+    return `<${tag} class="${cls}" ${clickable ? `type="button" onclick="selectOption(${i})"` : 'aria-disabled="true"'}>
+      <div class="quiz-option-letter">${QUIZ_LETTERS[i]}</div>
+      <div class="quiz-option-text">${opt}</div>
+      ${triedWrong && st === 'new' ? '<div class="quiz-option-note">sudah dicuba</div>' : ''}
+    </${tag}>`;
+  }).join('');
+
+  // ---- question navigator (shows which questions are unanswered) ----
+  const nav = questions.map((_, i) => {
+    const s = status[i];
+    const cls = ['qnav-btn'];
+    if (i === current) cls.push('current');
+    if (s === 'correct') cls.push(attempts[i] === 1 ? 'ok' : 'ok-retry');
+    else if (s === 'wrong' || s === 'revealed') cls.push('bad');
+    else if (attempts[i] > 0) cls.push('bad');
+    const label = s === 'new' && attempts[i] === 0 ? 'belum dijawab' : (s === 'correct' ? 'betul' : 'salah');
+    return `<button class="${cls.join(' ')}" onclick="quizJump(${i})" aria-label="Soalan ${i + 1}, ${label}">${i + 1}</button>`;
+  }).join('');
+
+  return `
+    <div class="quiz-page quiz-page-wide">
+      ${quizToolbar()}
+      <div class="quiz-header-row">
+        <div>
+          <div class="quiz-header-title">${topicTitle}</div>
+          <div class="quiz-mode-row">
+            <span class="quiz-mode-chip ${QuizState.mode}">${mode.icon} ${mode.label}</span>
+          </div>
+        </div>
+        <div class="quiz-header-meta">
+          <div class="quiz-timer${!QuizState.finished && quizTimeLeft() <= QUIZ_ALERT_SECONDS ? ' quiz-timer-alert' : ''}" title="Had masa: ${Math.round(quizTimeLimit() / 60)} minit"><span class="quiz-timer-icon">⏱</span><span id="quizTimerText">${formatTime(quizTimeLeft())}</span></div>
+          <div class="quiz-header-count">Soalan ${current + 1} daripada ${questions.length}</div>
+        </div>
+      </div>
+      <div class="progress-track" title="${answeredCount} daripada ${questions.length} soalan dijawab"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="quiz-status-row">
+        <div class="quiz-score-display">⭐ Markah: ${quizScore()}</div>
+        <div class="quiz-status-text">${answeredCount} dijawab · ${quizUnanswered()} belum dijawab</div>
+      </div>
+      <div class="qnav" aria-label="Lompat ke soalan">${nav}</div>
+
+      <div class="quiz-layout ${QuizState.panelOpen ? 'panel-open' : 'panel-closed'}">
+        <div class="quiz-card">
+          <div class="quiz-question-label">Soalan ${current + 1}</div>
+          <div class="quiz-question">${q.q}</div>
+          ${quizIsPm() ? renderPmAnswerBox(q, st) : `<div class="quiz-options">${options}</div>`}
+          ${renderQuizFeedback(q, st)}
+          <div class="quiz-actions">
+            <button class="quiz-btn-prev" ${current === 0 ? 'disabled' : ''} onclick="prevQuestion()">← Sebelumnya</button>
+            <div class="quiz-actions-right">
+              ${!isLast ? `<button class="quiz-btn-submit-ghost" onclick="quizSubmit()">Hantar Kuiz</button>` : ''}
+              ${isLast
+                ? `<button class="quiz-btn-next" onclick="quizSubmit()">Hantar Kuiz ✓</button>`
+                : `<button class="quiz-btn-next" onclick="advanceQuestion()">Seterusnya →</button>`}
+            </div>
+          </div>
+        </div>
+        ${renderQuizPanel(q)}
+      </div>
+    </div>`;
+}
+
+// Typed answer box (Penyelesaian Masalah mode)
+function renderPmAnswerBox(q, st) {
+  const i = QuizState.current;
+  const locked = st !== 'new';
+  const value = st === 'new' ? QuizState.drafts[i] : (QuizState.answers[i] === -1 ? '' : QuizState.answers[i]);
+  const cls = st === 'correct' ? 'ok' : (st === 'wrong' || st === 'revealed') ? 'bad' : '';
+  return `
+    <div class="pm-answer">
+      <label class="pm-answer-label" for="pmInput">Jawapan anda</label>
+      <div class="pm-answer-row">
+        ${q.before ? `<span class="pm-answer-unit">${q.before}</span>` : ''}
+        <input id="pmInput" class="pm-answer-input ${cls}" type="text" inputmode="decimal" autocomplete="off"
+          placeholder="Taip nombor" value="${pmEsc(value)}" ${locked ? 'readonly' : ''}
+          oninput="pmDraft(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();pmCheck();}">
+        ${q.after ? `<span class="pm-answer-unit">${q.after}</span>` : ''}
+        ${locked ? '' : `<button class="quiz-btn-next pm-check-btn" onclick="pmCheck()">Semak Jawapan</button>`}
+      </div>
+      <div class="pm-answer-note">Tulis jawapan akhir dalam bentuk nombor. Gunakan titik untuk perpuluhan (contoh 1.5).</div>
+    </div>`;
+}
+
+function pmStepsHTML(q) {
+  return `<ol class="qfb-steps">${q.steps.map((s, j) => `<li class="qfb-step"><span class="qfb-step-n">Langkah ${j + 1}</span><span class="qfb-step-text">${s}</span></li>`).join('')}</ol>`;
+}
+
+// Feedback for a problem-solving answer
+function renderPmFeedback(q, st) {
+  const i = QuizState.current;
+  if (st === 'correct') {
+    const tries = QuizState.attempts[i];
     return `
+      <div class="qfb qfb-ok" role="status">
+        <div class="qfb-title">✅ Betul! Jawapannya ${pmAnswerText(q, q.ans)}.</div>
+        <div class="qfb-text">${tries === 1
+          ? '+1 markah. Semak cara penyelesaian di bawah.'
+          : `Betul selepas ${tries} cubaan. Markah hanya diberi untuk cubaan pertama, tetapi anda sudah faham caranya!`}</div>
+        ${pmStepsHTML(q)}
+      </div>`;
+  }
+  if (st === 'wrong') {
+    const n = pmParse(QuizState.answers[i]);
+    let why = 'Nilai jawapan anda belum tepat. Semak semula persamaan dan pengiraan anda.';
+    if (isNaN(n)) why = 'Jawapan mesti dalam bentuk nombor, contohnya 12 atau 1.5.';
+    else if (n === -q.ans) why = 'Nombor anda betul, tetapi tandanya (+ atau −) salah.';
+    return `
+      <div class="qfb qfb-bad" role="alert">
+        <div class="qfb-title">❌ Belum tepat</div>
+        <div class="qfb-text">${why}</div>
+        <div class="qfb-hint"><strong>💡 Petunjuk — Langkah 1:</strong> ${q.steps[0]}</div>
+        <div class="qfb-actions">
+          <button class="hx-btn hx-btn-secondary" onclick="quizReveal()">Tunjuk Jawapan</button>
+          <button class="hx-btn hx-btn-primary" onclick="quizTryAgain()">↻ Cuba Lagi</button>
+        </div>
+      </div>`;
+  }
+  if (st === 'revealed') {
+    return `
+      <div class="qfb qfb-reveal" role="status">
+        <div class="qfb-title">💡 Jawapan betul: ${pmAnswerText(q, q.ans)}</div>
+        <div class="qfb-text">Cara penyelesaian:</div>
+        ${pmStepsHTML(q)}
+      </div>`;
+  }
+  if (QuizState.attempts[i] > 0) {
+    return `<div class="qfb qfb-retry" role="status">↻ Cuba sekali lagi. Ikut petunjuk Langkah 1, kemudian semak jawapan.</div>`;
+  }
+  return '';
+}
+
+// Feedback under the options (heuristic 9: help users recover from errors)
+function renderQuizFeedback(q, st) {
+  if (quizIsPm()) return renderPmFeedback(q, st);
+  const i = QuizState.current;
+  if (st === 'correct') {
+    const tries = QuizState.attempts[i];
+    return `
+      <div class="qfb qfb-ok" role="status">
+        <div class="qfb-title">✅ Betul!</div>
+        <div class="qfb-text">${tries === 1
+          ? '+1 markah. Teruskan ke soalan seterusnya.'
+          : `Betul selepas ${tries} cubaan. Markah hanya diberi untuk cubaan pertama, tetapi anda sudah faham caranya!`}</div>
+        ${q.exp ? `<div class="qfb-exp">${q.exp}</div>` : ''}
+      </div>`;
+  }
+  if (st === 'wrong') {
+    const d = diagnoseAnswer(q, QuizState.answers[i], QuizState.topic);
+    const steps = d.steps.map((s, j) => `
+      <li class="qfb-step ${j === d.stepIdx ? 'flag' : ''}">
+        <span class="qfb-step-n">Langkah ${j + 1}</span>
+        <span class="qfb-step-text">${s}</span>
+        ${j === d.stepIdx ? '<span class="qfb-step-flag">⚠ Semak langkah ini</span>' : ''}
+      </li>`).join('');
+    return `
+      <div class="qfb qfb-bad" role="alert">
+        <div class="qfb-title">❌ Belum tepat — semak Langkah ${d.stepIdx + 1}</div>
+        <div class="qfb-text">${d.why}</div>
+        <ol class="qfb-steps">${steps}</ol>
+        <div class="qfb-hint"><strong>💡 Petunjuk:</strong> ${d.steps[d.stepIdx]} Ulang semula dari Langkah 1 dan beri perhatian pada Langkah ${d.stepIdx + 1}.</div>
+        <div class="qfb-actions">
+          <button class="hx-btn hx-btn-secondary" onclick="quizReveal()">Tunjuk Jawapan</button>
+          <button class="hx-btn hx-btn-primary" onclick="quizTryAgain()">↻ Cuba Lagi</button>
+        </div>
+      </div>`;
+  }
+  if (st === 'revealed') {
+    const { steps } = stepsFor(q.q, QuizState.topic);
+    return `
+      <div class="qfb qfb-reveal" role="status">
+        <div class="qfb-title">💡 Jawapan betul: ${QUIZ_LETTERS[q.ans]}. ${q.opts[q.ans]}</div>
+        ${q.exp ? `<div class="qfb-exp">${q.exp}</div>` : ''}
+        <div class="qfb-text">Cara penyelesaian:</div>
+        <ol class="qfb-steps">${steps.map((s, j) => `<li class="qfb-step"><span class="qfb-step-n">Langkah ${j + 1}</span><span class="qfb-step-text">${s}</span></li>`).join('')}</ol>
+      </div>`;
+  }
+  if (QuizState.attempts[i] > 0) {
+    return `<div class="qfb qfb-retry" role="status">↻ Cuba sekali lagi. Pilihan yang sudah dicuba telah dipangkah.</div>`;
+  }
+  return '';
+}
+
+// Collapsible formula / worked example / hint panel (heuristic 6)
+function renderQuizPanel(q) {
+  const topic = QuizState.topic;
+  if (!QuizState.panelOpen) {
+    return `
+      <aside class="quiz-panel collapsed">
+        <button class="quiz-panel-toggle" onclick="quizTogglePanel()" aria-expanded="false">
+          📐 <span>Formula &amp; Petunjuk</span>
+        </button>
+      </aside>`;
+  }
+  const steps = quizHintSteps(q);
+  const shown = Math.min(QuizState.hints[QuizState.current], steps.length);
+  const hintList = steps.slice(0, shown).map((s, j) => `
+    <li class="qp-hint reveal"><span class="qp-hint-n">${j + 1}</span><span>${s}</span></li>`).join('');
+  return `
+    <aside class="quiz-panel" aria-label="Formula dan petunjuk">
+      <div class="quiz-panel-head">
+        <div class="quiz-panel-title">📐 Formula &amp; Petunjuk</div>
+        <button class="quiz-panel-close" onclick="quizTogglePanel()" aria-expanded="true" title="Sembunyikan panel">Sembunyi ✕</button>
+      </div>
+      <details class="qp-sec" open>
+        <summary>Formula berkaitan</summary>
+        <div class="hx-formula-box">${formulaListHTML(topic)}</div>
+      </details>
+      <details class="qp-sec" open>
+        <summary>Petunjuk langkah demi langkah</summary>
+        ${shown ? `<ol class="qp-hints">${hintList}</ol>` : '<p class="qp-empty">Cuba dahulu. Buka petunjuk satu demi satu jika perlu.</p>'}
+        ${shown < steps.length
+          ? `<button class="hx-btn hx-btn-secondary qp-hint-btn" onclick="quizHint()">Tunjuk petunjuk ${shown + 1} daripada ${steps.length}</button>`
+          : '<p class="qp-empty">Semua petunjuk telah dipaparkan.</p>'}
+      </details>
+      <details class="qp-sec">
+        <summary>Contoh berlangkah</summary>
+        ${exampleHTML(topic)}
+      </details>
+      <button class="tb-btn tb-help qp-help" onclick="HelpDrawer.open('${topic}')">${TB_ICONS.help}<span>Bantuan topik ini</span></button>
+    </aside>`;
+}
+
+// ---------------------------------------------------------------------------
+// RESULTS (heuristic 1: clear feedback — score, right/wrong, progress)
+// ---------------------------------------------------------------------------
+function renderQuizResults() {
+  const { questions, status, attempts, answers } = QuizState;
+  const score = quizScore();
+  const total = questions.length;
+  const pct = Math.round((score / total) * 100);
+  const topic = DATA[QuizState.topic];
+  let emoji = '😢';
+  let msg = 'Cuba lagi!';
+  if (pct >= 80) { emoji = '🎉'; msg = 'Hebat!'; }
+  else if (pct >= 60) { emoji = '😊'; msg = 'Bagus!'; }
+  else if (pct >= 40) { emoji = '🙂'; msg = 'Hampir berjaya!'; }
+
+  const firstTry = score;
+  const retryOk = status.filter((s, i) => s === 'correct' && attempts[i] > 1).length;
+  const wrong = status.filter((s, i) => (s === 'wrong' || s === 'revealed' || (s === 'new' && attempts[i] > 0))).length;
+  const skipped = attempts.filter(a => a === 0).length;
+
+  const tp = Progress.topic(QuizState.topic);
+  const tData = TINGKATAN_DATA.find(t => t.topics.includes(QuizState.topic));
+  const tProg = tData ? Progress.tingkatan(tData) : null;
+
+  const review = questions.map((q, i) => {
+    const s = status[i];
+    let kind = 'skip', icon = '—', label = 'Tidak dijawab';
+    if (s === 'correct' && attempts[i] === 1) { kind = 'ok'; icon = '✓'; label = 'Betul'; }
+    else if (s === 'correct') { kind = 'ok-retry'; icon = '↻'; label = `Betul selepas ${attempts[i]} cubaan`; }
+    else if (attempts[i] > 0) { kind = 'bad'; icon = '✗'; label = 'Salah'; }
+    const pm = quizIsPm();
+    const yours = answers[i] === -1 ? '—'
+      : (pm ? pmEsc(answers[i]) : `${QUIZ_LETTERS[answers[i]]}. ${q.opts[answers[i]]}`);
+    const right = pm ? pmAnswerText(q, q.ans) : `${QUIZ_LETTERS[q.ans]}. ${q.opts[q.ans]}`;
+    return `
+      <li class="rv-item ${kind}">
+        <div class="rv-icon" aria-hidden="true">${icon}</div>
+        <div class="rv-body">
+          <div class="rv-q"><span class="rv-num">S${i + 1}.</span> ${q.q}</div>
+          <div class="rv-meta">
+            <span class="rv-label">${label}</span>
+            ${kind !== 'ok' ? `<span>Jawapan anda: <strong>${yours}</strong></span>` : ''}
+            <span>Jawapan betul: <strong>${right}</strong></span>
+          </div>
+        </div>
+      </li>`;
+  }).join('');
+
+  return `
     <div class="quiz-page">
-      <div class="results-card">
+      ${quizToolbar()}
+      <div class="results-card results-card-wide">
         <div class="results-emoji">${emoji}</div>
         <div class="results-title">${msg}</div>
         <div class="results-score">
@@ -1781,114 +2230,51 @@ function renderQuizPage() {
           <span class="results-total">${total}</span>
         </div>
         <div class="results-pct">${pct}%</div>
-        <div class="results-topic">${topic?.title || 'Kuiz'}</div>
-        <div class="results-time">⏱ Masa: ${formatTime(QuizState.elapsed)}</div>
+        <div class="results-topic">${topic?.title || 'Kuiz'} · ${PRACTICE_MODES[QuizState.mode].label}</div>
+        <div class="results-time">${QuizState.timeUp ? '⏰ Masa tamat — jawapan dihantar automatik' : `⏱ Masa digunakan: ${formatTime(QuizState.elapsed)} / ${formatTime(quizTimeLimit())}`}</div>
+
+        <div class="rs-stats">
+          <div class="rs-stat ok"><strong>${firstTry}</strong><span>Betul</span></div>
+          <div class="rs-stat ok-retry"><strong>${retryOk}</strong><span>Betul selepas cubaan</span></div>
+          <div class="rs-stat bad"><strong>${wrong}</strong><span>Salah</span></div>
+          <div class="rs-stat skip"><strong>${skipped}</strong><span>Tidak dijawab</span></div>
+        </div>
+
+        <div class="rs-progress">
+          <div class="hx-mini-label">Kemajuan anda</div>
+          <div class="rs-progress-line">Markah terbaik topik ini: <strong>${tp.best != null ? tp.best : pct}%</strong>${(tp.best != null ? tp.best : pct) >= MASTERY_PCT ? ' · ✓ Dikuasai' : ` · Capai ${MASTERY_PCT}% untuk menguasai topik`}</div>
+          ${tProg ? progressBar(tProg.mastered, tProg.total, `${tData.banner} — topik dikuasai:`) : ''}
+        </div>
+
         <div class="results-actions">
-          <button class="quiz-btn-retry" onclick="startQuiz('${QuizState.topic}')">🔄 Cuba Lagi</button>
-          <button class="quiz-btn-home" onclick="App.go('practice')">← Menu Latihan</button>
+          <button class="quiz-btn-retry" onclick="startQuiz('${QuizState.topic}', '${QuizState.mode}')">🔄 Cuba Semula</button>
+          <button class="quiz-btn-home" onclick="App.go('lesson', '${QuizState.topic}')">📖 Ulang Kaji Topik</button>
+          <button class="quiz-btn-home" onclick="App.go('practice')">▦ Menu Topik</button>
         </div>
-        ${pct >= 60 ? `<button class="btn-trophy" onclick="App.go('scoreboard')">🏆 Carta Markah</button>` : ''}
+        <button class="btn-trophy" onclick="App.go('scoreboard')">🏆 Carta Markah</button>
       </div>
-    </div>`;
-  }
 
-  const q = questions[current];
-  const letters = ['A', 'B', 'C', 'D'];
-  const pct = Math.round(((current) / questions.length) * 100);
-  const selectedIdx = answers[current];
-  // A question counts as answered as soon as the student has picked an
-  // option. Deriving this from `answers` (instead of a separate flag) means
-  // the page looks identical whether the student just answered, jumped
-  // forward, or came back with "← Sebelumnya".
-  const isAnswered = selectedIdx !== -1;
-  const isCorrect = isAnswered && selectedIdx === q.ans;
-
-  // Build options HTML based on answer state
-  let options;
-  if (!isAnswered) {
-    // Not answered yet — options are clickable
-    options = q.opts.map((opt, i) => `
-    <div class="quiz-option" onclick="selectOption(${i})">
-      <div class="quiz-option-letter">${letters[i]}</div>
-      <div class="quiz-option-text">${opt}</div>
-    </div>`).join('');
-  } else {
-    // Answered — show locked options with correct/wrong highlight
-    options = q.opts.map((opt, i) => {
-      let cls = 'quiz-option';
-      if (i === selectedIdx) {
-        cls += isCorrect ? ' selected-correct' : ' selected-wrong';
-      } else if (i === q.ans) {
-        cls += ' selected-correct'; // reveal the correct answer when wrong
-      } else {
-        cls += ' dimmed';
-      }
-      return `<div class="${cls}">
-        <div class="quiz-option-letter">${letters[i]}</div>
-        <div class="quiz-option-text">${opt}</div>
-      </div>`;
-    }).join('');
-  }
-
-  // Bottom action button.
-  // It is ALWAYS "Seterusnya" — never "Cuba Lagi". The moment the student
-  // answers wrongly we show the correct answer as a hint, so there is
-  // nothing to retry; the only sensible way forward is the next question.
-  const actionBtn = current < questions.length - 1
-    ? `<button class="quiz-btn-next" onclick="advanceQuestion()">Seterusnya →</button>`
-    : `<button class="quiz-btn-next" onclick="advanceQuestion()">Lihat Keputusan →</button>`;
-
-  // Immediate hint the moment the student answers wrongly: it spells out the
-  // correct option (and any explanation the question carries) so the mistake
-  // turns into a learning point straight away.
-  let correctHint = '';
-  if (isAnswered && !isCorrect) {
-    correctHint = `
-    <div class="quiz-correct-hint">
-      <div class="quiz-hint-title">💡 Jawapan betulkan</div>
-      <div class="quiz-hint-answer"><strong>${letters[q.ans]}. ${q.opts[q.ans]}</strong></div>
-      ${q.exp ? `<div class="quiz-hint-exp">${q.exp}</div>` : ''}
-    </div>`;
-  }
-
-  return `
-    <div class="quiz-page">
-      <button class="back-btn" onclick="App.go('practice')">${ICONS.arrowLeft} Keluar kuiz</button>
-      <div class="quiz-header-row">
-        <div class="quiz-header-title">${DATA[QuizState.topic]?.title || 'Kuiz'}</div>
-        <div class="quiz-header-meta">
-          <div class="quiz-timer"><span class="quiz-timer-icon">⏱</span><span id="quizTimerText">${formatTime(QuizState.elapsed)}</span></div>
-          <div class="quiz-header-count">Soalan ${current + 1} daripada ${questions.length}</div>
-        </div>
-      </div>
-      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-      <div class="quiz-score-display">⭐ Markah: ${QuizState.score}</div>
-
-      <div class="quiz-card">
-        <div class="quiz-question-label">Soalan</div>
-        <div class="quiz-question">${q.q}</div>
-        ${correctHint}
-        <div class="quiz-options">${options}</div>
-        <div class="quiz-actions">
-          <button class="quiz-btn-prev" ${current === 0 ? 'disabled' : ''} onclick="prevQuestion()">← Sebelumnya</button>
-          ${actionBtn}
-        </div>
+      <div class="card rv-card">
+        <div class="card-heading">Semakan jawapan</div>
+        <ol class="rv-list">${review}</ol>
       </div>
     </div>`;
 }
 
+// ---------------------------------------------------------------------------
+// QUIZ ACTIONS
+// ---------------------------------------------------------------------------
 // Pick an answer for the current question
 function selectOption(idx) {
-  const q = QuizState.questions[QuizState.current];
-  if (!q) return;
-  // A question is locked once it has been answered, so a second click on
-  // any option (correct or not) is ignored.
-  if (QuizState.answers[QuizState.current] !== -1) return;
-  QuizState.answers[QuizState.current] = idx;
-  const isCorrect = idx === q.ans;
+  const i = QuizState.current;
+  const q = QuizState.questions[i];
+  if (!q || QuizState.status[i] !== 'new') return;
+  if (QuizState.wrongPicks[i].includes(idx)) return;
+  QuizState.answers[i] = idx;
+  QuizState.attempts[i]++;
 
-  if (isCorrect) {
-    QuizState.score++;
+  if (idx === q.ans) {
+    QuizState.status[i] = 'correct';
     SFX.correct();
     showPopup('✅ Betul!', 'tahniah');
     setTimeout(() => {
@@ -1896,38 +2282,104 @@ function selectOption(idx) {
       if (card) card.classList.add('card-wiggle');
     }, 50);
   } else {
+    QuizState.status[i] = 'wrong';
+    QuizState.wrongPicks[i].push(idx);
     SFX.wrong();
-    showPopup('❌ Salah! Lihat petunjuk di bawah.', 'salah');
+    showPopup('❌ Belum tepat. Lihat penerangan.', 'salah');
     setTimeout(() => {
       const card = document.querySelector('.quiz-card');
       if (card) card.classList.add('card-shake');
     }, 50);
   }
+  QuizState.score = quizScore();
+  rerenderQuiz();
+}
 
-  // Re-render the whole quiz page to show correct/wrong state + the hint
-  document.getElementById("app").innerHTML = renderQuizPage();
-  // Keep "a/b" inside the hint and the options as stacked fractions
-  applyFractionFormat(document.getElementById("app"));
+// Problem solving: keep what is typed, without redrawing (keeps focus)
+function pmDraft(value) {
+  QuizState.drafts[QuizState.current] = value;
+}
+
+// Problem solving: check the typed answer
+function pmCheck() {
+  const i = QuizState.current;
+  const q = QuizState.questions[i];
+  if (!q || QuizState.status[i] !== 'new') return;
+  const typed = String(QuizState.drafts[i] || '').trim();
+  if (!typed) {
+    showPopup('✏️ Taip jawapan anda dahulu.', 'salah');
+    const box = document.getElementById('pmInput');
+    if (box) box.focus();
+    return;
+  }
+  QuizState.answers[i] = typed;
+  QuizState.attempts[i]++;
+  const n = pmParse(typed);
+  if (!isNaN(n) && Math.abs(n - q.ans) < 1e-9) {
+    QuizState.status[i] = 'correct';
+    SFX.correct();
+    showPopup('✅ Betul!', 'tahniah');
+  } else {
+    QuizState.status[i] = 'wrong';
+    SFX.wrong();
+    showPopup('❌ Belum tepat. Lihat petunjuk.', 'salah');
+    setTimeout(() => {
+      const card = document.querySelector('.quiz-card');
+      if (card) card.classList.add('card-shake');
+    }, 50);
+  }
+  QuizState.score = quizScore();
+  rerenderQuiz();
+}
+
+function quizTryAgain() {
+  const i = QuizState.current;
+  if (QuizState.status[i] !== 'wrong') return;
+  QuizState.status[i] = 'new';
+  if (quizIsPm()) {
+    rerenderQuiz();
+    const box = document.getElementById('pmInput');
+    if (box) { box.focus(); box.select(); }
+    return;
+  }
+  // Every remaining option already tried? Then show the answer instead.
+  const left = QuizState.questions[i].opts.length - QuizState.wrongPicks[i].length;
+  if (left <= 1) { quizReveal(); return; }
+  rerenderQuiz();
+}
+
+function quizReveal() {
+  const i = QuizState.current;
+  QuizState.status[i] = 'revealed';
+  rerenderQuiz();
+}
+
+function quizHint() {
+  const i = QuizState.current;
+  const steps = quizHintSteps(QuizState.questions[i]);
+  QuizState.hints[i] = Math.min(steps.length, QuizState.hints[i] + 1);
+  rerenderQuiz();
+}
+
+function quizTogglePanel() {
+  QuizState.panelOpen = !QuizState.panelOpen;
+  rerenderQuiz();
+}
+
+function quizJump(i) {
+  if (i < 0 || i >= QuizState.questions.length) return;
+  QuizState.current = i;
+  rerenderQuiz();
 }
 
 function advanceQuestion() {
   if (QuizState.current < QuizState.questions.length - 1) {
     QuizState.current++;
+    rerenderQuiz();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   } else {
-    // Last question — show results
-    QuizState.current = QuizState.questions.length;
-    // Freeze the stopwatch now the quiz is over
-    QuizState.elapsed = Math.floor((Date.now() - QuizState.startTime) / 1000);
-    stopTimer();
-    // Save straight away: the "Carta Markah" button on the results screen
-    // navigates without passing through another page, so saving on exit
-    // alone would throw the result away.
-    saveQuizResult();
+    quizSubmit();
   }
-  // Re-render the whole quiz page
-  document.getElementById("app").innerHTML = renderQuizPage();
-  applyFractionFormat(document.getElementById("app"));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function nextQuestion() {
@@ -1937,13 +2389,73 @@ function nextQuestion() {
 function prevQuestion() {
   if (QuizState.current > 0) {
     QuizState.current--;
-    // No state juggling needed here: the page is rebuilt from
-    // answers[current], so a question that was answered wrongly still shows
-    // its red answer, its hint and the "Seterusnya" button.
-    document.getElementById("app").innerHTML = renderQuizPage();
-    applyFractionFormat(document.getElementById("app"));
+    rerenderQuiz();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+}
+
+// Confirm before submitting (heuristic 5: error prevention)
+function quizSubmit() {
+  const left = quizUnanswered();
+  const firstUnanswered = QuizState.attempts.findIndex(a => a === 0);
+  Modal.open({
+    icon: left ? '⚠️' : '📨',
+    title: 'Hantar kuiz?',
+    body: `<p class="hx-remind-msg">${left
+      ? `Adakah anda pasti mahu menghantar? Anda mempunyai <strong>${left}</strong> soalan yang belum dijawab.`
+      : 'Adakah anda pasti mahu menghantar? Semua soalan telah dijawab.'}</p>
+      ${left ? '<p class="hx-modal-note">Soalan yang belum dijawab akan dikira salah.</p>' : ''}`,
+    actions: [
+      { label: left ? 'Jawab soalan yang tinggal' : 'Kembali menyemak',
+        onClick: () => { if (firstUnanswered >= 0) quizJump(firstUnanswered); } },
+      { label: 'Ya, Hantar', primary: true, onClick: quizFinish },
+    ],
+  });
+}
+
+function quizFinish() {
+  QuizState.finished = true;
+  if (QuizState.timerId) QuizState.elapsed = Math.min(quizTimeLimit(), Math.floor((Date.now() - QuizState.startTime) / 1000));
+  stopTimer();
+  QuizState.score = quizScore();
+  // Save straight away: the "Carta Markah" button on the results screen
+  // navigates without passing through another page.
+  saveQuizResult();
+  Progress.recordQuiz(QuizState.topic, Math.round((QuizState.score / QuizState.questions.length) * 100));
+  rerenderQuiz();
+  const app = document.getElementById('app');
+  if (app) app.scrollTop = 0;
+}
+
+// Leaving a quiz in progress asks first (heuristic 3 + 5)
+function quizExit(target) {
+  const go = () => (target === 'menu' ? App.go('practice') : App.back('practice'));
+  const answered = QuizState.attempts.filter(a => a > 0).length;
+  if (QuizState.finished || answered === 0) { go(); return; }
+  Modal.open({
+    icon: '🚪',
+    title: 'Keluar dari kuiz?',
+    body: `<p class="hx-remind-msg">Anda sudah menjawab ${answered} daripada ${QuizState.questions.length} soalan. Markah setakat ini (${quizScore()}) akan disimpan dalam Carta Markah.</p>`,
+    actions: [
+      { label: 'Terus Menjawab' },
+      { label: 'Ya, Keluar', primary: true, onClick: go },
+    ],
+  });
+}
+
+function quizRetry() {
+  const restart = () => startQuiz(QuizState.topic, QuizState.mode);
+  const answered = QuizState.attempts.filter(a => a > 0).length;
+  if (QuizState.finished || answered === 0) { restart(); return; }
+  Modal.open({
+    icon: '↻',
+    title: 'Mulakan semula kuiz?',
+    body: '<p class="hx-remind-msg">Jawapan semasa akan dipadam dan anda akan mendapat set soalan baharu.</p>',
+    actions: [
+      { label: 'Batal' },
+      { label: 'Ya, Mula Semula', primary: true, onClick: restart },
+    ],
+  });
 }
 
 function showPopup(text, type) {
@@ -1958,13 +2470,10 @@ function showPopup(text, type) {
   setTimeout(() => { div.classList.remove('popup-show'); setTimeout(() => div.remove(), 400); }, 1200);
 }
 
-// Replace renderQuiz with working version
 function renderQuiz() {
   // If no quiz active, start one for current topic
-  if (!QuizState.started) {
-    startQuiz(state.topic);
-    return '';
-  }
+  // (initialise in place — navigating from inside render() would be re-entrant)
+  if (!QuizState.started) initQuizState(state.topic);
   return renderQuizPage();
 }
 
@@ -2000,7 +2509,7 @@ function renderScoreBoard() {
   if (entries.length === 0) {
     return `
     <div class="scoreboard-page">
-      <button class="back-btn" onclick="App.go('game')">${ICONS.arrowLeft} Kembali</button>
+      ${pageToolbar({ back: "App.back('game')" })}
       <div class="section-heading">
         <h1>🏆 Carta <span class="g">Markah</span></h1>
         <p>Semua keputusan latihan anda disimpan di sini.</p>
@@ -2033,7 +2542,7 @@ function renderScoreBoard() {
 
   return `
     <div class="scoreboard-page">
-      <button class="back-btn" onclick="App.go('game')">${ICONS.arrowLeft} Kembali</button>
+      ${pageToolbar({ back: "App.back('game')" })}
       <div class="section-heading">
         <h1>🏆 Carta <span class="g">Markah</span></h1>
         <p>Semua keputusan latihan anda disimpan di sini.</p>
@@ -2130,7 +2639,7 @@ function renderGame() {
       </button>
     </div>
     <div class="games-grid">
-      <button class="game-card" onclick="initDragDrop();App.go('dragdrop')">
+      <button class="game-card" onclick="askStartGame('dragdrop')">
         <div class="game-card-banner dragdrop">
           <div class="game-banner-icon">🖱️</div>
           <div class="game-banner-label">SERET & LEPAS</div>
@@ -2140,7 +2649,7 @@ function renderGame() {
           <div class="game-card-desc">Seret setiap istilah algebra ke definisi yang sepadan.</div>
         </div>
       </button>
-      <button class="game-card" onclick="initWordMatch();App.go('wordmatch')">
+      <button class="game-card" onclick="askStartGame('wordmatch')">
         <div class="game-card-banner wordmatch">
           <div class="game-banner-icon">🎯</div>
           <div class="game-banner-label">PADANAN</div>
@@ -2150,7 +2659,7 @@ function renderGame() {
           <div class="game-card-desc">Hubungkan setiap istilah di kiri dengan maknanya di kanan.</div>
         </div>
       </button>
-      <button class="game-card" onclick="initRocketMenu();App.go('rocket')">
+      <button class="game-card" onclick="askStartGame('rocket')">
         <div class="game-card-banner rocket-banner">
           <div class="game-banner-icon">🚀</div>
           <div class="game-banner-label">ROKET</div>
@@ -2160,7 +2669,7 @@ function renderGame() {
           <div class="game-card-desc">Jawab soalan algebra untuk melancarkan roket dan jelajahi planet!</div>
         </div>
       </button>
-      <button class="game-card" onclick="initSpeedRaceMenu();App.go('speedrace')">
+      <button class="game-card" onclick="askStartGame('speedrace')">
         <div class="game-card-banner speedrace-banner">
           <div class="game-banner-icon">🏎️</div>
           <div class="game-banner-label">LUMBA</div>
@@ -2202,20 +2711,48 @@ function gShuffle(arr) {
 }
 
 // ---------------------------------------------------------------------------
+// Markah permainan: setiap jawapan betul = +50 markah (tiada bonus).
+// Jawapan salah tidak menolak markah (0).
+// ---------------------------------------------------------------------------
+const GAME_POINTS = 50;
+
+// Skema jawapan — senarai istilah dan definisi yang betul, dipaparkan
+// selepas pelajar selesai menjawab (Seret & Lepas dan Padanan Kata).
+function gameAnswerKeyHTML(rows) {
+  return `
+    <div class="game-key-card">
+      <div class="game-key-title">📋 Skema Jawapan</div>
+      <div class="game-key-list">
+        ${rows.map((r, i) => `
+          <div class="game-key-row ${r.status || ""}">
+            <div class="game-key-num">${i + 1}</div>
+            <div class="game-key-body">
+              <div class="game-key-term">${r.icon || ""} ${r.term}</div>
+              <div class="game-key-def">${r.def}</div>
+              ${r.note ? `<div class="game-key-note">${r.note}</div>` : ""}
+            </div>
+            ${r.status === "ok" ? `<div class="game-key-mark ok">✓</div>`
+              : r.status === "bad" ? `<div class="game-key-mark bad">✗</div>` : ""}
+          </div>`).join("")}
+      </div>
+    </div>`;
+}
+
+// ---------------------------------------------------------------------------
 // DRAG & DROP — fully working
 // ---------------------------------------------------------------------------
 function initDragDrop() {
   const pool = gShuffle(GAME_DATA.dragdrop).slice(0, 6);
   // Each term carries its own state: 'pending' | 'matched' | 'failed'.
   // A term only ever gets ONE attempt — once it has been dropped it is
-  // locked and can never be dragged again.
-  const items = pool.map(i => ({ ...i, state: 'pending' }));
-  // Each definition box also remembers a wrong attempt: `failed` marks the
-  // box as red and `failedTerm` remembers which term was wrongly dropped
-  // there, so the player can see the mistake instead of guessing blindly.
+  // locked and can never be dragged again. `droppedOn` remembers which
+  // definition box it was dropped on, for the review screen.
+  const items = pool.map(i => ({ ...i, state: 'pending', droppedOn: null }));
+  // Each definition box also remembers wrong attempts: `failed` marks the
+  // box as red and `failedTerms` lists the terms wrongly dropped there.
   const defs = gShuffle(items.map(i => ({
     term: i.term, def: i.def, icon: i.icon,
-    matched: false, failed: false, failedTerm: null,
+    matched: false, failed: false, failedTerms: [],
   })));
   GameState.dragdrop = {
     items,
@@ -2225,7 +2762,55 @@ function initDragDrop() {
     score: 0,
     dragged: null,
     attempted: 0,   // how many terms have already had their one attempt
+    // 'play' -> 'review' (semak kesalahan dulu) -> 'score' (baru tunjuk markah)
+    phase: 'play',
   };
+}
+
+function ddShowScore() {
+  GameState.dragdrop.phase = 'score';
+  render();
+}
+function ddShowReview() {
+  GameState.dragdrop.phase = 'review';
+  render();
+}
+
+// Semakan selepas soalan terakhir: setiap definisi — jawapan pelajar
+// berbanding jawapan betul.
+function renderDragDropReview(gs) {
+  const wrong = gs.total - gs.matched;
+  const rows = gs.defs.map(d => {
+    // Istilah salah yang pernah dilepaskan di sini tetap ditunjukkan,
+    // walaupun kotak ini kemudiannya dijawab dengan betul.
+    const parts = d.failedTerms.map(t => `<span class="dd-rv-bad">${t} ✗</span>`);
+    if (d.matched) parts.push(`<span class="dd-rv-ok">${d.term} ✓</span>`);
+    const yours = parts.length ? parts.join(" ") : `<span class="dd-rv-none">— tiada jawapan —</span>`;
+    const ok = d.matched && !d.failedTerms.length;
+    return `
+      <div class="dd-rv-row ${ok ? 'ok' : 'bad'}">
+        <div class="dd-rv-def">${d.icon} ${d.def}</div>
+        <div class="dd-rv-cols">
+          <div><div class="dd-rv-label">Jawapan anda</div>${yours}</div>
+          <div><div class="dd-rv-label">Jawapan betul</div><span class="dd-rv-key">${d.term}</span></div>
+        </div>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="dd-card dd-review">
+      <div class="dd-rv-head">
+        <div class="dd-rv-title">${wrong === 0 ? '🎉 Semua jawapan betul!' : `🔍 Semak kesalahan anda`}</div>
+        <div class="dd-rv-sub">${wrong === 0
+          ? 'Tiada kesalahan. Lihat skema jawapan di bawah, kemudian lihat markah anda.'
+          : `Anda ada <strong>${wrong}</strong> kesalahan. Kotak merah menunjukkan jawapan yang salah dan jawapan yang betul.`}</div>
+      </div>
+      <div class="dd-rv-list">${rows}</div>
+      ${gameAnswerKeyHTML(gs.items.map(i => ({ icon: i.icon, term: i.term, def: i.def })))}
+      <div class="game-complete-actions">
+        <button class="game-btn-play" onclick="ddShowScore()">Lihat Markah →</button>
+      </div>
+    </div>`;
 }
 
 function renderDragDrop() {
@@ -2260,7 +2845,7 @@ function renderDragDrop() {
         ondragleave="ddDragLeave(event)">
         <div class="dd-target-icon">${item.icon}</div>
         <div class="dd-target-def">${item.def}</div>
-        <div class="dd-target-mismatch">✗ ${item.failedTerm}</div>
+        <div class="dd-target-mismatch">✗ ${item.failedTerms[item.failedTerms.length - 1]}</div>
       </div>`;
     }
     return `<div class="dd-target ${gs.dragover === i ? 'dd-target-over' : ''}"
@@ -2273,36 +2858,49 @@ function renderDragDrop() {
   }).join('');
 
   const done = gs.attempted >= gs.total;
+  if (done && gs.phase === 'play') gs.phase = 'review';
   const allCorrect = gs.matched === gs.total;
-  return `
-    <div class="game-page">
-      <button class="back-btn" onclick="App.go('game')">${ICONS.arrowLeft} Kembali</button>
-      <div class="game-page-header">
-        <div class="game-page-title">🖱️ Seret &amp; Lepas</div>
-        <div class="stat-badges">
-          <div class="stat-badge gold">⭐ ${gs.score} markah</div>
-          <div class="stat-badge purple no-frac">✅ ${gs.matched}/${gs.total}</div>
-        </div>
-      </div>
+  // Markah disembunyikan sehingga pelajar selesai menyemak kesalahan
+  const showScore = !done || gs.phase === 'score';
 
-      ${done ? `
-        <div class="game-complete-card">
-          <div class="game-complete-emoji">${allCorrect ? '🎉' : '💪'}</div>
-          <div class="game-complete-title">${allCorrect ? 'Tahniah!' : 'Cuba Lagi!'}</div>
-          <div class="game-complete-score no-frac">Markah: ${gs.score} / ${gs.total * 10}</div>
-          <div class="game-complete-sub">${allCorrect
-            ? 'Semua istilah telah dipadankan!'
-            : `${gs.matched} daripada ${gs.total} istilah berjaya dipadankan.`}</div>
-          <div class="game-complete-actions">
-            <button class="game-btn-play" onclick="initDragDrop();render();">🔄 Main Lagi</button>
-            <button class="game-btn-back" onclick="App.go('game')">← Menu</button>
-          </div>
-        </div>` : `
+  let body;
+  if (!done) {
+    body = `
         <div class="dd-card">
           <div class="dd-instructions">Seret istilah di bawah ke kotak definisi yang sepadan. Setiap istilah hanya boleh dicuba sekali.</div>
           <div class="dd-bank">${termsHTML}</div>
           <div class="dd-targets">${defsHTML}</div>
-        </div>`}
+        </div>`;
+  } else if (gs.phase === 'review') {
+    body = renderDragDropReview(gs);
+  } else {
+    body = `
+        <div class="game-complete-card">
+          <div class="game-complete-emoji">${allCorrect ? '🎉' : '💪'}</div>
+          <div class="game-complete-title">${allCorrect ? 'Tahniah!' : 'Cuba Lagi!'}</div>
+          <div class="game-complete-score no-frac">Markah: ${gs.score} / ${gs.total * GAME_POINTS}</div>
+          <div class="game-complete-sub">${allCorrect
+            ? 'Semua istilah telah dipadankan!'
+            : `${gs.matched} daripada ${gs.total} istilah berjaya dipadankan.`}</div>
+          <div class="game-complete-actions">
+            <button class="game-btn-back" onclick="ddShowReview()">🔍 Lihat Semakan</button>
+            <button class="game-btn-play" onclick="initDragDrop();render();">🔄 Main Lagi</button>
+            <button class="game-btn-back" onclick="App.go('game')">← Menu</button>
+          </div>
+        </div>`;
+  }
+
+  return `
+    <div class="game-page">
+      ${pageToolbar({ back: "App.go('game')", retry: "initDragDrop();render();" })}
+      <div class="game-page-header">
+        <div class="game-page-title">🖱️ Seret &amp; Lepas</div>
+        <div class="stat-badges">
+          ${showScore ? `<div class="stat-badge gold">⭐ ${gs.score} markah</div>` : ''}
+          <div class="stat-badge purple no-frac">✅ ${gs.matched}/${gs.total}</div>
+        </div>
+      </div>
+      ${body}
     </div>`;
 }
 
@@ -2336,25 +2934,24 @@ function ddDrop(e, defIndex) {
   const item = gs.items.find(i => i.term === term);
   // One attempt only — a term that has already been tried cannot be dropped again
   if (!item || item.state !== 'pending') return;
+  item.droppedOn = defIndex;
 
   if (def.term === term) {
     item.state = 'matched';
     def.matched = true;
     // The box was wrong before but is now solved — clear the red flag
     def.failed = false;
-    def.failedTerm = null;
     gs.matched++;
-    gs.score += 10;
+    gs.score += GAME_POINTS;
     SFX.correct();
     showPopup('✅ Betul!', 'tahniah');
   } else {
-    // Warning only — the correct answer is never revealed, and this term is
-    // locked so the player cannot try it a second time. The definition box
-    // that received the wrong term turns red so the mistake is visible.
+    // Warning only — the correct answer is revealed only in the review
+    // after the last term. This term is locked so it cannot be retried.
     item.state = 'failed';
     def.failed = true;
-    def.failedTerm = term;
-    gs.score = Math.max(0, gs.score - 2);
+    def.failedTerms.push(term);
+    // Jawapan salah tidak menolak markah.
     SFX.wrong();
     showPopup('❌ Salah! Cuba istilah yang lain.', 'salah');
   }
@@ -2368,7 +2965,7 @@ function ddDrop(e, defIndex) {
 // WORD MATCH — fully working
 // ---------------------------------------------------------------------------
 function initWordMatch() {
-  const pool = gShuffle(GAME_DATA.wordmatch).slice(0, 6);
+  const pool = gShuffle(GAME_DATA.wordmatch).slice(0, 6).map(i => ({ ...i, matched: false, failed: false, pickedDef: null }));
   GameState.wordmatch = {
     items: pool,
     matched: 0,
@@ -2390,6 +2987,8 @@ function renderWordMatch() {
     const isMatched = gs.items.some(x => x.term === term && x.matched);
     const isSelected = gs.selTerm === term;
     if (isMatched) return `<div class="wm-item wm-item-matched">${item.icon} ${term} ✓</div>`;
+    // Satu cubaan sahaja — istilah yang salah dikunci dan tidak boleh dijawab lagi
+    if (item.failed) return `<div class="wm-item wm-item-failed" title="Cubaan ini sudah digunakan">${item.icon} ${term} ✗</div>`;
     return `<div class="wm-item wm-item-term ${isSelected ? 'wm-item-sel' : ''}" onclick="wmSelectTerm('${term}')">${item.icon} ${term}</div>`;
   }).join('');
 
@@ -2401,10 +3000,12 @@ function renderWordMatch() {
     return `<div class="wm-item wm-item-def ${isSelected ? 'wm-item-sel' : ''}" onclick="wmSelectDef('${def}')">${item.icon} ${def}</div>`;
   }).join('');
 
-  const done = gs.matched === gs.total;
+  const wrongCount = gs.items.filter(x => x.failed).length;
+  const done = gs.matched + wrongCount >= gs.total;
+  const allCorrect = gs.matched === gs.total;
   return `
     <div class="game-page">
-      <button class="back-btn" onclick="App.go('game')">${ICONS.arrowLeft} Kembali</button>
+      ${pageToolbar({ back: "App.go('game')", retry: "initWordMatch();render();" })}
       <div class="game-page-header">
         <div class="game-page-title">🎯 Padanan Kata</div>
         <div class="stat-badges">
@@ -2415,17 +3016,24 @@ function renderWordMatch() {
 
       ${done ? `
         <div class="game-complete-card">
-          <div class="game-complete-emoji">🎉</div>
-          <div class="game-complete-title">Tahniah!</div>
-          <div class="game-complete-score no-frac">Markah: ${gs.score} / ${gs.total * 10}</div>
-          <div class="game-complete-sub">Semua padanan selesai!</div>
-          <div class="game-complete-actions">
-            <button class="game-btn-play" onclick="initWordMatch();render();">🔄 Main Lagi</button>
-            <button class="game-btn-back" onclick="App.go('game')">← Menu</button>
-          </div>
+          <div class="game-complete-emoji">${allCorrect ? '🎉' : '💪'}</div>
+          <div class="game-complete-title">${allCorrect ? 'Tahniah!' : 'Cuba Lagi!'}</div>
+          <div class="game-complete-score no-frac">Markah: ${gs.score} / ${gs.total * GAME_POINTS}</div>
+          <div class="game-complete-sub">${allCorrect
+            ? 'Semua padanan betul!'
+            : `${gs.matched} daripada ${gs.total} istilah berjaya dipadankan.`}</div>
+        </div>
+        ${gameAnswerKeyHTML(gs.items.map(i => ({
+          icon: i.icon, term: i.term, def: i.def,
+          status: i.failed ? 'bad' : 'ok',
+          note: i.failed ? `Jawapan anda: <s>${i.pickedDef}</s>` : 'Betul.',
+        })))}
+        <div class="game-complete-actions">
+          <button class="game-btn-play" onclick="initWordMatch();render();">🔄 Main Lagi</button>
+          <button class="game-btn-back" onclick="App.go('game')">← Menu</button>
         </div>` : `
         <div class="wm-card">
-          <div class="wm-instructions">${gs.selTerm && gs.selDef ? '✔ Padankan sekarang!' : gs.selTerm ? '▶ Pilih definisi di kanan' : gs.selDef ? '▶ Pilih istilah di kiri' : 'Pilih istilah di kiri, kemudian definisi di kanan'}</div>
+          <div class="wm-instructions">${gs.selTerm && gs.selDef ? '✔ Padankan sekarang!' : gs.selTerm ? '▶ Pilih definisi di kanan' : gs.selDef ? '▶ Pilih istilah di kiri' : 'Pilih istilah di kiri, kemudian definisi di kanan. Setiap istilah hanya boleh dicuba sekali.'}</div>
           <div class="wm-columns-wm">
             <div class="wm-col-wm">
               <div class="wm-col-label">📝 Istilah</div>
@@ -2445,7 +3053,7 @@ function renderWordMatch() {
 
 function wmSelectTerm(term) {
   const gs = GameState.wordmatch;
-  if (gs.items.some(x => x.term === term && x.matched)) return;
+  if (gs.items.some(x => x.term === term && (x.matched || x.failed))) return;
   gs.selTerm = gs.selTerm === term ? null : term;
   if (gs.selTerm && gs.selDef) tryMatchWM();
   render();
@@ -2464,17 +3072,20 @@ function tryMatchWM() {
   const term = gs.selTerm;
   const def = gs.selDef;
   const item = gs.items.find(x => x.term === term);
+  if (!item || item.matched || item.failed) { gs.selTerm = null; gs.selDef = null; return; }
 
   if (item && item.def === def) {
     item.matched = true;
     gs.matched++;
-    gs.score += 10;
+    gs.score += GAME_POINTS;
     SFX.correct();
     showPopup('✅ Betul!', 'tahniah');
   } else {
-    gs.score = Math.max(0, gs.score - 2);
+    // Satu cubaan sahaja: istilah ini dikunci dan tidak boleh dijawab lagi.
+    // Jawapan salah tidak menolak markah.
+    if (item) { item.failed = true; item.pickedDef = def; }
     SFX.wrong();
-    showPopup('❌ Cuba lagi!', 'salah');
+    showPopup('❌ Salah! Istilah ini tidak boleh dijawab lagi.', 'salah');
   }
   gs.selTerm = null;
   gs.selDef = null;
@@ -2500,7 +3111,13 @@ function render() {
     scoreboard: renderScoreBoard,
     rocket:    renderRocket,
     speedrace: renderSpeedRace,
+    help:      renderHelp,
   };
+
+  // Lesson and quiz pages hide the decorative floating symbols so the
+  // maths is the only thing competing for attention (heuristic 8).
+  document.body.classList.toggle("focus-view", state.view === "lesson" || state.view === "quiz");
+  if (Modal.isOpen()) Modal.close(true);
 
   document.getElementById("app").innerHTML = (
     renderers[state.view] || renderHome
@@ -2514,6 +3131,57 @@ function render() {
   if (state.view === "topics")   setTimeout(initTopicOwl,     300);
   if (state.view === "practice") setTimeout(initPracticeOwl,  300);
   if (state.view === "game")     setTimeout(initGameOwl,      300);
+  if (state.view === "help")     initHelpPage();
+}
+
+// ---------------------------------------------------------------------------
+// LATIHAN — Tingkatan filter (hides sections in place so the owl and the
+// scroll position are not reset)
+// ---------------------------------------------------------------------------
+function setPracticeFilter(id) {
+  state.practiceFilter = id;
+  document.querySelectorAll(".practice-section").forEach(sec => {
+    sec.hidden = !(id === "all" || sec.getAttribute("data-ting") === id);
+  });
+  document.querySelectorAll(".practice-controls .hx-chip").forEach(chip => {
+    const m = (chip.getAttribute("onclick") || "").match(/'([^']+)'/);
+    chip.classList.toggle("active", !!m && m[1] === id);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// UJIAN — same reminder before starting, same confirmation dialog on submit
+// (ujian.js is loaded before this file, so its functions can be wrapped)
+// ---------------------------------------------------------------------------
+if (typeof startUjian === "function") {
+  const _startUjian = startUjian;
+  startUjian = function (setIndex) {
+    const set = UJIAN_SETS[setIndex];
+    StartGuard.ask({
+      kind: "ujian",
+      title: `Ujian: Kertas ${set ? set.title : ""}`,
+      onStart: () => _startUjian(setIndex),
+      revise: () => App.go("learning"),
+    });
+  };
+}
+if (typeof confirmSubmitUjian === "function") {
+  confirmSubmitUjian = function () {
+    const total = UjianState.questions.length;
+    const left = total - ujianAnsweredCount();
+    Modal.open({
+      icon: left ? "⚠️" : "📨",
+      title: "Serah jawapan?",
+      body: `<p class="hx-remind-msg">${left
+        ? `Adakah anda pasti mahu menghantar? Anda mempunyai <strong>${left}</strong> soalan yang belum dijawab.`
+        : "Adakah anda pasti mahu menghantar? Semua soalan telah dijawab."}</p>
+        ${left ? '<p class="hx-modal-note">Soalan yang tidak dijawab akan dikira salah.</p>' : ""}`,
+      actions: [
+        { label: "Kembali Menjawab" },
+        { label: "Ya, Hantar", primary: true, onClick: () => submitUjian(false) },
+      ],
+    });
+  };
 }
 
 // ===========================================================================
@@ -2530,13 +3198,96 @@ function rocketSaveProgress(data) {
   try { localStorage.setItem('algebraHub.rocket', JSON.stringify(data)); } catch {}
 }
 
-function initRocketMenu() {
-  GameState.rocket = { phase: 'menu', mission: 1, questions: [], current: 0, score: 0, lives: 3, streak: 0, maxStreak: 0, fuel: 0, fuelFrom: 0, animateMove: false, answers: [], startTime: null, questionsDone: 0, correctCount: 0, wrongCount: 0 };
+function initRocketMenu(mapAnim) {
+  GameState.rocket = { phase: 'menu', mission: 1, questions: [], current: 0, score: 0, lives: 3, streak: 0, maxStreak: 0, fuel: 0, fuelFrom: 0, animateMove: false, answers: [], startTime: null, questionsDone: 0, correctCount: 0, wrongCount: 0, mapAnim: mapAnim || null };
+}
+
+// Buka peta misi. Jika `from` & `to` diberi, roket terbang dari planet
+// misi `from` ke planet misi `to` (selepas misi berjaya).
+function rocketShowMap(from, to) {
+  initRocketMenu(from && to ? { from, to } : null);
+  document.getElementById("app").innerHTML = renderRocket();
+}
+
+// ── PETA MISI ───────────────────────────────────────────────────────────
+// Tiga planet disambung oleh laluan melengkung. Roket berada di misi
+// tertinggi yang sudah dibuka; selepas misi berjaya ia terbang ke planet
+// seterusnya (animateMotion SVG) dan planet itu "terbuka".
+const ROCKET_MAP_NODES = [{ x: 90, y: 170 }, { x: 320, y: 110 }, { x: 550, y: 60 }];
+const ROCKET_MAP_SEGS = [
+  "M90 170 Q 200 40 320 110",
+  "M320 110 Q 440 190 550 60",
+];
+function rocketMapHTML(prog, anim) {
+  const icons = ['🪐', '🌍', '🚀'];
+  const colors = ['#10B981', '#3B82F6', '#8B5CF6'];
+  const highest = Math.max(...prog.unlocked);
+  const at = anim ? anim.to : highest;
+  const roadDone = (i) => prog.unlocked.includes(i + 2);   // laluan i -> i+1 sudah dibuka
+
+  const segs = ROCKET_MAP_SEGS.map((d, i) => {
+    const animating = anim && anim.from === i + 1 && anim.to === i + 2;
+    return `<path d="${d}" class="rm-road"/>
+      <path d="${d}" class="rm-road-done${animating ? ' rm-road-draw' : ''}" ${roadDone(i) ? '' : 'style="display:none"'} pathLength="1"/>`;
+  }).join('');
+
+  const nodes = ROCKET_MAP_NODES.map((p, i) => {
+    const lvl = i + 1;
+    const unlocked = prog.unlocked.includes(lvl);
+    const arriving = anim && anim.to === lvl;
+    const best = prog.bestScores[lvl] || 0;
+    return `
+      <g class="rm-node ${unlocked ? 'open' : 'locked'}${arriving ? ' rm-arrive' : ''}${lvl === at ? ' rm-current' : ''}"
+         ${unlocked ? `onclick="initRocketMission(${lvl})" role="button" tabindex="0"` : ''}
+         transform="translate(${p.x} ${p.y})" style="--mc:${colors[i]}">
+        <circle r="34" class="rm-glow"/>
+        <circle r="26" class="rm-planet"/>
+        <text class="rm-icon" y="9" text-anchor="middle">${unlocked || arriving ? icons[i] : '🔒'}</text>
+        <text class="rm-label" y="52" text-anchor="middle">Misi ${lvl}</text>
+        <text class="rm-sub" y="68" text-anchor="middle">${unlocked ? `🏆 ${best}` : 'Kunci'}</text>
+      </g>`;
+  }).join('');
+
+  // Roket: terbang sepanjang laluan jika ada animasi, jika tidak duduk di planet semasa
+  // Emoji 🚀 menghala ke kanan-atas (−45°); putar +45° supaya menghala
+  // ke arah laluan apabila rotate="auto".
+  const glyph = `<text class="rm-rocket-glyph" text-anchor="middle" y="8">🚀</text>`;
+  let rocket;
+  if (anim && ROCKET_MAP_SEGS[anim.from - 1]) {
+    rocket = `<g transform="translate(0 -38)"><g class="rm-rocket">
+      <g transform="rotate(45)">${glyph}</g>
+      <animateMotion dur="2s" begin="0s" fill="freeze" rotate="auto" calcMode="spline"
+        keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0 0.25 1"
+        path="${ROCKET_MAP_SEGS[anim.from - 1]}"/>
+    </g></g>`;
+  } else {
+    const p = ROCKET_MAP_NODES[at - 1];
+    rocket = `<g transform="translate(${p.x} ${p.y - 38})"><g class="rm-rocket rm-rocket-idle">${glyph}</g></g>`;
+  }
+
+  return `
+    <div class="rocket-map">
+      <div class="rocket-map-title">🗺️ Peta Misi</div>
+      <svg class="rocket-map-svg" viewBox="0 0 640 250" role="img" aria-label="Peta misi roket">
+        ${Array.from({ length: 28 }, (_, k) => `<circle class="rm-star" cx="${(k * 97) % 640}" cy="${(k * 53) % 250}" r="${k % 3 === 0 ? 1.6 : 1}" style="animation-delay:${(k % 7) * 0.3}s"/>`).join('')}
+        ${segs}
+        ${nodes}
+        ${rocket}
+      </svg>
+      ${anim ? `<div class="rocket-map-next">
+          <div class="rocket-map-next-text">🎉 Misi ${anim.to} kini dibuka!</div>
+          <button class="rocket-btn-next" onclick="initRocketMission(${anim.to})">Mula Misi ${anim.to} 🚀</button>
+        </div>` : `<div class="rocket-map-hint">Klik planet untuk memulakan misi.</div>`}
+    </div>`;
 }
 
 function initRocketMission(level) {
   const pool = ROCKET_QUESTIONS[level] || [];
-  const picked = gShuffle(pool).slice(0, 7);
+  // Kacau susunan pilihan supaya jawapan betul tidak sentiasa di A
+  const picked = gShuffle(pool).slice(0, 7).map(q => {
+    const order = gShuffle(q.opts.map((_, i) => i));
+    return { ...q, opts: order.map(i => q.opts[i]), ans: order.indexOf(q.ans) };
+  });
   GameState.rocket = {
     phase: 'playing', mission: level, questions: picked,
     current: 0, score: 0, lives: 3, streak: 0, maxStreak: 0,
@@ -2555,7 +3306,7 @@ function renderRocket() {
   if (gs.phase === 'menu') {
     return `
     <div class="rocket-page">
-      <button class="back-btn" onclick="App.go('game')">${ICONS.arrowLeft} Kembali</button>
+      ${pageToolbar({ back: "App.go('game')" })}
       <div class="rocket-menu">
         <div class="rocket-stars-bg" aria-hidden="true"></div>
         <div class="rocket-title-wrap">
@@ -2580,6 +3331,7 @@ function renderRocket() {
           <h1 class="rocket-game-title">Misi Algebra Roket</h1>
           <p class="rocket-game-subtitle">Jawab soalan algebra untuk melancarkan roket dan jelajahi planet!</p>
         </div>
+        ${rocketMapHTML(prog, gs.mapAnim)}
         <div class="rocket-missions">
           ${[1,2,3].map(lvl => {
             const unlocked = prog.unlocked.includes(lvl);
@@ -2708,11 +3460,14 @@ function renderRocket() {
             <div class="rocket-options">${optionsHTML}</div>
             ${answered ? `<div class="rocket-feedback-wrap">
               ${selected === q.ans
-                ? `<div class="rocket-feedback rocket-fb-correct">✅ Betul! +${100 + gs.streak * 25}</div>`
+                ? `<div class="rocket-feedback rocket-fb-correct">✅ Betul! +${GAME_POINTS}</div>`
                 : `<div class="rocket-feedback rocket-fb-wrong">❌ ${q.exp}</div>`}
-              <button class="rocket-next-btn" onclick="rocketNext()">
+              ${gs.lives <= 0
+                ? `<div class="rocket-fb-out">💔 Nyawa anda sudah habis. Anda tidak boleh menjawab lagi.</div>
+              <button class="rocket-next-btn rocket-next-fail" onclick="rocketNext()">Misi Gagal 💥</button>`
+                : `<button class="rocket-next-btn" onclick="rocketNext()">
                 ${gs.current < gs.questions.length - 1 ? 'Soalan Seterusnya →' : 'Lihat Keputusan 🎉'}
-              </button>
+              </button>`}
             </div>` : ''}
           </div>
         </div>
@@ -2727,7 +3482,7 @@ function renderRocket() {
       <div class="rocket-end-screen rocket-lost">
         <div class="rocket-end-emoji">💥</div>
         <h2>Misi Gagal!</h2>
-        <p>Roket kehabisan bahan api...</p>
+        <p>${gs.lives <= 0 ? 'Nyawa anda sudah habis. Cuba lagi misi ini!' : 'Roket kehabisan bahan api...'}</p>
         <div class="rocket-end-stats">
           <div class="rocket-stat"><span>🏆 Markah:</span> <strong>${gs.score}</strong></div>
           <div class="rocket-stat"><span>✅ Betul:</span> <strong>${gs.correctCount}</strong></div>
@@ -2736,7 +3491,7 @@ function renderRocket() {
         </div>
         <div class="rocket-end-actions">
           <button class="rocket-btn-retry" onclick="initRocketMission(${gs.mission})">🔄 Cuba Lagi</button>
-          <button class="rocket-btn-back" onclick="initRocketMenu(); document.getElementById('app').innerHTML=renderRocket()">🗺️ Peta Misi</button>
+          <button class="rocket-btn-back" onclick="rocketShowMap()">🗺️ Peta Misi</button>
         </div>
       </div>
     </div>`;
@@ -2744,7 +3499,6 @@ function renderRocket() {
 
   // WON
   if (gs.phase === 'won') {
-    const elapsed = Math.round((Date.now() - gs.startTime) / 1000);
     const acc = gs.questions.length > 0 ? Math.round((gs.correctCount / gs.questions.length) * 100) : 0;
     const stars = acc >= 90 ? 3 : acc >= 70 ? 2 : 1;
     // Berapa jauh roket sudah terbang ke arah garisan penamat (0-100%)
@@ -2768,14 +3522,12 @@ function renderRocket() {
           <div class="rocket-stat"><span>🏆 Markah:</span> <strong>${gs.score}</strong></div>
           <div class="rocket-stat"><span>✅ Betul:</span> <strong>${gs.correctCount}</strong></div>
           <div class="rocket-stat"><span>❌ Salah:</span> <strong>${gs.wrongCount}</strong></div>
-          <div class="rocket-stat"><span>⭐ Rentetan:</span> <strong>${gs.maxStreak}</strong></div>
-          <div class="rocket-stat"><span>⏱️ Masa:</span> <strong>${elapsed}s</strong></div>
           <div class="rocket-stat"><span>🏁 Jarak:</span> <strong>${jarak}%</strong></div>
         </div>
         <div class="rocket-end-actions">
-          ${gs.mission < 3 ? `<button class="rocket-btn-next" onclick="initRocketMission(${gs.mission + 1})">Misi Seterusnya 🚀</button>` : ''}
+          ${gs.mission < 3 ? `<button class="rocket-btn-next" onclick="rocketShowMap(${gs.mission}, ${gs.mission + 1})">Misi Seterusnya 🚀</button>` : ''}
           <button class="rocket-btn-retry" onclick="initRocketMission(${gs.mission})">🔄 Main Lagi</button>
-          <button class="rocket-btn-back" onclick="initRocketMenu(); document.getElementById('app').innerHTML=renderRocket()">🗺️ Peta Misi</button>
+          <button class="rocket-btn-back" onclick="${gs.mission < 3 ? `rocketShowMap(${gs.mission}, ${gs.mission + 1})` : 'rocketShowMap()'}">🗺️ Peta Misi</button>
         </div>
       </div>
     </div>`;
@@ -2786,6 +3538,8 @@ function renderRocket() {
 
 function rocketSelect(idx) {
   const gs = GameState.rocket;
+  // Nyawa habis = misi gagal; tiada lagi jawapan diterima
+  if (gs.phase !== 'playing' || gs.lives <= 0) return;
   if (gs.answers[gs.current] !== null) return;
   gs.answers[gs.current] = idx;
   const q = gs.questions[gs.current];
@@ -2798,7 +3552,7 @@ function rocketSelect(idx) {
     gs.correctCount++;
     gs.streak++;
     gs.maxStreak = Math.max(gs.maxStreak, gs.streak);
-    gs.score += 100 + gs.streak * 25;
+    gs.score += GAME_POINTS;
     gs.fuel = Math.min(100, gs.fuel + 15);
     SFX.correct();
   } else {
@@ -2814,6 +3568,12 @@ function rocketSelect(idx) {
 
 function rocketNext() {
   const gs = GameState.rocket;
+  // Nyawa habis -> misi gagal serta-merta, walaupun masih ada soalan
+  if (gs.lives <= 0) {
+    gs.phase = 'lost';
+    document.getElementById("app").innerHTML = renderRocket();
+    return;
+  }
   if (gs.current < gs.questions.length - 1) {
     gs.current++;
     document.getElementById("app").innerHTML = renderRocket();
@@ -2941,7 +3701,6 @@ function updateSpeedRaceHUD() {
     <div class="sr-hud-right">
       ${gs.mode === 'time' ? speedRaceTimerHTML(gs) : `<div class="sr-lives">${renderSpeedRaceHearts(gs.lives, SPEEDRACE_HEARTS)}</div>`}
       <div class="sr-score">⭐ ${gs.score}</div>
-      ${gs.combo > 1 ? `<div class="sr-combo">🔥 x${gs.combo}</div>` : ''}
     </div>`;
 }
 
@@ -2953,7 +3712,7 @@ function renderSpeedRace() {
   if (gs.phase === 'menu') {
     return `
     <div class="speedrace-page">
-      <button class="back-btn" onclick="App.go('game')">${ICONS.arrowLeft} Kembali</button>
+      ${pageToolbar({ back: "App.go('game')" })}
       <div class="sr-menu">
         <div class="sr-road-anim" aria-hidden="true">
           <div class="sr-road"></div>
@@ -3049,7 +3808,6 @@ function renderSpeedRace() {
         <div class="sr-hud-right">
           ${gs.mode === 'time' ? speedRaceTimerHTML(gs) : `<div class="sr-lives">${renderSpeedRaceHearts(gs.lives, SPEEDRACE_HEARTS)}</div>`}
           <div class="sr-score">⭐ ${gs.score}</div>
-          ${gs.combo > 1 ? `<div class="sr-combo">🔥 x${gs.combo}</div>` : ''}
         </div>
       </div>
       <div class="progress-track"><div class="progress-fill" style="width:${(gs.qDone / gs.questions.length) * 100}%; background: var(--purple)"></div></div>
@@ -3095,7 +3853,7 @@ function renderSpeedRace() {
           <div class="rocket-options">${optionsHTML}</div>
           ${answered ? `<div class="rocket-feedback-wrap">
             ${selected === q.ans
-              ? `<div class="rocket-feedback rocket-fb-correct">✅ Betul! +${100 + gs.combo * 25}</div>`
+              ? `<div class="rocket-feedback rocket-fb-correct">✅ Betul! +${GAME_POINTS}</div>`
               : `<div class="rocket-feedback rocket-fb-wrong">❌ ${q.exp}</div>`}
             <button class="rocket-next-btn" onclick="speedRaceNext()">
               ${gs.qDone < gs.questions.length - 1 ? 'Soalan Seterusnya →' : 'Lihat Keputusan 🎉'}
@@ -3129,8 +3887,6 @@ function renderSpeedRace() {
           <div class="rocket-stat"><span>🏆 Markah:</span> <strong>${gs.score}</strong></div>
           <div class="rocket-stat"><span>✅ Betul:</span> <strong>${gs.correctCount}</strong></div>
           <div class="rocket-stat"><span>❌ Salah:</span> <strong>${gs.wrongCount}</strong></div>
-          <div class="rocket-stat"><span>🔥 Kombinasi Terbaik:</span> <strong>x${gs.maxCombo}</strong></div>
-          <div class="rocket-stat"><span>📊 Ketepatan:</span> <strong>${acc}%</strong></div>
           <div class="rocket-stat"><span>🏁 Jarak:</span> <strong>${Math.round(gs.trackPos)}%</strong></div>
         </div>
         <div class="rocket-end-actions">
@@ -3167,9 +3923,7 @@ function renderSpeedRace() {
           <div class="rocket-stat"><span>🏆 Markah:</span> <strong>${gs.score}</strong></div>
           <div class="rocket-stat"><span>✅ Betul:</span> <strong>${gs.correctCount}</strong></div>
           <div class="rocket-stat"><span>❌ Salah:</span> <strong>${gs.wrongCount}</strong></div>
-          <div class="rocket-stat"><span>🔥 Kombinasi Terbaik:</span> <strong>x${gs.maxCombo}</strong></div>
           ${gs.mode === 'time' ? `<div class="rocket-stat"><span>⏱️ Masa:</span> <strong>${formatTime(elapsed)}</strong></div>` : ''}
-          <div class="rocket-stat"><span>📊 Ketepatan:</span> <strong>${acc}%</strong></div>
           <div class="rocket-stat"><span>🏁 Jarak:</span> <strong>${Math.round(gs.trackPos)}%</strong></div>
         </div>
         <div class="rocket-end-actions">
@@ -3196,7 +3950,7 @@ function speedRaceSelect(idx) {
     gs.correctCount++;
     gs.combo++;
     gs.maxCombo = Math.max(gs.maxCombo, gs.combo);
-    gs.score += 100 + gs.combo * 25;
+    gs.score += GAME_POINTS;
     gs.speed = Math.min(200, gs.speed + 15);
     // Jawapan BETUL — kereta ditolak ke arah garisan penamat.
     // Setiap jawapan betul = 1 bahagian daripada 20 soalan.
@@ -3250,105 +4004,7 @@ function speedRaceExit() {
   }
 }
 
-// ---------------------------------------------------------------------------
-// CHATBOT — Algi the algebra assistant
-// ---------------------------------------------------------------------------
-const CHAT_KB = [
-  {
-    keys: ["garis lurus", "kecerunan", "pintasan", "y=mx", "y = mx"],
-    reply: "Garis lurus: y = mx + c. m = kecerunan (jarak mencancang ÷ jarak mengufuk), c = pintasan-y. Garis selari mempunyai kecerunan SAMA (m₁ = m₂)! 📈",
-  },
-  {
-    keys: ["indeks", "kuasa", "hukum indeks", "pecahan indeks"],
-    reply: "Hukum Indeks: aᵐ×aⁿ = aᵐ⁺ⁿ, aᵐ÷aⁿ = aᵐ⁻ⁿ, a⁰ = 1, a⁻ⁿ = 1/aⁿ. Indeks pecahan: a<sup>m/n</sup> = ⁿ√aᵐ. Asas mesti SAMA untuk darab/bahagi! 💡",
-  },
-  {
-    keys: ["kuadratik", "parabola", "punca", "ax2", "ax²", "fungsi kuadratik"],
-    reply: "Fungsi kuadratik: f(x) = ax²+bx+c. a>0 → minimum ↑, a<0 → maksimum ↓. Cari punca dengan pemfaktoran atau kalkulator MODE → EQN → DEGREE 2. ⌣",
-  },
-  {
-    keys: ["ubahan", "langsung", "songsang", "ubahan bergabung", "pemalar k"],
-    reply: "Ubahan: k = pemalar (nilai tetap). Langsung: y = kx. Songsang: y = k/x (xy = k selalu). Bergabung: z = kxy. Cari k dahulu guna nilai yang diberi! ∝",
-  },
-  {
-    keys: ["matriks", "determinan", "penentu", "matriks songsang", "peringkat"],
-    reply: "Matriks 2×2: det = ad−bc. Jika det = 0, matriks songsang TIDAK WUJUD. A⁻¹ = (1/det)×[[d,−b],[−c,a]]. Guna untuk selesaikan persamaan serentak! [ ]",
-  },
-  {
-    keys: ["ketaksamaan", "tanda terbalik", "ketaksamaan linear"],
-    reply: "Ketaksamaan: selesaikan macam persamaan biasa. TAPI tanda TERBALIK apabila darab/bahagi nombor NEGATIF! Ingat: '>esar' dan '<urang'. 📐",
-  },
-  {
-    keys: ["rumus", "perkara rumus", "ungkapkan", "menukar perkara"],
-    reply: "Kaedah pindah: pindahkan sebutan lain menjauhi perkara rumus baharu. Tukar operasi: +↔− dan ×↔÷. Semak dengan gantikan nilai semula! S=",
-  },
-  {
-    keys: ["sistem", "serentak", "penghapusan", "penggantian", "eqn unknowns"],
-    reply: "3 kaedah: (1) Penghapusan — samakan pekali lalu tambah/tolak. (2) Penggantian — jadikan perkara rumus. (3) Kalkulator MODE → EQN → Unknowns 2. { }",
-  },
-  {
-    keys: ["fungsi gubahan", "fungsi songsang", "fg(x)", "f⁻¹"],
-    reply: "Fungsi gubahan: fg(x) = f(g(x)) — kira g DAHULU, kemudian f. Fungsi songsang f⁻¹: tukar y = f(x) jadi x perkara rumus, kemudian tukar simbol x dan y. f(x)",
-  },
-  {
-    keys: ["ungkapan", "pemfaktoran", "kembangkan", "sebutan serupa"],
-    reply: "Ungkapan algebra: pekali × pemboleh ubah + pemalar. Kembangkan: a(x+y) = ax+ay. Pemfaktoran: keluarkan FCS. Contoh: 6x+9 = 3(2x+3). ax",
-  },
-];
-
-const ChatBot = {
-  _ready: false,
-
-  toggle() {
-    const win   = document.getElementById("chatWindow");
-    const icon  = document.getElementById("chatLauncherIcon");
-    const label = document.getElementById("chatLauncherLabel");
-    if (!win) return;
-    const isHidden = win.classList.toggle("hidden");
-    if (isHidden) {
-      icon.textContent  = "🦉";
-      if (label) { label.textContent = "Tanya Algi"; label.style.display = ""; }
-    } else {
-      icon.textContent  = "✕";
-      if (label) label.style.display = "none";   // hide label when chat is open
-    }
-    if (!isHidden) {
-      if (!this._ready) {
-        this._addMsg("bot", "Hi! Saya Algi 🦉 — pembantu algebra AlgebraHub. Tanya saya apa-apa, contoh: \"indeks\", \"garis lurus\", \"kuadratik\", atau \"matriks\"!");
-        this._ready = true;
-      }
-      setTimeout(() => document.getElementById("chatInput")?.focus(), 50);
-    }
-  },
-
-  send() {
-    const input = document.getElementById("chatInput");
-    if (!input || !input.value.trim()) return;
-    const text = input.value.trim();
-    input.value = "";
-    this._addMsg("user", text);
-    setTimeout(() => this._addMsg("bot", this._reply(text)), 450);
-  },
-
-  _reply(text) {
-    const t = text.toLowerCase();
-    for (const entry of CHAT_KB) {
-      if (entry.keys.some(k => t.includes(k))) return entry.reply;
-    }
-    return "Maaf, Algi belum tahu jawapan tu. 😅 Cuba tanya dengan kata kunci seperti \"indeks\", \"garis lurus\", \"kuadratik\", atau \"matriks\"!";
-  },
-
-  _addMsg(who, text) {
-    const msgs = document.getElementById("chatMessages");
-    if (!msgs) return;
-    const div = document.createElement("div");
-    div.className = `chat-msg chat-msg--${who}`;
-    div.innerHTML = `<div class="chat-bubble">${text}</div>`;
-    msgs.appendChild(div);
-    // Format any fractions inside this new chat bubble too
-    applyFractionFormat(div);
-    msgs.scrollTop = msgs.scrollHeight;
-  },
-};
+// Pasang panel viewer e-book (sekali sahaja) sebelum render pertama.
+mountEbookViewer();
 
 render();

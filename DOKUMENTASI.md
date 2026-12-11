@@ -25,6 +25,17 @@ AlgebraHub/
 ├── sound/
 │   ├── music_bg.mp3    → Muzik latar belakang
 │   └── welcome.wav     → Suara ucapan maskot Algi
+├── video/              → Video lessons (satu fail .mp4 setiap topik)
+│   ├── ungkapan algebra.mp4
+│   ├── persamaan linear (1).mp4
+│   ├── Pemfaktoran dan Pecahan Algebra.mp4
+│   ├── rumus algebra.mp4
+│   ├── garis lurus.mp4
+│   ├── Ketaksamaan Linear dalam Dua Pemboleh Ubah.mp4
+│   ├── indeks.mp4
+│   ├── Fungsi & Persamaan Kuadratik dalam 1 Pemboleh Ubah.mp4
+│   ├── ubahan.mp4
+│   └── matriks.mp4
 └── DOKUMENTASI.md      → Fail ini
 ```
 
@@ -97,6 +108,60 @@ Pelayar moden (Chrome, Edge, Firefox) menyekat audio yang dimainkan secara autom
 - Nav bar kekal di atas (`flex-shrink: 0`)
 - Kawasan kandungan `#app` mengisi ruang yang tinggal dan skrol dalaman jika perlu
 - Bar skrol dalam `#app` disembunyikan dengan `::-webkit-scrollbar { display: none }` dan `scrollbar-width: none`
+
+### 5.6 Video Pelajaran (Tonton Video)
+Setiap halaman pelajaran (`lesson`) memuatkan satu kad **"Tonton Video"** yang memaparkan player video.
+
+**Cara berfungsi:**
+1. `VIDEO_DATA` dalam `app.js` memetakan setiap *key* topik kepada nama fail `.mp4` dalam folder `video/`
+2. `renderVideoSection(topicKey)` membaca `VIDEO_DATA[topicKey]` dan menghasilkan tag `<video>` dengan `controls`
+3. Nama fail melalui `videoSrc()` → `encodeURIComponent()` supaya aksara khas seperti `&` dan ruang tidak rosak dalam atribut HTML
+4. Jika `null` (belum ada video), kad memaparkan placeholder "Video akan ditambah tidak lama lagi"
+
+**Memetakan topik → fail video:**
+
+| Key topik         | Fail video                                          |
+|-------------------|-----------------------------------------------------|
+| `ungkapan`        | ungkapan algebra.mp4                                |
+| `persamaan_linear`| persamaan linear (1).mp4                            |
+| `pemfaktoran`     | Pemfaktoran dan Pecahan Algebra.mp4                 |
+| `rumus`           | rumus algebra.mp4                                   |
+| `linear`          | garis lurus.mp4                                    |
+| `ketaksamaan`     | Ketaksamaan Linear dalam Dua Pemboleh Ubah.mp4      |
+| `indeks`          | indeks.mp4                                          |
+| `quadratic`       | Fungsi & Persamaan Kuadratik dalam 1 Pemboleh Ubah.mp4 |
+| `fungsi`          | Fungsi & Persamaan Kuadratik dalam 1 Pemboleh Ubah.mp4 |
+| `system`          | persamaan linear (1).mp4                            |
+| `ubahan`          | ubahan.mp4                                          |
+| `matriks`         | matriks.mp4                                         |
+
+**Menambah video baharu:**
+1. Letakkan fail `.mp4` dalam folder `video/`
+2. Tambah baris baru dalam `VIDEO_DATA`: `key_topik: "nama fail.mp4"`
+3. Guna nama fail ringkas (huruf kecil + underscore) untuk mengelakkan masalah aksara khas
+
+**Nota:** Keseluruhan saiz folder `video/` ialah ~260 MB. Untuk deploying ke hosting dengan had saiz, pertimbangkan memampatkan video atau menggunakan CDN/YouTube.
+
+---
+
+### 5.7 Penambahbaikan Kebolehgunaan (10 Heuristik Nielsen)
+Fail baharu `bantuan.js` (dimuatkan sebelum `app.js`) mengandungi data bantuan dan komponen yang dikongsi.
+
+| Heuristik | Pelaksanaan |
+|-----------|-------------|
+| 1. Status sistem | Kad **Formula Penting SPM** (tebal) di halaman utama; halaman keputusan kuiz memaparkan skor, betul/salah, semakan setiap soalan dan kemajuan topik |
+| 2. Dunia sebenar | Topik disusun mengikut Tingkatan 1–5; simbol LaTeX rosak (`\times`, `\leq`) ditukar kepada simbol sekolah (×, ≤, ≠) |
+| 3. Kawalan pengguna | Bar alat `pageToolbar()`: **Kembali · Menu Topik · Cuba Semula · Bantuan** pada pelajaran, kuiz dan permainan (`App.back()` menggunakan sejarah halaman) |
+| 4. Konsistensi | Label, ikon, warna dan kedudukan butang yang sama; satu gaya dialog (`Modal`) untuk semua pengesahan |
+| 5. Pencegahan ralat | Peringatan "Sila ulang kaji topik ini…" (Mula / Ulang Kaji Dahulu) sebelum kuiz, ujian dan permainan; pengesahan sebelum hantar dengan bilangan soalan belum dijawab |
+| 6. Pengecaman | Panel boleh lipat di sebelah soalan: formula, contoh berlangkah, petunjuk satu demi satu |
+| 7. Fleksibiliti | Dua mod latihan: **Soalan Objektif** (10 soalan A–D) dan **Penyelesaian Masalah** (10 soalan cerita, jawapan ditaip — `latihan-pm.js`); tapis topik mengikut Tingkatan; navigasi nombor soalan |
+| 8. Minimalis | Pelajaran memaparkan satu konsep pada satu masa; contoh berlangkah didedahkan langkah demi langkah; simbol hiasan disembunyikan semasa pelajaran/kuiz |
+| 9. Pemulihan ralat | Jawapan salah → `diagnoseAnswer()` menandakan langkah yang perlu disemak, petunjuk, butang **Cuba Lagi** / **Tunjuk Jawapan** (markah hanya untuk cubaan pertama) |
+| 10. Bantuan | Halaman **Bantuan** boleh dicari (panduan topik, helaian formula, contoh, soalan lazim); butang Bantuan pada setiap kad latihan dan soalan |
+
+Kemajuan pelajar disimpan dalam `localStorage` (`algebrahub_progress`); topik dikira **dikuasai** pada markah terbaik ≥ 80%.
+Ujian automatik: buka `_test_heuristik.html` melalui pelayan tempatan.
 
 ---
 

@@ -70,35 +70,6 @@
   <!-- Hover sound — berbunyi bila mouse hovering atas butang -->
   <audio id="hover-audio" src="sound/hover.mp3" preload="auto"></audio>
 
-  <!-- Chatbot Launcher — bookmark tab on the right edge -->
-  <button class="chat-launcher-btn" id="chatLauncher" onclick="ChatBot.toggle()" title="Tanya Algi tentang Algebra">
-    <span id="chatLauncherIcon">🦉</span>
-    <span class="chat-launcher-label" id="chatLauncherLabel">Tanya Algi</span>
-  </button>
-
-  <!-- Chat Window -->
-  <div class="chat-window hidden" id="chatWindow">
-    <div class="chat-header">
-      <div class="chat-header-info">
-        <span class="chat-header-owl">🦉</span>
-        <div>
-          <div class="chat-header-name">Algi</div>
-          <div class="chat-header-status">Pembantu AlgebraHub</div>
-        </div>
-      </div>
-      <button class="chat-close-btn" onclick="ChatBot.toggle()">✕</button>
-    </div>
-    <div class="chat-messages" id="chatMessages"></div>
-    <div class="chat-input-row">
-      <input class="chat-input" id="chatInput" type="text"
-        placeholder="Tanya soalan algebra…"
-        onkeydown="if(event.key==='Enter')ChatBot.send()">
-      <button class="chat-send-btn" onclick="ChatBot.send()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-      </button>
-    </div>
-  </div>
-
   <!-- Ujian (exam papers) — these MUST load before app.js:
        ujian-svg.js  = the SPM-style diagram builders
        ujian-data.js = the 3 papers (60 questions)
@@ -106,6 +77,15 @@
   <script src="ujian-svg.js"></script>
   <script src="ujian-data.js"></script>
   <script src="ujian.js"></script>
+
+  <!-- E-Book — viewer slaid nota Matematik SPM (ebook.js must load before app.js
+       because app.js calls renderEbookCard() while building the lesson page) -->
+  <script src="ebook.js"></script>
+
+  <!-- Bantuan: formula, petunjuk, dialog, kemajuan & halaman Bantuan (heuristik Nielsen). Must load before app.js. -->
+  <script src="bantuan.js"></script>
+  <!-- Latihan: 10 soalan penyelesaian masalah bagi setiap topik (mod Penyelesaian Masalah) -->
+  <script src="latihan-pm.js"></script>
 
   <script src="app.js"></script>
 

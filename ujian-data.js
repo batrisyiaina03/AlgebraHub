@@ -1,7 +1,8 @@
 /* ===========================================================================
    UJIAN DATA — the three exam papers.
    ---------------------------------------------------------------------------
-   Each set has 20 multiple-choice questions (options A, B, C, D) and covers
+   Each set has 20 multiple-choice questions (options A, B, C, D) plus 5
+   problem-solving questions (type: "isi", typed numeric answer), and covers
    ALL TEN AlgebraHub topics, exactly two questions per topic:
 
      1. Ungkapan Algebra            (ungkapan)
@@ -22,6 +23,11 @@
      ans   : index of the correct option (0 = A, 1 = B, 2 = C, 3 = D)
      exp   : the worked explanation, shown only in the review screen
      svg   : optional SPM-style diagram (already rendered to an SVG string)
+
+   Problem-solving ("isi") questions have no opts/ans. Instead:
+     type   : "isi"
+     answer : the correct number (typed answers are compared numerically)
+     before / after : optional unit text shown around the answer box
    =========================================================================== */
 
 const UJIAN_SETS = [
@@ -29,7 +35,7 @@ const UJIAN_SETS = [
   {
     id: "A",
     title: "Set A",
-    desc: "Kertas peperiksaan pertama. 20 soalan, 30 minit, merangkumi kesemua 10 topik.",
+    desc: "Kertas peperiksaan pertama. 25 soalan (termasuk 5 soalan penyelesaian masalah), 30 minit, merangkumi kesemua 10 topik.",
     questions: [
       {
         topic: "ungkapan",
@@ -189,6 +195,37 @@ const UJIAN_SETS = [
           ],
         }),
       },
+      /* ---- Penyelesaian masalah (isi tempat kosong) ---- */
+      {
+        type: "isi", topic: "persamaan_linear",
+        q: "Aiman membeli 3 buah buku dan sebatang pen. Harga sebuah buku ialah RM x dan harga pen ialah RM 4. Dia membayar RM 31 kesemuanya. Berapakah harga sebuah buku?",
+        answer: 9, before: "RM",
+        exp: "3x + 4 = 31 → 3x = 27 → x = 9. Harga sebuah buku ialah RM 9.",
+      },
+      {
+        type: "isi", topic: "ungkapan",
+        q: "Panjang sebuah taman berbentuk segi empat tepat ialah (2x + 3) m dan lebarnya x m. Perimeter taman itu ialah 48 m. Cari nilai x.",
+        answer: 7, before: "x =",
+        exp: "Perimeter = 2(2x + 3) + 2x = 6x + 6. Maka 6x + 6 = 48 → 6x = 42 → x = 7.",
+      },
+      {
+        type: "isi", topic: "ubahan",
+        q: "Harga pita pelekat berubah secara langsung dengan panjangnya. Pita sepanjang 5 m berharga RM 3. Berapakah harga pita sepanjang 20 m?",
+        answer: 12, before: "RM",
+        exp: "H = kL → 3 = 5k → k = 0.6. Apabila L = 20, H = 0.6 × 20 = 12. Harganya RM 12.",
+      },
+      {
+        type: "isi", topic: "ketaksamaan",
+        q: "Sebuah lif boleh membawa beban tidak melebihi 600 kg. Seorang pekerja berjisim 70 kg menaiki lif bersama beberapa kotak. Jisim setiap kotak ialah 40 kg. Berapakah bilangan maksimum kotak yang boleh dibawa bersamanya?",
+        answer: 13, after: "kotak",
+        exp: "70 + 40n ≤ 600 → 40n ≤ 530 → n ≤ 13.25. Bilangan kotak mesti nombor bulat, maka maksimum 13 kotak.",
+      },
+      {
+        type: "isi", topic: "linear",
+        q: "Tambang teksi, T (RM), bagi perjalanan sejauh d km diberi oleh T = 1.5d + 4. Berapakah jarak perjalanan jika tambangnya ialah RM 22?",
+        answer: 12, after: "km",
+        exp: "22 = 1.5d + 4 → 1.5d = 18 → d = 12. Jarak perjalanan ialah 12 km.",
+      },
     ],
   },
 
@@ -196,7 +233,7 @@ const UJIAN_SETS = [
   {
     id: "B",
     title: "Set B",
-    desc: "Kertas peperiksaan kedua. 20 soalan, 30 minit, merangkumi kesemua 10 topik.",
+    desc: "Kertas peperiksaan kedua. 25 soalan (termasuk 5 soalan penyelesaian masalah), 30 minit, merangkumi kesemua 10 topik.",
     questions: [
       {
         topic: "ungkapan",
@@ -363,6 +400,37 @@ const UJIAN_SETS = [
           ],
         }),
       },
+      /* ---- Penyelesaian masalah (isi tempat kosong) ---- */
+      {
+        type: "isi", topic: "persamaan_linear",
+        q: "Harga 2 keping tiket dewasa dan 3 keping tiket kanak-kanak ialah RM 60. Sekeping tiket dewasa RM 5 lebih mahal daripada sekeping tiket kanak-kanak. Berapakah harga sekeping tiket kanak-kanak?",
+        answer: 10, before: "RM",
+        exp: "Katakan tiket kanak-kanak = RM c, tiket dewasa = RM (c + 5). 2(c + 5) + 3c = 60 → 5c + 10 = 60 → c = 10.",
+      },
+      {
+        type: "isi", topic: "fungsi",
+        q: "Luas sebuah segi empat tepat ialah 60 cm². Panjangnya 4 cm lebih daripada lebarnya. Cari lebar segi empat tepat itu.",
+        answer: 6, after: "cm",
+        exp: "x(x + 4) = 60 → x² + 4x − 60 = 0 → (x + 10)(x − 6) = 0. Lebar mesti positif, maka x = 6 cm.",
+      },
+      {
+        type: "isi", topic: "indeks",
+        q: "Bilangan bakteria dalam satu sampel berganda setiap jam. Pada mulanya terdapat 50 bakteria. Berapakah bilangan bakteria selepas 4 jam?",
+        answer: 800, after: "bakteria",
+        exp: "Bilangan = 50 × 2⁴ = 50 × 16 = 800.",
+      },
+      {
+        type: "isi", topic: "ubahan",
+        q: "Masa untuk menyiapkan sebuah projek berubah secara songsang dengan bilangan pekerja. 6 orang pekerja mengambil masa 10 hari. Berapa harikah masa yang diperlukan oleh 4 orang pekerja?",
+        answer: 15, after: "hari",
+        exp: "M = k/P → k = 10 × 6 = 60. Apabila P = 4, M = 60 ÷ 4 = 15 hari.",
+      },
+      {
+        type: "isi", topic: "matriks",
+        q: "Puan Lim membeli 2 kg epal dan 3 kg oren. Sekilogram epal berharga RM 6 dan sekilogram oren berharga RM 4. Jumlah bayaran ialah hasil darab matriks [2  3] dengan matriks lajur [6, 4]. Berapakah jumlah bayarannya?",
+        answer: 24, before: "RM",
+        exp: "[2  3] × [6, 4] = (2 × 6) + (3 × 4) = 12 + 12 = 24. Jumlah bayaran ialah RM 24.",
+      },
     ],
   },
 
@@ -370,7 +438,7 @@ const UJIAN_SETS = [
   {
     id: "C",
     title: "Set C",
-    desc: "Kertas peperiksaan ketiga. 20 soalan, 30 minit, merangkumi kesemua 10 topik.",
+    desc: "Kertas peperiksaan ketiga. 25 soalan (termasuk 5 soalan penyelesaian masalah), 30 minit, merangkumi kesemua 10 topik.",
     questions: [
       {
         topic: "ungkapan",
@@ -540,6 +608,37 @@ const UJIAN_SETS = [
         ans: 0,
         exp: "penentu = (5 × 1) − (3 × 2) = 5 − 6 = −1.",
         svg: UJIAN_SVG.matrix({ matrices: [{ name: "M", rows: [[5, 3], [2, 1]] }] }),
+      },
+      /* ---- Penyelesaian masalah (isi tempat kosong) ---- */
+      {
+        type: "isi", topic: "rumus",
+        q: "Suhu dalam darjah Fahrenheit, F, diberi oleh rumus F = 9C/5 + 32, dengan C ialah suhu dalam darjah Celsius. Cari nilai C apabila F = 95.",
+        answer: 35, after: "°C",
+        exp: "95 = 9C/5 + 32 → 9C/5 = 63 → 9C = 315 → C = 35.",
+      },
+      {
+        type: "isi", topic: "ketaksamaan",
+        q: "Siti mempunyai RM 50. Dia membeli sebuah beg berharga RM 14 dan beberapa batang pen berharga RM 3 sebatang. Berapakah bilangan maksimum pen yang boleh dibelinya?",
+        answer: 12, after: "batang",
+        exp: "14 + 3n ≤ 50 → 3n ≤ 36 → n ≤ 12. Maksimum 12 batang pen.",
+      },
+      {
+        type: "isi", topic: "fungsi",
+        q: "Sebiji bola dilambung ke atas. Tingginya, h meter, selepas t saat diberi oleh h = 20t − 5t². Selepas berapa saatkah bola itu kembali ke tanah?",
+        answer: 4, after: "saat",
+        exp: "Bola di tanah apabila h = 0: 20t − 5t² = 0 → 5t(4 − t) = 0 → t = 0 atau t = 4. Bola kembali ke tanah selepas 4 saat.",
+      },
+      {
+        type: "isi", topic: "pemfaktoran",
+        q: "Luas sebuah segi empat sama ialah (x² + 10x + 25) cm². Jika x = 3, berapakah panjang sisi segi empat sama itu?",
+        answer: 8, after: "cm",
+        exp: "x² + 10x + 25 = (x + 5)². Panjang sisi = x + 5 = 3 + 5 = 8 cm.",
+      },
+      {
+        type: "isi", topic: "ubahan",
+        q: "Jarak, d meter, yang dilalui oleh suatu objek yang jatuh berubah secara langsung dengan kuasa dua masa, t saat. Objek itu jatuh 20 m dalam 2 saat. Berapakah jarak jatuhnya dalam 5 saat?",
+        answer: 125, after: "m",
+        exp: "d = kt² → 20 = k(2²) → k = 5. Apabila t = 5, d = 5 × 25 = 125 m.",
       },
     ],
   },

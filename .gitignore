@@ -6,3 +6,14 @@ video_output/
 
 # Generated dump of the exam question bank (recreated by _verify_ujian_math.py)
 _ujian_data.json
+
+# Local test pages, helper scripts and scratch output — not part of the site
+_test_*.html
+_serve.ps1
+_extract_pdf.ps1
+_layout.ps1
+_pdftext*.ps1
+_pdftext_full.txt
+_render_*.ps1
+_pdfpages/
+_shots/eb_lesson.png

@@ -2,7 +2,8 @@
    UJIAN ENGINE — the exam paper itself.
    ---------------------------------------------------------------------------
    Like a real exam paper:
-     • 20 questions, 30 minutes, one countdown clock
+     • 25 questions (20 multiple choice + 5 problem solving with a typed
+       answer), 30 minutes, one countdown clock
      • NO hints, NO correct answer is revealed, NO explanations
      • the student may move freely between questions and change an answer
      • an answer sheet strip shows which questions are done
@@ -11,6 +12,7 @@
    =========================================================================== */
 
 const UJIAN_DURATION = 30 * 60;          // 30 minutes, in seconds
+const UJIAN_ALERT_SECONDS = 10 * 60;     // 10 minit terakhir: masa merah & berkelip
 const UJIAN_LETTERS  = ["A", "B", "C", "D"];
 
 // ---------------------------------------------------------------------------
@@ -20,7 +22,8 @@ const UjianState = {
   phase: "menu",        // menu | exam | results
   setIndex: 0,
   questions: [],
-  answers: [],          // -1 = unanswered, 0..3 = the chosen option
+  answers: [],          // -1 = unanswered, 0..3 = the chosen option,
+                        // or the typed text for a problem-solving ("isi") question
   current: 0,
   deadline: 0,          // Date.now() timestamp when the clock runs out
   timeLeft: UJIAN_DURATION,
@@ -46,6 +49,70 @@ function ujianCurrentSet() {
 
 function ujianAnsweredCount() {
   return UjianState.answers.filter((a) => a !== -1).length;
+}
+
+// ---------------------------------------------------------------------------
+// PROBLEM-SOLVING ("isi") QUESTIONS — the student types a number
+// ---------------------------------------------------------------------------
+function ujianIsIsi(q) {
+  return q && q.type === "isi";
+}
+
+// Pull the number out of what the student typed. Units and labels are
+// ignored, so "9", "RM 9", "RM9.00" and "x = 9" all read as 9.
+// Malaysian decimal comma ("1,5") is accepted too.
+function ujianParseNumber(text) {
+  const s = String(text).replace(/−/g, "-").replace(/(\d),(\d)/g, "$1.$2");
+  const m = s.match(/-?\d+(?:\.\d+)?/);
+  return m ? parseFloat(m[0]) : NaN;
+}
+
+function ujianIsCorrect(q, a) {
+  if (a === -1 || a === undefined) return false;
+  if (ujianIsIsi(q)) {
+    const n = ujianParseNumber(a);
+    return !isNaN(n) && Math.abs(n - q.answer) < 1e-9;
+  }
+  return a === q.ans;
+}
+
+// The correct answer written out with its unit, e.g. "RM 9" or "12 km"
+function ujianIsiAnswerText(q, value) {
+  return [q.before, value, q.after].filter((x) => x !== undefined && x !== "").join(" ");
+}
+
+// Escape text that goes back into an <input value="...">
+function ujianEsc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+// Typing an answer: save it without redrawing the page (keeps focus)
+function typeUjianAnswer(value) {
+  if (UjianState.phase !== "exam") return;
+  const v = String(value).trim();
+  UjianState.answers[UjianState.current] = v === "" ? -1 : v;
+  updateUjianSheet();
+}
+
+// Leave the paper and go back to the Ujian menu — asks first, because the
+// answers on this paper are lost and the clock stops.
+function askLeaveUjianPaper() {
+  const answered = ujianAnsweredCount();
+  if (typeof Modal === "undefined") {
+    if (confirm("Kembali ke halaman Ujian? Jawapan kertas ini akan hilang.")) backToUjianMenu();
+    return;
+  }
+  Modal.open({
+    icon: "🚪",
+    title: "Kembali ke halaman Ujian?",
+    body: `<p class="hx-remind-msg">Kertas ini belum dihantar. ${answered
+      ? `Anda sudah menjawab ${answered} daripada ${UjianState.questions.length} soalan, dan jawapan ini akan hilang.`
+      : "Masa akan berhenti dan anda boleh memilih kertas lain."}</p>`,
+    actions: [
+      { label: "Terus Menjawab" },
+      { label: "Ya, Kembali", primary: true, onClick: backToUjianMenu },
+    ],
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -76,8 +143,14 @@ function ujianTick() {
   const el = document.getElementById("ujianTimer");
   if (el) {
     el.textContent = ujianFormatTime(left);
-    el.classList.toggle("ujian-timer-danger", left <= 300);
-    el.classList.toggle("ujian-timer-critical", left <= 60);
+    // 10 minit terakhir: masa bertukar merah dan berkelip supaya pelajar sedar
+    const box = el.closest(".ujian-timer-box");
+    if (box) {
+      box.classList.toggle("ujian-timer-alert", left <= UJIAN_ALERT_SECONDS);
+      box.classList.toggle("ujian-timer-critical", left <= 60);
+      const label = box.querySelector(".ujian-timer-label");
+      if (label) label.textContent = left <= UJIAN_ALERT_SECONDS ? "⚠️ Masa hampir tamat" : "⏱️ Masa baki";
+    }
   }
 
   if (left <= 0) {
@@ -183,7 +256,7 @@ function submitUjian(auto) {
 
   let score = 0;
   UjianState.questions.forEach((q, i) => {
-    if (UjianState.answers[i] === q.ans) score++;
+    if (ujianIsCorrect(q, UjianState.answers[i])) score++;
   });
   UjianState.score = score;
   UjianState.usedTime = UJIAN_DURATION - UjianState.timeLeft;
@@ -239,13 +312,13 @@ function renderUjianMenu() {
     <div class="ujian-rules">
       <div class="ujian-rule">
         <div class="ujian-rule-icon">⏱️</div>
-        <div class="ujian-rule-title">30 minit</div>
-        <div class="ujian-rule-text">Setiap kertas ada masa 30 minit sahaja. Kertas dihantar automatik apabila masa tamat.</div>
+        <div class="ujian-rule-title">${UJIAN_DURATION / 60} minit</div>
+        <div class="ujian-rule-text">Setiap kertas ada masa ${UJIAN_DURATION / 60} minit sahaja. Kertas dihantar automatik apabila masa tamat.</div>
       </div>
       <div class="ujian-rule">
         <div class="ujian-rule-icon">📄</div>
-        <div class="ujian-rule-title">20 soalan</div>
-        <div class="ujian-rule-text">Semua soalan ialah pilihan tunggal (A, B, C, D). Setiap set merangkumi kesemua 10 topik.</div>
+        <div class="ujian-rule-title">25 soalan</div>
+        <div class="ujian-rule-text">20 soalan pilihan tunggal (A, B, C, D) dan 5 soalan penyelesaian masalah — taip jawapan anda. Setiap set merangkumi kesemua 10 topik.</div>
       </div>
       <div class="ujian-rule">
         <div class="ujian-rule-icon">🚫</div>
@@ -274,31 +347,55 @@ function renderUjianExam() {
     const cls = ["ujian-sheet-btn"];
     if (a !== -1) cls.push("answered");
     if (i === UjianState.current) cls.push("current");
-    return `<button class="${cls.join(" ")}" data-q="${i}" onclick="gotoUjianQuestion(${i})">${i + 1}</button>`;
+    if (ujianIsIsi(qs[i])) cls.push("isi");
+    const title = ujianIsIsi(qs[i]) ? ` title="Penyelesaian masalah"` : "";
+    return `<button class="${cls.join(" ")}" data-q="${i}" onclick="gotoUjianQuestion(${i})"${title}>${i + 1}</button>`;
   }).join("");
 
-  const options = q.opts.map((opt, i) => {
-    const cls = ["ujian-option"];
-    if (i === selected) cls.push("selected");
-    return `
-    <div class="${cls.join(" ")}" onclick="selectUjianOption(${i})">
-      <div class="ujian-option-letter">${UJIAN_LETTERS[i]}</div>
-      <div class="ujian-option-text">${opt}</div>
+  let answerArea;
+  if (ujianIsIsi(q)) {
+    // Problem solving — a typed answer instead of A/B/C/D
+    const typed = selected === -1 ? "" : selected;
+    answerArea = `
+    <div class="ujian-isi">
+      <label class="ujian-isi-label" for="ujianIsiInput">Jawapan anda</label>
+      <div class="ujian-isi-row">
+        ${q.before ? `<span class="ujian-isi-unit">${q.before}</span>` : ""}
+        <input id="ujianIsiInput" class="ujian-isi-input" type="text" inputmode="decimal" autocomplete="off"
+          placeholder="Taip nombor" value="${ujianEsc(typed)}" oninput="typeUjianAnswer(this.value)">
+        ${q.after ? `<span class="ujian-isi-unit">${q.after}</span>` : ""}
+      </div>
+      <div class="ujian-isi-note">Tulis jawapan akhir dalam bentuk nombor sahaja. Gunakan titik untuk perpuluhan (contoh 2.5).</div>
     </div>`;
-  }).join("");
+  } else {
+    answerArea = `<div class="ujian-options">${q.opts.map((opt, i) => {
+      const cls = ["ujian-option"];
+      if (i === selected) cls.push("selected");
+      return `
+      <div class="${cls.join(" ")}" onclick="selectUjianOption(${i})">
+        <div class="ujian-option-letter">${UJIAN_LETTERS[i]}</div>
+        <div class="ujian-option-text">${opt}</div>
+      </div>`;
+    }).join("")}</div>`;
+  }
 
   const isLast = UjianState.current === total - 1;
 
   return `
   <div class="ujian-page ujian-exam-page">
+    <div class="page-toolbar">
+      <button class="tb-btn tb-back" onclick="askLeaveUjianPaper()" title="Kembali ke halaman Ujian">
+        ${ICONS.arrowLeft}<span>Kembali ke Halaman Ujian</span>
+      </button>
+    </div>
     <div class="ujian-header">
       <div class="ujian-header-left">
         <span class="ujian-set-badge">Kertas ${set.title}</span>
         <span class="ujian-progress">Soalan <strong>${UjianState.current + 1}</strong> / ${total}</span>
-        <span class="ujian-answered-count" id="ujianAnsweredCount">${ujianAnsweredCount()} / ${total} dijawab</span>
+        <span class="ujian-answered-count no-frac" id="ujianAnsweredCount">${ujianAnsweredCount()} / ${total} dijawab</span>
       </div>
-      <div class="ujian-timer-box">
-        <span class="ujian-timer-label">⏱️ Masa baki</span>
+      <div class="ujian-timer-box${UjianState.timeLeft <= UJIAN_ALERT_SECONDS ? " ujian-timer-alert" : ""}${UjianState.timeLeft <= 60 ? " ujian-timer-critical" : ""}">
+        <span class="ujian-timer-label">${UjianState.timeLeft <= UJIAN_ALERT_SECONDS ? "⚠️ Masa hampir tamat" : "⏱️ Masa baki"}</span>
         <span class="ujian-timer" id="ujianTimer">${ujianFormatTime(UjianState.timeLeft)}</span>
       </div>
     </div>
@@ -309,10 +406,10 @@ function renderUjianExam() {
     </div>
 
     <div class="ujian-question-card">
-      <div class="ujian-q-number">Soalan ${UjianState.current + 1}</div>
+      <div class="ujian-q-number">Soalan ${UjianState.current + 1}${ujianIsIsi(q) ? ` <span class="ujian-pm-badge">Penyelesaian Masalah</span>` : ""}</div>
       <div class="ujian-q-text">${q.q}</div>
       ${q.svg ? `<div class="ujian-figure no-frac">${q.svg}</div>` : ""}
-      <div class="ujian-options">${options}</div>
+      ${answerArea}
     </div>
 
     <div class="ujian-footer">
@@ -346,7 +443,7 @@ function renderUjianResults() {
   // Per-topic breakdown — shows which topic needs more practice.
   const breakdown = UJIAN_TOPICS.map((t) => {
     const list = qs.filter((q) => q.topic === t.key);
-    const got = list.filter((q) => UjianState.answers[qs.indexOf(q)] === q.ans).length;
+    const got = list.filter((q) => ujianIsCorrect(q, UjianState.answers[qs.indexOf(q)])).length;
     const p = list.length ? Math.round((got / list.length) * 100) : 0;
     const color = p >= 100 ? "#10B981" : p >= 50 ? "#F59E0B" : "#EF4444";
     return `
@@ -360,8 +457,11 @@ function renderUjianResults() {
   // The full review of every question.
   const review = qs.map((q, i) => {
     const chosen = UjianState.answers[i];
-    const ok = chosen === q.ans;
+    const ok = ujianIsCorrect(q, chosen);
     const skipped = chosen === -1;
+    const isi = ujianIsIsi(q);
+    const yourText = skipped ? "" : (isi ? ujianEsc(chosen) : `${UJIAN_LETTERS[chosen]}. ${q.opts[chosen]}`);
+    const rightText = isi ? ujianIsiAnswerText(q, q.answer) : `${UJIAN_LETTERS[q.ans]}. ${q.opts[q.ans]}`;
     const cls = skipped ? "skipped" : ok ? "correct" : "wrong";
     const badge = skipped ? "Tiada jawapan" : ok ? "✓ Betul" : "✗ Salah";
     const topicLabel = (UJIAN_TOPICS.find((t) => t.key === q.topic) || {}).label || q.topic;
@@ -370,6 +470,7 @@ function renderUjianResults() {
     <div class="ujian-review-item ${cls}">
       <div class="ujian-review-head">
         <span class="ujian-review-num">Soalan ${i + 1}</span>
+        ${isi ? `<span class="ujian-pm-badge">Penyelesaian Masalah</span>` : ""}
         <span class="ujian-review-topic">${topicLabel}</span>
         <span class="ujian-review-badge">${badge}</span>
       </div>
@@ -378,8 +479,8 @@ function renderUjianResults() {
       <div class="ujian-review-answers">
         ${skipped
           ? `<div class="ujian-review-ans unanswered">Anda tidak menjawab soalan ini.</div>`
-          : `<div class="ujian-review-ans ${ok ? "right" : "wrong"}">Jawapan anda: ${UJIAN_LETTERS[chosen]}. ${q.opts[chosen]}</div>`}
-        ${ok ? "" : `<div class="ujian-review-ans right">Jawapan betul: ${UJIAN_LETTERS[q.ans]}. ${q.opts[q.ans]}</div>`}
+          : `<div class="ujian-review-ans ${ok ? "right" : "wrong"}">Jawapan anda: ${yourText}</div>`}
+        ${ok ? "" : `<div class="ujian-review-ans right">Jawapan betul: ${rightText}</div>`}
       </div>
       <div class="ujian-review-exp">💡 ${q.exp}</div>
     </div>`;
@@ -387,6 +488,11 @@ function renderUjianResults() {
 
   return `
   <div class="ujian-page ujian-results-page">
+    <div class="page-toolbar">
+      <button class="tb-btn tb-back" onclick="backToUjianMenu()" title="Kembali ke halaman Ujian">
+        ${ICONS.arrowLeft}<span>Kembali ke Halaman Ujian</span>
+      </button>
+    </div>
     <div class="ujian-result-hero">
       <div class="ujian-result-score">
         <div class="ujian-result-num">${score}<span>/${total}</span></div>
